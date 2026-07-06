@@ -74730,46 +74730,10 @@ const Elements = ({
     onChange: val => setAttributes({
       isProfile: val
     })
-  }), isProfile && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, !isBusiness && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Profile Photo:', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.InlineMediaUpload, {
-    value: profileImg,
-    types: ['image'],
-    onChange: val => setAttributes({
-      profileImg: val
-    }),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload Profile Picture', 'my-social-feeds')
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", {
-    className: isBusiness ? 'mt20' : ''
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For business connect, profile photo will show from instagram account!', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_4__.BControlPro, {
-    className: "mt20",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Name', 'my-social-feeds'),
-    checked: isName,
-    onChange: val => updateObj('profileInfo', 'isName', val),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For business connect, name will show from instagram account!', 'my-social-feeds')), !isBusiness && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_4__.BControlPro, {
-    value: name,
-    onChange: val => updateObj('profileInfo', 'name', val),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter Name', 'my-social-feeds'),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_4__.BControlPro, {
-    className: "mt20",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Biography', 'my-social-feeds'),
-    checked: isBio,
-    onChange: val => updateObj('profileInfo', 'isBio', val),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For business connect, biography will show from instagram account!', 'my-social-feeds')), !isBusiness && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_4__.BControlPro, {
-    value: bio,
-    onChange: val => updateObj('profileInfo', 'bio', val),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter Biography', 'my-social-feeds'),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl,
-    setIsProModalOpen: setProModalOpen
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+  }), isProfile && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Name, Enter Name, Show Biography, and Enter Biography settings are available in the Premium version.', 'my-social-feeds')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Follow Button', 'my-social-feeds'),
     initialOpen: false
@@ -74806,25 +74770,10 @@ const Elements = ({
     onChange: val => setAttributes({
       isCaption: val
     })
-  }), isCaption && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_4__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove Caption Hashtag', 'my-social-feeds'),
-    checked: isRemCaptionHash,
-    onChange: val => setAttributes({
-      isRemCaptionHash: val
-    }),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
-    className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Caption length:', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
-    value: captionLength,
-    onChange: val => setAttributes({
-      captionLength: parseInt(val)
-    }),
-    min: 0
-  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+  }), isCaption && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove caption hashtag, caption length settings are available in the Premium version.', 'my-social-feeds')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load More Button', 'my-social-feeds'),
     initialOpen: false
@@ -74876,6 +74825,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_9__);
 /* harmony import */ var _utils_InsertFeeds__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/InsertFeeds */ "./src/utils/InsertFeeds.js");
+/* harmony import */ var _twitter_utils_functions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../twitter/utils/functions */ "./src/twitter/utils/functions.js");
+
 
 
 
@@ -74891,18 +74842,13 @@ __webpack_require__.r(__webpack_exports__);
 const General = ({
   attributes,
   setAttributes,
-  setProModalOpen,
   setPageNumber,
-  isPremium,
   clientId,
   tokens
 }) => {
   const {
     accessToken,
     itemVisible,
-    isPopup,
-    isLink,
-    isLinkNewTab,
     columns,
     columnGap,
     rowGap,
@@ -74911,13 +74857,10 @@ const General = ({
     cId,
     blockType
   } = attributes;
-
-  // const slug = isPremium ? '/wp-admin?page=my-social-feeds#/settings' : '/wp-admin/tools.php?page=my-social-feeds#/settings';
   const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/settings';
   const redirect = `${location.origin}${slug}`;
   const insertBlockType = type => {
     const block = wp.blocks.createBlock(type);
-    // return dispatch("core/block-editor").insertBlock(block, 0, clientId);
     return (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_9__.dispatch)('core/block-editor').replaceBlock(clientId, block);
   };
   const [device, setDevice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('desktop');
@@ -74959,11 +74902,11 @@ const General = ({
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     className: "ig-help-text"
-  }, " Select an account or create multiple accounts from Instagram Settings. ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select an account or create multiple accounts from Instagram Settings.', 'my-social-feeds'), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
     href: redirect,
     target: "_blank",
     rel: "noreferrer"
-  }, " Create an account "), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
+  }, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create an account', 'my-social-feeds'), " "), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "ifbCacheTimeRow mt20"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
     className: ""
@@ -75042,32 +74985,14 @@ const General = ({
     units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)()]
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Features', 'my-social-feeds'),
+    title: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Features', 'my-social-feeds'), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__.PremiumBadge, null)),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__.BControlPro, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable Popup', 'my-social-feeds'),
-    checked: isPopup,
-    onChange: val => setAttributes({
-      isPopup: val
-    }),
-    isPremium: isPremium,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gallery Item link will not work if popup is enabled! Link will be in the popup area.')), !isPopup && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
-    className: "mt20",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable Gallery Item Link', 'my-social-feeds'),
-    checked: isLink,
-    onChange: val => setAttributes({
-      isLink: val
-    })
-  }), isLink && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gallery Item Link in New Tab', 'my-social-feeds'),
-    checked: isLinkNewTab,
-    onChange: val => setAttributes({
-      isLinkNewTab: val
-    })
-  }))));
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__.PremiumPanel, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable Popup', 'my-social-feeds'),
+    description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable Popup settings are only available in the Premium version.', 'my-social-feeds'),
+    pricingUrl: (0,_twitter_utils_functions__WEBPACK_IMPORTED_MODULE_11__.adminUrl)(),
+    demoUrl: "https://bplugins.com/products/my-social-feeds/#demos"
+  })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (General);
 
@@ -75101,8 +75026,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _General_General__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./General/General */ "./src/instagram/Components/Backend/Settings/General/General.js");
 /* harmony import */ var _Elements_Elements__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./Elements/Elements */ "./src/instagram/Components/Backend/Settings/Elements/Elements.js");
 /* harmony import */ var _Style_Style__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./Style/Style */ "./src/instagram/Components/Backend/Settings/Style/Style.js");
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
-/* harmony import */ var _twitter_utils_functions__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../../twitter/utils/functions */ "./src/twitter/utils/functions.js");
 
 
 
@@ -75110,8 +75033,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 // Settings Components
-
-
 
 
 
@@ -75140,7 +75061,6 @@ const Settings = ({
     accounts: blockAccounts,
     loading
   } = (0,_hooks_useBlockAccounts__WEBPACK_IMPORTED_MODULE_7__["default"])(allAccounts, attributes);
-  const [proModalOpen, setProModalOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     window.addEventListener('ifbEvent', () => {
       if (!allAccLoading) {
@@ -75168,7 +75088,6 @@ const Settings = ({
     attributes,
     setAttributes,
     isPremium,
-    setProModalOpen,
     clientId,
     tokens
   };
@@ -75187,11 +75106,7 @@ const Settings = ({
   })), 'style' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Style_Style__WEBPACK_IMPORTED_MODULE_12__["default"], {
     ...globalAttr,
     updateObj: updateObj
-  }))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_13__.AboutProModal, {
-    isProModalOpen: proModalOpen,
-    setIsProModalOpen: setProModalOpen,
-    link: (0,_twitter_utils_functions__WEBPACK_IMPORTED_MODULE_14__.adminUrl)()
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Popup: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show feed details in the popup modal.', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Name in profile area.', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Biography: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Biography in profile area.', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Profile Photo: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Set different Profile Photo size in popup area.', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Caption: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove Caption hashtag', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Change name color', 'my-social-feeds')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", null, "\u2003", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Biography: ', 'my-social-feeds')), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Change biography color', 'my-social-feeds'))));
+  }))))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Settings);
 
@@ -75219,8 +75134,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components/Deprecated */ "../bpl-tools/Components/Deprecated/index.js");
 /* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
 /* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../utils/options */ "./src/instagram/utils/options.js");
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
-
 
 
 
@@ -75254,10 +75167,7 @@ const Style = ({
   const {
     photoSize,
     popupPhotoSize,
-    userNameColor,
-    followersColor,
-    nameColor,
-    bioColor
+    userNameColor
   } = profileInfo || {};
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
@@ -75320,23 +75230,10 @@ const Style = ({
     value: userNameColor,
     onChange: val => updateObj('profileInfo', 'userNameColor', val),
     defaultColor: "#4527a4"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__.BControlPro, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name Color:', 'my-social-feeds'),
-    value: nameColor,
-    onChange: val => updateObj('profileInfo', 'nameColor', val),
-    defaultColor: "#333",
-    isPremium: isPremium,
-    Component: _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl,
-    setIsProModalOpen: setProModalOpen
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_8__.BControlPro, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Biography Color:', 'my-social-feeds'),
-    value: bioColor,
-    onChange: val => updateObj('profileInfo', 'bioColor', val),
-    defaultColor: "#4b4f58",
-    isPremium: isPremium,
-    Component: _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl,
-    setIsProModalOpen: setProModalOpen
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name color, biography color settings are available in the Premium version.', 'my-social-feeds'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Follow Button', 'my-social-feeds'),
     initialOpen: false

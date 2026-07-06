@@ -2,19 +2,16 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { produce } from 'immer';
-
-import { Label, Background, ColorControl, ColorsControl, Typography } from '../../../../../../../bpl-tools/Components';
-
+import { Label, Background, ColorControl, ColorsControl, Typography, Notice } from '../../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { captionStyles, captionStylesPro, imgHoverEffects } from '../../../../utils/options';
-import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 
 const Style = ({ attributes, setAttributes, updateObj, isPremium, setProModalOpen }) => {
 
     const { isProfile, profileInfo, isCaption, background, padding, border, followBtnColors, followBtnHovColors, imgHoverEffect, captionStyle, captionBG, captionTypo, captionColor } = attributes;
 
-    const { photoSize, popupPhotoSize, userNameColor, followersColor, nameColor, bioColor } = profileInfo || {};
+    const { photoSize, popupPhotoSize, userNameColor } = profileInfo || {};
 
     return <>
         <PanelBody className='bPlPanelBody' title={__('Feed', 'my-social-feeds')}>
@@ -32,9 +29,8 @@ const Style = ({ attributes, setAttributes, updateObj, isPremium, setProModalOpe
 
             <ColorControl label={__('Username Color:', 'my-social-feeds')} value={userNameColor} onChange={val => updateObj('profileInfo', 'userNameColor', val)} defaultColor='#4527a4' />
 
-            <BControlPro label={__('Name Color:', 'my-social-feeds')} value={nameColor} onChange={val => updateObj('profileInfo', 'nameColor', val)} defaultColor='#333' isPremium={isPremium} Component={ColorControl} setIsProModalOpen={setProModalOpen} />
+            <Notice status='premium' isIcon={true}>{__('Name color, biography color settings are available in the Premium version.', 'my-social-feeds')}</Notice>
 
-            <BControlPro label={__('Biography Color:', 'my-social-feeds')} value={bioColor} onChange={val => updateObj('profileInfo', 'bioColor', val)} defaultColor='#4b4f58' isPremium={isPremium} Component={ColorControl} setIsProModalOpen={setProModalOpen} />
         </PanelBody>}
 
         <PanelBody className='bPlPanelBody' title={__('Follow Button', 'my-social-feeds')} initialOpen={false}>

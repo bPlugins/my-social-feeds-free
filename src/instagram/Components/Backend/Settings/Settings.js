@@ -13,8 +13,6 @@ import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Elements from './Elements/Elements';
 import Style from './Style/Style';
-import { AboutProModal } from '../../../../../../bpl-tools/ProControls';
-import { adminUrl } from '../../../../twitter/utils/functions';
 
 const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, isPremium }) => {
 	const { accounts, accessToken, } = attributes;
@@ -22,8 +20,6 @@ const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, 
 	const { allAccounts, loading: allAccLoading } = useAllAccounts(accessToken);
 	const { accounts: blockAccounts, loading } = useBlockAccounts(allAccounts, attributes);
 
-
-	const [proModalOpen, setProModalOpen] = useState(false);
 
 	useEffect(() => {
 		window.addEventListener('ifbEvent', () => {
@@ -44,7 +40,7 @@ const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, 
 	}
 
 	const isBusiness = 'business' === blockAccounts[0]?.connectType;
-	const globalAttr = { attributes, setAttributes, isPremium, setProModalOpen, clientId, tokens };
+	const globalAttr = { attributes, setAttributes, isPremium, clientId, tokens };
 
 	return <><InspectorControls>
 		<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
@@ -59,16 +55,6 @@ const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, 
 			</>}
 		</>}</TabPanel>
 	</InspectorControls>
-
-		<AboutProModal isProModalOpen={proModalOpen} setIsProModalOpen={setProModalOpen} link={adminUrl()}>
-			<li>&emsp;<strong>{__('Popup: ', 'my-social-feeds')}</strong>{__('Show feed details in the popup modal.', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Name: ', 'my-social-feeds')}</strong>{__('Show Name in profile area.', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Biography: ', 'my-social-feeds')}</strong>{__('Show Biography in profile area.', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Profile Photo: ', 'my-social-feeds')}</strong>{__('Set different Profile Photo size in popup area.', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Caption: ', 'my-social-feeds')}</strong>{__('Remove Caption hashtag', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Name: ', 'my-social-feeds')}</strong>{__('Change name color', 'my-social-feeds')}</li>
-			<li>&emsp;<strong>{__('Biography: ', 'my-social-feeds')}</strong>{__('Change biography color', 'my-social-feeds')}</li>
-		</AboutProModal>
 
 	</>;
 };

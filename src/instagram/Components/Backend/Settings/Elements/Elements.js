@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow, ToggleControl, __experimentalNumberControl as NumberControl, TextControl } from '@wordpress/components';
-import { InlineMediaUpload, Label } from '../../../../../../../bpl-tools/Components';
+import { InlineMediaUpload, Label, Notice } from '../../../../../../../bpl-tools/Components';
 import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 
 const Elements = ({ attributes, setAttributes, isPremium, setProModalOpen, updateObj, isBusiness }) => {
@@ -16,21 +16,7 @@ const Elements = ({ attributes, setAttributes, isPremium, setProModalOpen, updat
             <ToggleControl label={__('Show Profile', 'my-social-feeds')} checked={isProfile} onChange={val => setAttributes({ isProfile: val })} />
 
             {isProfile && <>
-                {!isBusiness && <>
-                    <Label>{__('Profile Photo:', 'my-social-feeds')}</Label>
-                    <InlineMediaUpload value={profileImg} types={['image']} onChange={val => setAttributes({ profileImg: val })} placeholder={__('Upload Profile Picture', 'my-social-feeds')} />
-                </>}
-                <small className={isBusiness ? 'mt20' : ''}>{__('For business connect, profile photo will show from instagram account!', 'my-social-feeds')}</small>
-
-                <BControlPro className='mt20' label={__('Show Name', 'my-social-feeds')} checked={isName} onChange={val => updateObj('profileInfo', 'isName', val)} isPremium={isPremium} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
-                <small>{__('For business connect, name will show from instagram account!', 'my-social-feeds')}</small>
-
-                {!isBusiness && <BControlPro value={name} onChange={val => updateObj('profileInfo', 'name', val)} placeholder={__('Enter Name', 'my-social-feeds')} isPremium={isPremium} Component={TextControl} setIsProModalOpen={setProModalOpen} />}
-
-                <BControlPro className='mt20' label={__('Show Biography', 'my-social-feeds')} checked={isBio} onChange={val => updateObj('profileInfo', 'isBio', val)} isPremium={isPremium} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
-                <small>{__('For business connect, biography will show from instagram account!', 'my-social-feeds')}</small>
-
-                {!isBusiness && <BControlPro value={bio} onChange={val => updateObj('profileInfo', 'bio', val)} placeholder={__('Enter Biography', 'my-social-feeds')} isPremium={isPremium} Component={TextControl} setIsProModalOpen={setProModalOpen} />}
+                <Notice status='premium' isIcon={true}>{__('Show Name, Enter Name, Show Biography, and Enter Biography settings are available in the Premium version.', 'my-social-feeds')}</Notice>
             </>}
         </PanelBody>
 
@@ -50,12 +36,9 @@ const Elements = ({ attributes, setAttributes, isPremium, setProModalOpen, updat
             <ToggleControl label={__('Show Caption', 'my-social-feeds')} checked={isCaption} onChange={val => setAttributes({ isCaption: val })} />
 
             {isCaption && <>
-                <BControlPro className='mt10' label={__('Remove Caption Hashtag', 'my-social-feeds')} checked={isRemCaptionHash} onChange={val => setAttributes({ isRemCaptionHash: val })} isPremium={isPremium} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
 
-                <PanelRow>
-                    <Label className=''>{__('Caption length:', 'my-social-feeds')}</Label>
-                    <NumberControl value={captionLength} onChange={val => setAttributes({ captionLength: parseInt(val) })} min={0} />
-                </PanelRow>
+
+                <Notice status='premium' isIcon={true}>{__('Remove caption hashtag, caption length settings are available in the Premium version.', 'my-social-feeds')}</Notice>
             </>}
         </PanelBody>
 
