@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { __ } from "@wordpress/i18n";
 import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Button } from "@wordpress/components";
 import { effectOpt, layoutOpt, ratioOpt } from '../../../../utils/options';
-import { Label } from '../../../../../../../bpl-tools/Components';
+import { Label, Notice } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
@@ -27,8 +27,6 @@ const General = ({ attributes, updateObject, getData, setAttributes, isPremium, 
 		<InsertFeeds blockType={'bpf/b-pinterest-feed'} clientId={clientId} />
 
 		<PanelBody className="bPlPanelBody addRemoveItems editItem" title={__("Account Information", "my-social-feeds")} initialOpen={true}>
-
-			{/* <SelectControl label={__('User Name:', 'my-social-feeds')} labelPosition='side' options={[{ label: "Select Name", value: '' }, ...allNames]} value={userName} onChange={(val) => updateObject('accountInfo', 'userName', val)} /> */}
 
 			<TextControl className='' label={__("User Name", 'my-social-feeds')} labelPosition={__('top', 'my-social-feeds')} value={userName} placeholder={__('Enter Your User Name', 'my-social-feeds')}
 				onChange={(val) => updateObject('accountInfo', 'userName', val)} />
@@ -55,7 +53,6 @@ const General = ({ attributes, updateObject, getData, setAttributes, isPremium, 
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" title={__("Layout", "my-social-feeds")} initialOpen={false}>
-			<BControlPro label={__("Select", "my-social-feeds")} value={layout} options={layoutOpt} onChange={(val) => setAttributes({ layout: val })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={SelectControl} />
 
 			{(isPins && (layout === 'default' || layout === 'slider')) &&
 				<SelectControl className="mt15" label={__('Ratio', 'my-social-feeds')} labelPosition="side" value={pinCoverImage?.ratio} options={ratioOpt} onChange={(val) => { updateObject("pinCoverImage", "ratio", val) }} />
@@ -74,6 +71,10 @@ const General = ({ attributes, updateObject, getData, setAttributes, isPremium, 
 
 			{/* row Gap  */}
 			{layout != 'slider' && <UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
+
+			<Notice status='premium' isIcon={true}>
+				{__('There are 3 type of layout (masonry, justified, slider) are only available in the Premium version.', 'my-social-feeds')}
+			</Notice>
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" title={__("Lightbox", "my-social-feeds")} initialOpen={false}>
@@ -84,21 +85,15 @@ const General = ({ attributes, updateObject, getData, setAttributes, isPremium, 
 
 			<ToggleControl className='mt10' label={__("Zoom Out", "my-social-feeds")} checked={zoomOut} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, zoomOut: val } } })} />
 
-			<BControlPro className='mt10' label={__("Toggle1to1", "my-social-feeds")} checked={toggle1to1} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, toggle1to1: val } } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ToggleControl} />
-
-			<BControlPro className='mt10' label={__("RotateCCW", "my-social-feeds")} checked={rotateCCW} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, rotateCCW: val } } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ToggleControl} />
-
-			<BControlPro className='mt10' label={__("RotateCW", "my-social-feeds")} checked={rotateCW} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, rotateCW: val } } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ToggleControl} />
-
-			<BControlPro className='mt10' label={__("FlipX", "my-social-feeds")} checked={flipX} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, flipX: val } } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ToggleControl} />
-
-			<BControlPro className='mt10' label={__("FlipY", "my-social-feeds")} checked={flipY} onChange={val => setAttributes({ fancyApps: { ...fancyApps, middle: { ...middle, flipY: val } } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ToggleControl} />
-
 			<ToggleControl className='mt10' label={__("Slide show", "my-social-feeds")} checked={slideshow} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, slideshow: val } } })} />
 
 			<ToggleControl className='mt10' label={__("Thumbs", "my-social-feeds")} checked={thumbs} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, thumbs: val } } })} />
 
 			<ToggleControl className='mt10' label={__("Close", "my-social-feeds")} checked={close} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, close: val } } })} />
+
+			<Notice status='premium' isIcon={true}>
+				{__('There are 5 type of fancyApps (Toggle1to1, RotateCCW, RotateCW, FlipX and FlipY) are only available in the Premium version.', 'my-social-feeds')}
+			</Notice>
 		</PanelBody>
 
 		{layout === "slider" && <PanelBody className="bPlPanelBody" title={__("Carousel", "my-social-feeds")} initialOpen={false}>
@@ -112,8 +107,6 @@ const General = ({ attributes, updateObject, getData, setAttributes, isPremium, 
 			{isAutoPlay && <NumberControl className='mt10' label={__("Duration", "my-social-feeds")} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} onChange={val => updateObject("slider", "autoPlayDelay", val)} />}
 
 			<ToggleControl className='mt10' label={__("Mouse Wheel", "my-social-feeds")} checked={isMouseWheel} onChange={val => updateObject("slider", "isMouseWheel", val)} />
-
-			{/* <ToggleControl className='mt10' label={__("Grab Cursor", "my-social-feeds")} checked={isGrabCursor} onChange={val => updateObject("slider", "isGrabCursor", val)}/> */}
 		</PanelBody>}
 
 	</>

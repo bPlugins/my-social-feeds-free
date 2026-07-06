@@ -104970,17 +104970,7 @@ const General = ({
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Layout", "my-social-feeds"),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Select", "my-social-feeds"),
-    value: layout,
-    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.layoutOpt,
-    onChange: val => setAttributes({
-      layout: val
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl
-  }), isPins && (layout === 'default' || layout === 'slider') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+  }, isPins && (layout === 'default' || layout === 'slider') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
     className: "mt15",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ratio', 'my-social-feeds'),
     labelPosition: "side",
@@ -105030,7 +105020,10 @@ const General = ({
     }),
     units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.pxUnit)(40), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.perUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.emUnit)(2.5)],
     isResetValueOnUnitChange: true
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('There are 3 type of layout (masonry, justified, slider) are only available in the Premium version.', 'my-social-feeds'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Lightbox", "my-social-feeds"),
     initialOpen: false
@@ -105073,86 +105066,6 @@ const General = ({
         }
       }
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Toggle1to1", "my-social-feeds"),
-    checked: toggle1to1,
-    onChange: val => setAttributes({
-      fancyApps: {
-        ...fancyApps,
-        middle: {
-          ...middle,
-          toggle1to1: val
-        }
-      }
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("RotateCCW", "my-social-feeds"),
-    checked: rotateCCW,
-    onChange: val => setAttributes({
-      fancyApps: {
-        ...fancyApps,
-        middle: {
-          ...middle,
-          rotateCCW: val
-        }
-      }
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("RotateCW", "my-social-feeds"),
-    checked: rotateCW,
-    onChange: val => setAttributes({
-      fancyApps: {
-        ...fancyApps,
-        middle: {
-          ...middle,
-          rotateCW: val
-        }
-      }
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("FlipX", "my-social-feeds"),
-    checked: flipX,
-    onChange: val => setAttributes({
-      fancyApps: {
-        ...fancyApps,
-        middle: {
-          ...middle,
-          flipX: val
-        }
-      }
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("FlipY", "my-social-feeds"),
-    checked: flipY,
-    onChange: val => setAttributes({
-      fancyApps: {
-        ...fancyApps,
-        middle: {
-          ...middle,
-          flipY: val
-        }
-      }
-    }),
-    isPremium: isPremium,
-    setIsProModalOpen: setProModalOpen,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     className: "mt10",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Slide show", "my-social-feeds"),
@@ -105192,7 +105105,10 @@ const General = ({
         }
       }
     })
-  })), layout === "slider" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('There are 5 type of fancyApps (Toggle1to1, RotateCCW, RotateCW, FlipX and FlipY) are only available in the Premium version.', 'my-social-feeds'))), layout === "slider" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Carousel", "my-social-feeds"),
     initialOpen: false
