@@ -5,7 +5,7 @@ import { PanelBody, TabPanel, TextControl, ToggleControl, SelectControl, __exper
 import { produce } from 'immer';
 
 // Settings Components
-import { Label, ColorsControl, Typography, ShadowControl } from '../../../bpl-tools/Components';
+import { Label, ColorsControl, Typography, ShadowControl, Notice } from '../../../bpl-tools/Components';
 import { BorderControl } from '../../../bpl-tools/Components/Deprecated';
 
 // import { AboutPro, BControlPro, BtnGroupPro, SelectControlPro } from '../../Components/Pro';
@@ -113,13 +113,9 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 
 								<SelectControl className='mt20' label={__('Theme', 'my-social-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
 
-								{['timeline'].includes(type) && <>
-									<BControlPro className='mt20' label={__('Show Header', 'my-social-feeds')} checked={isHeader} onChange={val => updateObj('config', 'isHeader', val)} {...premiumProps} Component={ToggleControl} />
-
-									<BControlPro className='mt10' label={__('Show Footer', 'my-social-feeds')} checked={isFooter} onChange={val => updateObj('config', 'isFooter', val)} {...premiumProps} Component={ToggleControl} />
-								</>
-								}
-								<BControlPro className='mt20' label={__('Language', 'my-social-feeds')} labelPosition='left' value={language} onChange={val => updateObj('config', 'language', val)} options={languages} {...premiumProps} Component={SelectControl} />
+								<Notice status='premium' isIcon={true}>
+									{__('Show header, show footer and language settings are only available in the Premium version.', 'my-social-feeds')}
+								</Notice>
 
 							</PanelBody>}
 
@@ -172,6 +168,11 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 								<br />
 
 								<BoxControl label={__('Padding:', 'my-social-feeds')} value={padding} onChange={val => updateObj('button', 'padding', val)} resetValues={{ top: "6px", right: "10px", bottom: "6px", left: "10px" }} />
+
+								<Notice status='premium' isIcon={true}>
+									{__('Gallery item popup settings are only available in the Premium version.', 'my-social-feeds')}
+								</Notice>
+
 							</PanelBody>}
 						</>
 					}

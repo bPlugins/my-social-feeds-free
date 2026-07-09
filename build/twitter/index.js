@@ -75116,30 +75116,10 @@ const Settings = ({
     value: theme,
     onChange: val => updateObj('config', 'theme', val),
     options: _utils_options__WEBPACK_IMPORTED_MODULE_10__.themes
-  }), ['timeline'].includes(type) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt20",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Header', 'my-social-feeds'),
-    checked: isHeader,
-    onChange: val => updateObj('config', 'isHeader', val),
-    ...premiumProps,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt10",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Footer', 'my-social-feeds'),
-    checked: isFooter,
-    onChange: val => updateObj('config', 'isFooter', val),
-    ...premiumProps,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.BControlPro, {
-    className: "mt20",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Language', 'my-social-feeds'),
-    labelPosition: "left",
-    value: language,
-    onChange: val => updateObj('config', 'language', val),
-    options: _utils_options__WEBPACK_IMPORTED_MODULE_10__.languages,
-    ...premiumProps,
-    Component: _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl
-  })), ['tweet', 'tag'].includes(type) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show header, show footer and language settings are only available in the Premium version.', 'my-social-feeds'))), ['tweet', 'tag'].includes(type) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
     className: "bPlPanelBody addRemoveItems editItem",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Tweet Button', 'my-social-feeds')
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Label, {
@@ -75225,7 +75205,10 @@ const Settings = ({
       bottom: "6px",
       left: "10px"
     }
-  }))))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.AboutProModal, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gallery item popup settings are only available in the Premium version.', 'my-social-feeds')))))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_7__.AboutProModal, {
     isProModalOpen: aboutProOpen,
     setIsProModalOpen: setAboutProOpen,
     link: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_12__.adminUrl)()
