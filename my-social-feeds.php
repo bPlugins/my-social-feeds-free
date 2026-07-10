@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WordPress
+ * Plugin Name: My Social Feeds – Social Feeds Embedder
  * Description: Embed social feeds
  * Version: 1.0.6
  * Author: bPlugins
@@ -114,9 +114,14 @@ if (function_exists('msfbp_fs')) {
 
 			public function load_tiktok_script()
 			{
-?>
-				<script async src="https://www.tiktok.com/embed.js"></script>
-<?php
+				// Third-party embed loaded straight from TikTok; no version query should be appended.
+				wp_enqueue_script(
+					'ttp-tiktok-embed',
+					'https://www.tiktok.com/embed.js',
+					[],
+					null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external script, versionless by design.
+					[ 'in_footer' => true, 'strategy' => 'async' ]
+				);
 			}
 
 			public function enqueue_admin_assets()
@@ -152,10 +157,10 @@ if (function_exists('msfbp_fs')) {
 
 			public function enqueue_common_block_assets()
 			{
-				wp_register_style('fancyapps', MSFBP_PUBLIC_URL . 'css/fancyapps.min.css');
-				wp_register_style('justified', MSFBP_PUBLIC_URL . 'css/justifiedGallery.min.css');
-				wp_register_script('fancyapps', MSFBP_PUBLIC_URL . 'js/fancyapps.min.js', [], MSFBP_VERSION);
-				wp_register_script('justified', MSFBP_PUBLIC_URL . 'js/justifiedGallery.min.js', ['jquery'], MSFBP_VERSION);
+				wp_register_style('fancyapps', MSFBP_PUBLIC_URL . 'css/fancyapps.min.css', [], MSFBP_VERSION);
+				wp_register_style('justified', MSFBP_PUBLIC_URL . 'css/justifiedGallery.min.css', [], MSFBP_VERSION);
+				wp_register_script('fancyapps', MSFBP_PUBLIC_URL . 'js/fancyapps.min.js', [], MSFBP_VERSION, true);
+				wp_register_script('justified', MSFBP_PUBLIC_URL . 'js/justifiedGallery.min.js', ['jquery'], MSFBP_VERSION, true);
 
 				wp_localize_script('ttp-tiktok-player-editor-script', 'ttpPatters', [
 					'patternsImagePath' => MSFBP_PUBLIC_URL . 'images/patterns/',

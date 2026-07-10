@@ -1,4 +1,4 @@
-=== My Social Feeds – Social Feeds Embedder Plugin for WordPress ===
+=== My Social Feeds – Social Feeds Embedder ===
 Contributors: bplugins, abuhayat, farazi1, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
