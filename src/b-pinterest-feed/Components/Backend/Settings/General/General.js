@@ -10,7 +10,7 @@ import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 
 import InsertFeeds from '../../../../../utils/InsertFeeds';
 
-const General = ({ attributes, updateObject, getData, setAttributes, isPremium, setProModalOpen, clientId, allNames }) => {
+const General = ({ attributes, updateObject, getData, setAttributes, clientId }) => {
 	const [device, setDevice] = useState('desktop');
 
 	const { accountInfo, elements, layout, columns, columnGap, rowGap, pinCoverImage, fancyApps, slider } = attributes;

@@ -12,7 +12,7 @@ import JustifiedPackage from './Layout/JustifiedPackage';
 import Authorization from '../../../Components/Authorization';
 
 
-const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttributes, fetchPins, isBackEnd, isPremium }) => {
+const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttributes, fetchPins, isBackEnd }) => {
   const { elements, layout, columns, rowGap, columnGap, fancyApps, accountInfo } = attributes;
   const { isProfile, isPins } = elements;
   const { left, middle, right } = fancyApps;
@@ -77,7 +77,7 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
     "selectControlLabel": __("Choose Connected Account", "my-social-feeds")
   };
 
-  const authorizationMeinProps = { options, onChangeAccount, onChangeBoardName, authorizationProps, isPremium, attributes, setAttributes, blockType: "pinterest", getData };
+  const authorizationMeinProps = { options, onChangeAccount, onChangeBoardName, authorizationProps, attributes, setAttributes, blockType: "pinterest", getData };
 
   if (isBackEnd && (status == 404 || status == 403)) {
     return <Authorization {...authorizationMeinProps} />

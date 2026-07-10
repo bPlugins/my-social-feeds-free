@@ -10,8 +10,8 @@ import options from '../../../../utils/options';
 import { adminUrl } from '../../../../../utils/functions';
 const { emUnit, perUnit, pxUnit, dUnit } = options;
 
-const General = ({ attributes, setAttributes, isPremium, setProModalOpen, videosLists, handleCacheClear, clientId, accounts, loading }) => {
-    const { isProfile, isVideos, feedLayoutStyle, videoCoverImage, isLightbox, isLike, isComment, isView, isProfileImg, isBtn, isPopupContent, columns, columnGap, rowGap, videosInfo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, profileCacheT, videoCacheT, selectedAccountId, authorized } = attributes;
+const General = ({ attributes, setAttributes, videosLists, handleCacheClear, clientId, accounts, loading }) => {
+    const { isProfile, isVideos, feedLayoutStyle, videoCoverImage, isLike, isComment, isView, isProfileImg, isBtn, columns, columnGap, rowGap, videosInfo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, selectedAccountId } = attributes;
 
     const [feedDevice, setFeedDevice] = useState('desktop');
     const [device, setDevice] = useState('desktop');

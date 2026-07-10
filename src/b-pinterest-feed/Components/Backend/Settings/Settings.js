@@ -12,7 +12,7 @@ import General from './General/General';
 import { AboutProModal } from '../../../../../../bpl-tools/ProControls';
 import { adminUrl } from '../../../../twitter/utils/functions';
 
-const Settings = ({ attributes, setAttributes, fetchPins, updateObject, clientId, allNames, isPremium }) => {
+const Settings = ({ attributes, setAttributes, fetchPins, updateObject, clientId, allNames }) => {
 
   const [proModalOpen, setProModalOpen] = useState(false);
 
@@ -28,13 +28,13 @@ const Settings = ({ attributes, setAttributes, fetchPins, updateObject, clientId
             <>
               {"general" === tab.name && (
                 <>
-                  <General allNames={allNames} attributes={attributes} clientId={clientId} updateObject={updateObject} getData={getData} setAttributes={setAttributes} isPremium={isPremium} setProModalOpen={setProModalOpen} />
+                  <General allNames={allNames} attributes={attributes} clientId={clientId} updateObject={updateObject} getData={getData} setAttributes={setAttributes} setProModalOpen={setProModalOpen} />
                 </>
               )}
 
               {"style" === tab.name && (
                 <>
-                  <Style attributes={attributes} updateObject={updateObject} isPremium={isPremium} setProModalOpen={setProModalOpen} />
+                  <Style attributes={attributes} updateObject={updateObject} setProModalOpen={setProModalOpen} />
                 </>
               )}
             </>

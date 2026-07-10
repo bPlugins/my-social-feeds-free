@@ -12,7 +12,6 @@ import Authorization from '../../../Components/Authorization';
 import ClipBoard from '../../../ClipBoard';
 
 const Edit = props => {
-	const isPremium = Boolean(msfbppipecheck ?? false);
 
 	const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
 	const { accessToken } = attributes;
@@ -63,10 +62,10 @@ const Edit = props => {
 		setAttributes({ accessToken: [val] });
 	}
 
-	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, isPremium, attributes, setAttributes };
+	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
 
 	return <>
-		<Settings tokens={updatedData} attributes={attributes} setAttributes={setAttributes} clientId={clientId} setPageNumber={setPageNumber} isPremium={isPremium} />
+		<Settings tokens={updatedData} attributes={attributes} setAttributes={setAttributes} clientId={clientId} setPageNumber={setPageNumber} />
 
 		<div {...blockProps} id={`ifbInstagramFeed-${clientId}`}>
 			{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}

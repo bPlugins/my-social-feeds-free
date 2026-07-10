@@ -7,7 +7,7 @@ const { profileStyle, emUnit, pxUnit } = options;
 import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 import { ColorControl, ColorsControl, Notice, Typography } from '../../../../../../../bpl-tools/Components';
 
-const Style = ({ attributes, setAttributes, isPremium, setProModalOpen, }) => {
+const Style = ({ attributes, setAttributes }) => {
 
     const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, profilebgCTop, profilebgCbottom, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, pLayoutStyle, countNumColor, borderColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnIcon, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
 
@@ -134,9 +134,6 @@ const Style = ({ attributes, setAttributes, isPremium, setProModalOpen, }) => {
             </PanelBody>
 
             <PanelBody className='bPlPanelBody' title={__('Icon', 'my-social-feeds')} initialOpen={false}>
-
-                {/* <BControlPro className="mt10 mb10" label={__('Color', 'my-social-feeds')} value={icon?.color} onChange={val => setAttributes({ icon: { ...icon, color: val } })} isPremium={isPremium} setIsProModalOpen={setProModalOpen} Component={ColorControl} /> */}
-
                 <RangeControl value={icon?.size} onChange={(val) => { setAttributes({ icon: { ...icon, size: val } }) }} min={1} max={100} />
             </PanelBody>
 

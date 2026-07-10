@@ -3,10 +3,10 @@ import { PanelBody, PanelRow, ToggleControl, __experimentalNumberControl as Numb
 import { InlineMediaUpload, Label, Notice } from '../../../../../../../bpl-tools/Components';
 import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 
-const Elements = ({ attributes, setAttributes, isPremium, setProModalOpen, updateObj, isBusiness }) => {
+const Elements = ({ attributes, setAttributes, }) => {
 
-    const { isProfile, profileImg, isFollowBtn, isFollowBtnInFooter, isRemCaptionHash, captionLength, isLoadMore, isCaption, profileInfo, loadMore } = attributes;
-    const { isFollowers, isFollows, isName, name, isBio, bio, followBtnText } = profileInfo || {};
+    const { isProfile, isFollowBtn, isFollowBtnInFooter, isLoadMore, isCaption, profileInfo, loadMore } = attributes;
+    const { followBtnText } = profileInfo || {};
 
     console.log(followBtnText);
 
@@ -36,8 +36,6 @@ const Elements = ({ attributes, setAttributes, isPremium, setProModalOpen, updat
             <ToggleControl label={__('Show Caption', 'my-social-feeds')} checked={isCaption} onChange={val => setAttributes({ isCaption: val })} />
 
             {isCaption && <>
-
-
                 <Notice status='premium' isIcon={true}>{__('Remove caption hashtag, caption length settings are available in the Premium version.', 'my-social-feeds')}</Notice>
             </>}
         </PanelBody>

@@ -1,12 +1,7 @@
 import { useState, useEffect } from 'react';
-// import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
-// import { RichText } from '@wordpress/block-editor';
 import { produce } from 'immer';
 import { withSelect } from "@wordpress/data";
-
-// import { BplMediaPlaceholder } from '../../../../Components';
-// import { tabController } from '../../../../Components/utils/functions';
 
 import '../../editor.scss';
 import Settings from './Settings/Settings';
@@ -15,8 +10,7 @@ import Style from '../Common/Style';
 import ClipBoard from '../../../ClipBoard';
 
 const Edit = props => {
-	const isPremium = Boolean(msfbppipecheck ?? false);
-	const { attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
+	const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
 	const { accountInfo } = attributes;
 	const { userName, boardName } = accountInfo;
 	const [pins, setPins] = useState([]);
@@ -76,13 +70,13 @@ const Edit = props => {
 	}, []);
 
 	return <>
-		<Settings allNames={allNames} clientId={clientId} attributes={attributes} setAttributes={setAttributes} fetchPins={fetchPins} updateObject={updateObject} isPremium={isPremium} />
+		<Settings allNames={allNames} clientId={clientId} attributes={attributes} setAttributes={setAttributes} fetchPins={fetchPins} updateObject={updateObject} />
 
 		<div {...useBlockProps()} id={id}>
 			{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 
 			<Style attributes={attributes} eleId={id} />
-			<Layout isBackEnd={true} allNames={allNames} attributes={attributes} pins={pins} elId={id} status={status} loading={loading} setAttributes={setAttributes} fetchPins={fetchPins} isPremium={isPremium} />
+			<Layout isBackEnd={true} allNames={allNames} attributes={attributes} pins={pins} elId={id} status={status} loading={loading} setAttributes={setAttributes} fetchPins={fetchPins} />
 		</div>
 	</>;
 }

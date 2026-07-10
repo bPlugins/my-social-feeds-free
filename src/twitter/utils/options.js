@@ -6,9 +6,13 @@ export const types = [
 	{ label: __('Timeline', 'my-social-feeds'), value: 'timeline' },
 	{ label: __('Follow Button', 'my-social-feeds'), value: 'follow' },
 	{ label: __('Tweet Button', 'my-social-feeds'), value: 'tweet' },
-	{ label: __('Hashtag', 'my-social-feeds'), value: 'tag' },
-	{ label: __('Video', 'my-social-feeds'), value: 'video' },
-	{ label: __('Post', 'my-social-feeds'), value: 'post' },
+];
+
+// Premium-only feed types — advertised to free users to encourage upgrade.
+export const proFeeds = [
+	{ label: __('Post Feed', 'my-social-feeds'), desc: __('Embed any specific tweet/post', 'my-social-feeds'), value: 'post' },
+	{ label: __('Video Feed', 'my-social-feeds'), desc: __('Show video from any tweet', 'my-social-feeds'), value: 'video' },
+	{ label: __('Hashtag Feed', 'my-social-feeds'), desc: __('Quick tweet with a hashtag', 'my-social-feeds'), value: 'tag' },
 ];
 export const themes = [
 	{ label: __('Dark', 'my-social-feeds'), value: 'dark' },

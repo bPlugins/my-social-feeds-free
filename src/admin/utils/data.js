@@ -5,17 +5,14 @@ import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from
 const slug = 'my-social-feeds';
 
 export const dashboardInfo = (info) => {
-    const { version, isPremium, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
-
-    const proSuffix = isPremium ? ' Pro' : '';
+    const { version, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
 
     return {
-        name: `My Social Feeds${proSuffix}`,
-        displayName: `My Social Feeds${proSuffix} - Social Feeds Embedder Plugin for WordPress`,
+        name: `My Social Feeds`,
+        displayName: `My Social Feeds - Social Feeds Embedder Plugin for WordPress`,
         description: 'Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks.',
         slug,
         version,
-        isPremium,
         hasPro,
         displayOurPlugins: true,
         media: {

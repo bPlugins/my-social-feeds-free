@@ -9,14 +9,14 @@ import { Label, ColorsControl, Typography, ShadowControl, Notice } from '../../.
 import { BorderControl } from '../../../bpl-tools/Components/Deprecated';
 
 // import { AboutPro, BControlPro, BtnGroupPro, SelectControlPro } from '../../Components/Pro';
-import { AboutProModal, BControlPro, BtnGroupPro, SelectControlPro } from '../../../bpl-tools/ProControls';
+import { BtnGroupPro, SelectControlPro } from '../../../bpl-tools/ProControls';
 import { tabController } from '../../../bpl-tools/utils/functions';
 import { emUnit, perUnit, pxUnit, vhUnit } from '../../../bpl-tools/utils/options';
 
 import { generalStyleTabs, yesNoOptions, themes, languages, types, twitterIcons } from './utils/options';
 import { withSelect } from '@wordpress/data';
-import { adminUrl } from './utils/functions';
 import InsertFeeds from '../utils/InsertFeeds';
+import { ProMiniCard } from './Components/ProPromo';
 
 const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, premiumProps, aboutProOpen, setAboutProOpen, clientId }) => {
 	const { userName, type, config, alignment, border, shadow, button, videoPostID } = attributes;
@@ -84,25 +84,15 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 						type && <>
 							<PanelBody className='bPlPanelBody' title={__('Twitter Feed', 'my-social-feeds')}>
 
-								<SelectControlPro className='mt20' label="Type" labelPosition='left' value={type} onChange={val => setAttributes({ type: val })} options={types} proValues={['video', 'post', 'tag']}
+								<SelectControlPro className='mt20' label="Type" labelPosition='left' value={type} onChange={val => setAttributes({ type: val })} options={types} proValues={[]}
 									{...premiumProps} setIsProModalOpen={setAboutProOpen} />
 
 								{['timeline', 'follow', 'tweet'].includes(type) && <>
 									<Label className='mb5'>{__('Username:', 'my-social-feeds')}</Label>
 									<TextControl value={userName} onChange={val => setAttributes({ userName: val })} />
-
-									{/* <SelectControl label={__('Username:', 'my-social-feeds')} options={[{ label: "Select Token", value: '' }, ...userNames]} value={userName} onChange={val => setAttributes({ userName: val })} /> */}
 								</>}
-
-								{['video', 'post'].includes(type) && <>
-									<Label className='mb5'>{__('Post ID:', 'my-social-feeds')}</Label>
-									<TextControl value={videoPostID} onChange={val => setAttributes({ videoPostID: val })} />
-
-									{/* <SelectControl options={[{ label: "Select Token", value: '' }, ...postIds]} value={videoPostID} onChange={val => setAttributes({ videoPostID: val })} />
-									<small>{__('https://twitter.com/spacesudoer/status/1732827373249438073', 'my-social-feeds')}</small> */}
-								</>}
+								<ProMiniCard />
 							</PanelBody>
-
 
 							{['video', 'post', 'timeline'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Config', 'my-social-feeds')} initialOpen={false}>
 								<UnitControl label={__('Width:', 'my-social-feeds')} labelPosition='left' value={width} onChange={val => updateObj('config', 'width', val)} units={[pxUnit(610), emUnit(35), perUnit(100)]} />
@@ -179,26 +169,6 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 				</>}
 			</>}</TabPanel>
 		</InspectorControls>
-
-
-		<AboutProModal isProModalOpen={aboutProOpen} setIsProModalOpen={setAboutProOpen} link={adminUrl()}>
-			<li>&emsp;<strong>{__('Tweet Button: ', 'my-social-feeds')}</strong>{__('Quick tweet with the text', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Hastag Button: ', 'my-social-feeds')}</strong>{__('Quick tag with the text', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Header: ', 'my-social-feeds')}</strong>{__('Hide the timeline header', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Footer: ', 'my-social-feeds')}</strong>{__('Hide the timeline footer', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Language: ', 'my-social-feeds')}</strong>{__('Select language for the timeline', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Video: ', 'my-social-feeds')}</strong>{__('Video from any twitter post', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Post: ', 'my-social-feeds')}</strong>{__('Show Twitter Spacific Post', 'my-social-feeds')}</li>
-
-			<li>&emsp;<strong>{__('Button Icon: ', 'my-social-feeds')}</strong>{__('You Can change the Button Icon', 'my-social-feeds')}</li>
-		</AboutProModal>
-
 
 		<BlockControls>
 			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Twitter Alignment')} alignmentControls={[

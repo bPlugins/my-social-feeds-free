@@ -2,9 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { SelectControl, TextControl, Button } from '@wordpress/components';
 import { Label } from '../../../bpl-tools/Components';
 
-const Authorization = ({ isPremium, authorizationProps, options, onChangeAccount, onChangeBoardName, blockType, getData, attributes }) => {
-    // const slug = isPremium ? '/wp-admin?page=my-social-feeds#/settings' : '/wp-admin/tools.php?page=my-social-feeds#/settings';
-
+const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeBoardName, blockType, getData, attributes }) => {
     const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/settings';
 
     const redirect = `${location.origin}${slug}`;

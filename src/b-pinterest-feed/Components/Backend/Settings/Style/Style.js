@@ -5,9 +5,7 @@ import { Background, ColorControl, ColorsControl, Label, Typography } from '../.
 import { BDevice, BorderControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { produce } from 'immer';
 
-import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
-
-const Style = ({ attributes, updateObject, isPremium, setProModalOpen }) => {
+const Style = ({ attributes, updateObject }) => {
     const [device, setDevice] = useState('desktop');
     const { profileWrapper, image, name, about, countArea, button } = attributes;
     const { background } = profileWrapper;

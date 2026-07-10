@@ -9,10 +9,9 @@ import Table from './Elements/Table';
 
 const TikTokSettings = ({ onBack, props, fetchAccounts, loading, setLoading, accounts }) => {
 
-    const { isPremium } = props;
     const nonce = ttpAdminData?.dataGet;
     const state = generateString(12);
-    // const slug = 'isPremium ? `/wp-admin?page=my-social-feeds` : `/wp-admin/tools.php?page=my-social-feeds`';
+
     const slug = '/wp-admin/edit.php?post_type=msfbp';
     // const redirect = `${location.origin}${slug}&isCloseModal=lbb_auth_modal&nonce=${nonce}`;
     // const connectUrl = `https://api.bplugins.com/tiktok-landing/?state=${state}&redirect_url=${redirect}`;

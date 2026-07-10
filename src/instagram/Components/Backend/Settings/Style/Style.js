@@ -7,7 +7,7 @@ import { BorderControl, SpaceControl } from '../../../../../../../bpl-tools/Comp
 import { emUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { captionStyles, captionStylesPro, imgHoverEffects } from '../../../../utils/options';
 
-const Style = ({ attributes, setAttributes, updateObj, isPremium, setProModalOpen }) => {
+const Style = ({ attributes, setAttributes, updateObj, setProModalOpen }) => {
 
     const { isProfile, profileInfo, isCaption, background, padding, border, followBtnColors, followBtnHovColors, imgHoverEffect, captionStyle, captionBG, captionTypo, captionColor } = attributes;
 
@@ -23,9 +23,9 @@ const Style = ({ attributes, setAttributes, updateObj, isPremium, setProModalOpe
         </PanelBody>
 
         {isProfile && <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
-            <UnitControl label={__('Photo Size:', 'my-social-feeds')} labelPosition='left' value={photoSize} onChange={val => updateObj('profileInfo', 'photoSize', val)} units={[pxUnit(55), emUnit(3.5)]} isPremium={isPremium} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
+            <UnitControl label={__('Photo Size:', 'my-social-feeds')} labelPosition='left' value={photoSize} onChange={val => updateObj('profileInfo', 'photoSize', val)} units={[pxUnit(55), emUnit(3.5)]} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
 
-            <UnitControl className='mt15' label={__('Photo Size in Popup:', 'my-social-feeds')} labelPosition='left' value={popupPhotoSize} onChange={val => updateObj('profileInfo', 'popupPhotoSize', val)} units={[pxUnit(55), emUnit(3.5)]} isPremium={isPremium} Component={UnitControl} setIsProModalOpen={setProModalOpen} />
+            <UnitControl className='mt15' label={__('Photo Size in Popup:', 'my-social-feeds')} labelPosition='left' value={popupPhotoSize} onChange={val => updateObj('profileInfo', 'popupPhotoSize', val)} units={[pxUnit(55), emUnit(3.5)]} Component={UnitControl} setIsProModalOpen={setProModalOpen} />
 
             <ColorControl label={__('Username Color:', 'my-social-feeds')} value={userNameColor} onChange={val => updateObj('profileInfo', 'userNameColor', val)} defaultColor='#4527a4' />
 

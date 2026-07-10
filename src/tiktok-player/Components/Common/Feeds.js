@@ -8,7 +8,7 @@ import Authorization from '../../../Components/Authorization';
 
 const Feeds = (props) => {
 
-	const { attributes, elId, directory, isBackend = false, react: { useEffect, useState }, accounts = [], isPremium, setAttributes } = props;
+	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes } = props;
 
 	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, pLayoutStyle, feedLayoutStyle, shareBtn, isBio, isBtn, loadMoreBtn, loadMoreBtnColors, viewLoadBtnIcon, clearCache, videoCacheT, profileCacheT, authorized } = attributes;
 
@@ -136,7 +136,7 @@ const Feeds = (props) => {
 		setAttributes({ selectedAccountId: val });
 	}
 
-	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, isPremium, attributes, setAttributes };
+	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
 
 	if (!selectedAccountId && !fallbackAccountId) {
 		if (isBackend) {

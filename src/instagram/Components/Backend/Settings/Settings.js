@@ -14,7 +14,7 @@ import General from './General/General';
 import Elements from './Elements/Elements';
 import Style from './Style/Style';
 
-const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, isPremium }) => {
+const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, }) => {
 	const { accounts, accessToken, } = attributes;
 
 	const { allAccounts, loading: allAccLoading } = useAllAccounts(accessToken);
@@ -40,7 +40,7 @@ const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, 
 	}
 
 	const isBusiness = 'business' === blockAccounts[0]?.connectType;
-	const globalAttr = { attributes, setAttributes, isPremium, clientId, tokens };
+	const globalAttr = { attributes, setAttributes, clientId, tokens };
 
 	return <><InspectorControls>
 		<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>

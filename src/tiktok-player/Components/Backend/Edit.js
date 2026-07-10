@@ -13,7 +13,6 @@ const Edit = (props) => {
 	const [accounts, setAccounts] = useState([]);
 	useEffect(() => tabController(), [isSelected]);
 
-	const isPremium = Boolean(msfbppipecheck ?? false);
 	const shortcode = `[msfbp-social-feeds id=${currentPostId}]`;
 
 	useEffect(() => {
@@ -51,13 +50,13 @@ const Edit = (props) => {
 
 	return (
 		<>
-			<Settings attributes={attributes} elId={id} setAttributes={setAttributes} clientId={clientId} accounts={accounts} isPremium={isPremium} />
+			<Settings attributes={attributes} elId={id} setAttributes={setAttributes} clientId={clientId} accounts={accounts} />
 
 			<div {...useBlockProps()} id={id}>
 				{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 				<Style attributes={attributes} elId={id} />
 
-				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} react={{ useState, useEffect, useRef }} isPremium={isPremium} />
+				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} react={{ useState, useEffect, useRef }} />
 			</div>
 		</>
 	);

@@ -18,8 +18,8 @@ import { AboutProModal } from '../../../../../../bpl-tools/ProControls';
 import { adminUrl } from '../../../../twitter/utils/functions';
 const { generalStyleTabs } = options;
 
-const Settings = ({ attributes, elId, setAttributes, clientId, accounts, isPremium }) => {
-	const { videosLists, overlyIconColor, overlyIcon, viewLoadBtnIcon, loadMoreBtnColors, authorized, clearCache, profileCacheT, videoCacheT, selectedAccountId } = attributes;
+const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
+	const { videosLists, overlyIconColor, overlyIcon, viewLoadBtnIcon, loadMoreBtnColors, clearCache, profileCacheT, videoCacheT, selectedAccountId } = attributes;
 
 	const [loading, setLoading] = useState(false);
 	const [proModalOpen, setProModalOpen] = useState(false);
@@ -77,28 +77,10 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts, isPremi
 		btnTiktok(loadMoreBtnColors?.color, viewLoadBtnIcon?.size);
 	}, [viewLoadBtnIcon]);
 
-	const requireAtt = { attributes, setAttributes, isPremium, setProModalOpen, clientId }
+	const requireAtt = { attributes, setAttributes, setProModalOpen, clientId }
 
 	return <>
 		<InspectorControls>
-			{/* {authorized ?
-				<div className='ttpAuthorization'>
-					<Button className='ttpAuthBtn' onClick={handleUnauthorized} disabled={loading}>{__('Remove Authorize', 'tiktok')}</Button>
-					<Button className='ttpAuthBtn' disabled={loading} onClick={handleCacheClear}>{__('Clear Cache', 'tiktok')}</Button>
-
-					{loading && <h3 className='wppLoading'><Spinner /></h3>}
-				</div>
-				: <div className='ttpAuthorization'><Button className='ttpAuthBtn' onClick={async () => {
-					const { href, origin, pathname } = window.location;
-					const beforeWPAdmin = pathname?.substring(0, pathname?.indexOf('wp-admin'));
-
-					const pageUrl = origin?.includes('action=edit') ? href : `${origin}${beforeWPAdmin}wp-admin/post.php?post=${postId}&action=edit`;
-					await wp.data.dispatch('core/editor').savePost();
-					window.location.href = `https://api.bplugins.com/tiktok-landing/?state=${state}&redirect_url=${pageUrl}`
-				}} > {__('Add TikTok Account', 'tiktok')}</Button></div>
-			} */}
-
-
 			{accounts?.length > 0 && <TabPanel className='bPlTabPanel ttpTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
 
 				{'general' === tab.name && <General {...requireAtt} videosLists={videosLists} handleCacheClear={handleCacheClear} accounts={accounts} loading={loading} />}
@@ -107,19 +89,6 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts, isPremi
 
 			</>}</TabPanel>}
 		</InspectorControls>
-		{/* Moadal  */}
-		<AboutProModal isProModalOpen={proModalOpen} setIsProModalOpen={setProModalOpen} link={adminUrl()}>
-			<li>{__('Videos per page', 'my-social-feeds')}</li>
-			<li>{__('Show Hide Video Overly like,share and view', 'my-social-feeds')}</li>
-			<li>{__('Video overly icon style', 'my-social-feeds')}</li>
-			<li>{__('Share button text change', 'my-social-feeds')}</li>
-			<li>{__('Share button style', 'my-social-feeds')}</li>
-			<li>{__('Cache time set profile and video', 'my-social-feeds')}</li>
-			<li>{__('Profile 3 layout', 'my-social-feeds')}</li>
-			<li>{__('Profile name style', 'my-social-feeds')}</li>
-			<li>{__('Info style', 'my-social-feeds')}</li>
-			<li>{__('Load more button text change', 'my-social-feeds')}</li>
-		</AboutProModal>
 	</>;
 };
 export default Settings;

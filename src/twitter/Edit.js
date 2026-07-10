@@ -14,13 +14,12 @@ import TweetButton from './Components/Common/TweetButton';
 import { twitterIcon } from './utils/icons';
 import { types } from './utils/options';
 import { BtnGroupPro } from '../../../bpl-tools/ProControls';
-import VideoPost from './Components/Common/VideoPost';
-import Hastag from './Components/Common/Hastag';
 import ClipBoard from '../ClipBoard';
+import { ProPromoCard } from './Components/ProPromo';
 
 const Edit = props => {
-	const isPremium = Boolean(msfbppipecheck ?? false);
-	const { className, attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
+
+	const { attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
 	const { type } = attributes;
 
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
@@ -40,12 +39,7 @@ const Edit = props => {
 		});
 		setAttributes({ [object]: newObj });
 	}
-
-	const premiumProps = {
-		isPremium,
-		setOpen: setAboutProOpen
-	};
-
+	const premiumProps = { setOpen: setAboutProOpen };
 	const id = `etfTwitterFeed-${clientId}`
 
 	return <>
@@ -62,11 +56,11 @@ const Edit = props => {
 					</div>}
 					{type == "follow" && <FollowButton attributes={attributes} />}
 					{type == "tweet" && <TweetButton attributes={attributes} />}
-					{type == "tag" && <Hastag attributes={attributes} />}
-					{['video', 'post'].includes(type) && <VideoPost attributes={attributes} />}
 				</> :
 					<Placeholder icon={twitterIcon('#03A9F4')} instructions={__("Choose a Feed type to get started.", "my-social-feeds")} label={__("Choose a Feed Type", "my-social-feeds")}>
-						<BtnGroupPro value={type} onChange={val => setAttributes({ type: val })} options={types} proValues={['video', 'post', 'tag']} {...premiumProps} setIsProModalOpen={setAboutProOpen} />
+						<BtnGroupPro value={type} onChange={val => setAttributes({ type: val })} options={types} proValues={[]} />
+
+						<ProPromoCard />
 					</Placeholder>}
 			</div>
 		</div>
