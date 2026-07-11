@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: My Social Feeds – Social Feeds Embedder
+ * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
  * Description: Embed social feeds
  * Version: 1.0.6
  * Author: bPlugins
@@ -39,7 +39,7 @@ if (function_exists('msfbp_fs')) {
 	msfbp_fs()->set_basename(false, __FILE__);
 } else {
 
-	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.5');
+	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.6');
 
 	define('MSFBP_DIR_URL', plugin_dir_url(__FILE__));
 	define('MSFBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -78,9 +78,9 @@ if (function_exists('msfbp_fs')) {
 		do_action('msfbp_fs_loaded');
 	}
 
-	require_once MSFBP_DIR_PATH . 'vendor/includes/TiktokAPI.php';
-	require_once MSFBP_DIR_PATH . 'vendor/includes/Instagram.php';
-	require_once MSFBP_DIR_PATH . 'vendor/includes/Pinterest.php';
+	require_once MSFBP_DIR_PATH . 'includes/TiktokAPI.php';
+	require_once MSFBP_DIR_PATH . 'includes/Instagram.php';
+	require_once MSFBP_DIR_PATH . 'includes/Pinterest.php';
 
 	if (!class_exists('MSFBPPlugin')) {
 		class MSFBPPlugin
@@ -102,11 +102,11 @@ if (function_exists('msfbp_fs')) {
 			public function load_classes()
 			{
 
-				require_once MSFBP_DIR_PATH . 'vendor/includes/InstagramAccessTokenSave.php';
-				require_once MSFBP_DIR_PATH . 'vendor/includes/PinterestAccessTokenSave.php';
-				require_once MSFBP_DIR_PATH . 'vendor/includes/TwitterUserNameIdSave.php';
-				require_once MSFBP_DIR_PATH . 'vendor/includes/menu/admin-menu.php';
-				require_once MSFBP_DIR_PATH . 'vendor/includes/post/shortcode.php';
+				require_once MSFBP_DIR_PATH . 'includes/InstagramAccessTokenSave.php';
+				require_once MSFBP_DIR_PATH . 'includes/PinterestAccessTokenSave.php';
+				require_once MSFBP_DIR_PATH . 'includes/TwitterUserNameIdSave.php';
+				require_once MSFBP_DIR_PATH . 'includes/menu/admin-menu.php';
+				require_once MSFBP_DIR_PATH . 'includes/post/shortcode.php';
 				new AccessToken\MSFBP_INSTAGRAM_ACCESS_TOKEN_SAVE();
 				new NameCredentials\MSFBP_PINTEREST_FEED_CREDENTIAL();
 				new NameCredentials\MSFBP_TWITTER_CREDENTIAL();

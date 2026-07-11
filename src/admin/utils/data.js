@@ -9,7 +9,7 @@ export const dashboardInfo = (info) => {
 
     return {
         name: `My Social Feeds`,
-        displayName: `My Social Feeds - Social Feeds Embedder Plugin for WordPress`,
+        displayName: `My Social Feeds - Social Feeds Embedder`,
         description: 'Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks.',
         slug,
         version,
@@ -41,7 +41,7 @@ export const dashboardInfo = (info) => {
         uninstallNonce,
         startButton: {
             label: 'Start Now',
-            url: `${adminUrl}post-new.php?post_type=bsb`
+            url: `${adminUrl}post-new.php?post_type=msfbp`
         }
     }
 }
@@ -272,8 +272,8 @@ export const pricingInfo = {
 }
 
 export const welcomeInfo = (adminUrl) => ({
-    keywords: ['Image', 'Post', 'WooCommerce', 'Video'],
-    keywordsLabel: 'Select Source Type',
+    keywords: ['TikTok', 'Instagram', 'Pinterest', 'Twitter'],
+    keywordsLabel: 'Feeds',
     gettingStarted: {
         tabs: [
             {
@@ -283,24 +283,19 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Add the B Slider Block',
-                        body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b slider</strong> to find and insert the B Slider block.',
-                        link: { url: `${adminUrl}/post-new.php`, label: 'Open Editor' }
+                        title: 'Open the Block Editor',
+                        body: 'Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block.',
+                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
                     },
                     {
                         num: 2,
-                        title: 'Select Source Type',
-                        body: 'Choose your preferred source type below (<strong>image</strong>, <strong>posts</strong>, <strong>woocommerce</strong>, <strong>video</strong>) to configure your slider.'
+                        title: 'Pick a Network & Connect',
+                        body: 'Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block.'
                     },
                     {
                         num: 3,
-                        title: 'Select Layout Type',
-                        body: 'Choose your preferred layout type below (<strong>slider</strong>, <strong>carousel</strong>, <strong>grid</strong>, <strong>thumbnails</strong>) to configure your slider.'
-                    },
-                    {
-                        num: 4,
-                        title: 'Publish',
-                        body: 'Once everything is configured, click Publish. Make sure you have entered the <strong>Title</strong>, <strong>Description</strong>, <strong>Button Text</strong>, and <strong>Button URL</strong>.'
+                        title: 'Customize & Publish',
+                        body: 'Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉'
                     }
                 ]
             },
@@ -311,29 +306,25 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Open ShortCode Generator',
-                        body: 'Go to <strong>B Slider &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Create a New Feed',
+                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode.',
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
                     },
                     {
                         num: 2,
-                        title: 'Select Source Type',
-                        body: 'Choose your preferred source type below (image, posts, woocommerce, video) to configure your slider.'
+                        title: 'Build Your Feed',
+                        body: 'Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site.'
                     },
                     {
                         num: 3,
-                        title: 'Select Layout Type',
-                        body: 'Choose your preferred layout type below (slider, carousel, grid, thumbnails) to configure your slider.'
+                        title: 'Publish & Copy the Shortcode',
+                        body: 'Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard.',
+                        link: { url: `${adminUrl}edit.php?post_type=msfbp`, label: 'All Feeds' }
                     },
                     {
                         num: 4,
-                        title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the ShortCode Generator list — the shortcode <code>[bsb-slider id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard.'
-                    },
-                    {
-                        num: 5,
                         title: 'Paste Anywhere',
-                        body: 'Paste the copied shortcode (e.g. <code>[bsb-slider id=2400]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
+                        body: 'Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end.'
                     }
                 ]
             },
@@ -344,19 +335,19 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>B Slider &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Create a Feed Shortcode',
+                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.',
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
                     },
                     {
                         num: 2,
-                        title: 'Add a Shortcode Widget',
-                        body: 'Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.'
+                        title: 'Add the Shortcode Widget',
+                        body: 'Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear.'
                     },
                     {
                         num: 3,
-                        title: 'Enter & Preview',
-                        body: 'Type <code>[bsb-slider id=2400]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live.'
+                        title: 'Paste & Preview',
+                        body: 'Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away.'
                     }
                 ]
             },
@@ -367,19 +358,19 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>B Slider Block &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the post ID shown in the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Create a Feed Shortcode',
+                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.',
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
                     },
                     {
                         num: 2,
-                        title: 'Open Your Template',
-                        body: 'Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        title: 'Open Your Theme Template',
+                        body: 'Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
                     },
                     {
                         num: 3,
-                        title: 'Render via do_shortcode',
-                        body: 'Add <code>&lt;?php echo do_shortcode(\'[bsb-slider id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
+                        title: 'Render with do_shortcode()',
+                        body: 'Add <code>&lt;?php echo do_shortcode( \'[msfbp-social-feeds id=2460]\' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end.'
                     }
                 ]
             }

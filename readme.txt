@@ -1,4 +1,4 @@
-=== My Social Feeds – Social Feeds Embedder ===
+=== My Social Feeds – Social Feeds Embedder Plugin for WP ===
 Contributors: bplugins, abuhayat, farazi1, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
@@ -184,6 +184,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 = 1.0.6 - 10 June, 2026 =
 * Features to change the text of the 'Follow' and 'Load More' buttons are available.
+* Added new modern dashboard;
 
 = 1.0.5 - 24 April, 2026 =
 * Wordfence Security issues fixed:
