@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
  * Description: Embed social feeds
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3

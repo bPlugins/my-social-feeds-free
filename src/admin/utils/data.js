@@ -381,6 +381,14 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: 'View More Changelogs',
     changelogs: [
         {
+            version: '1.0.7 - 11 July, 2026',
+            type: 'new',
+            list: [
+                'New: Redesigned the Copy Shortcode button with a modern one-click UI (Copy / Copied! states).',
+                'Improvement: Shortcode copy now works on non-secure HTTP/localhost sites via a clipboard fallback.'
+            ]
+        },
+        {
             version: '1.0.4 - 18 April, 2026',
             type: 'security',
             list: [

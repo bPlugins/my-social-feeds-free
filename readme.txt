@@ -185,6 +185,8 @@ https://wordpress.org/support/plugin/my-social-feeds/
 = 1.0.6 - 10 June, 2026 =
 * Features to change the text of the 'Follow' and 'Load More' buttons are available.
 * Added new modern dashboard;
+* New: Redesigned the Copy Shortcode button with a modern one-click UI showing clear 'Copy' and 'Copied!' states.
+* Improvement: Shortcode copy now works reliably on non-secure (HTTP/localhost) sites via a clipboard fallback.
 
 = 1.0.5 - 24 April, 2026 =
 * Wordfence Security issues fixed:
@@ -207,6 +209,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 == Upgrade Notice ==
 
 = 1.0.6 - 10 June, 2026 =
+* New: Redesigned Copy Shortcode button with a modern one-click UI; copy now works on HTTP/localhost too.
 * Features to change the text of the 'Follow' and 'Load More' buttons are available.
 
 = 1.0.5 - 24 April, 2026 =
