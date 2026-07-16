@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
  * Description: Embed social feeds
- * Version: 1.0.7
+ * Version: 1.0.6
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -60,12 +60,13 @@ if (function_exists('msfbp_fs')) {
 					'id'                  => '16150',
 					'slug'                => 'my-social-feeds',
 					'type'                => 'plugin',
+					'public_key'          => 'pk_5a1e06dcd48a4bcb7184e0d809e08',
 					'is_premium'          => false,
 					'menu' 				=>  array(
 						'slug'           => 'edit.php?post_type=msfbp',
 						'first-path'     => 'edit.php?post_type=msfbp&page=my-social-feeds#/pricing',
 						'support'        => false,
-					)
+					) 
 				);
 				$msfbp_fs = fs_lite_dynamic_init($msfbpConfig);
 			}

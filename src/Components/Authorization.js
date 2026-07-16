@@ -3,7 +3,7 @@ import { SelectControl, TextControl, Button } from '@wordpress/components';
 import { Label } from '../../../bpl-tools/Components';
 
 const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeBoardName, blockType, getData, attributes }) => {
-    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/settings';
+    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings';
 
     const redirect = `${location.origin}${slug}`;
     const { accountInfo } = attributes;
