@@ -1,10 +1,10 @@
-=== My Social Feeds – Social Feeds Embedder Plugin for WP ===
+=== My Social Feeds – bring your social content into WordPress ===
 Contributors: bplugins, abuhayat, farazi1, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.0.6
+Stable tag: 1.0.8
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,14 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Changelog ==
 
+= 1.0.8 - 2 December, 2026 =
+* New: Black Friday deal page under the My Social Feeds menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+
+= 1.0.7 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
+
 = 1.0.6 - 10 June, 2026 =
 * Features to change the text of the 'Follow' and 'Load More' buttons are available.
 * Added new modern dashboard;
@@ -207,6 +215,9 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Upgrade to 1.0.7 for Black Friday promotions and latest UI improvements.
 
 = 1.0.6 - 10 June, 2026 =
 * New: Redesigned Copy Shortcode button with a modern one-click UI; copy now works on HTTP/localhost too.

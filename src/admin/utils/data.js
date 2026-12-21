@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { instagramIcon } from '../../instagram/utils/icons';
 import { gridIcon, masonryIcon, pinterest, sliderIcon, tickerIcon, tiktok, twitter } from '../../utils/icons';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
@@ -5,15 +6,19 @@ import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from
 const slug = 'my-social-feeds';
 
 export const dashboardInfo = (info) => {
-    const { version, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+    const { version, isPremium, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', bfcm } = info;
+
+    const proSuffix = isPremium ? ' Pro' : '';
 
     return {
-        name: `My Social Feeds`,
-        displayName: `My Social Feeds - Social Feeds Embedder`,
+        name: `My Social Feeds${proSuffix}`,
+        displayName: `My Social Feeds${proSuffix} - Social Feeds Embedder`,
         description: 'Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks.',
         slug,
         version,
+        isPremium,
         hasPro,
+        bfcm,
         displayOurPlugins: true,
         media: {
             logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
@@ -45,6 +50,54 @@ export const dashboardInfo = (info) => {
         }
     }
 }
+
+// Sale page (the "Black Friday" submenu); dates, discount and coupon come from PHP (MSFBP_Deal)
+export const dealPageInfo = (info) => {
+    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+    const { media, freemius } = dashboardInfo({ version });
+    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+    return {
+        name: 'My Social Feeds',
+        version,
+        media,
+        freemius,
+        deal: {
+            endTime,
+            discount,
+            upTo,
+            coupon,
+            label: __('Black Friday · Cyber Monday', 'my-social-feeds'),
+            licenses: [1, 3, null],
+            featured: 'unlimited',
+            hero: {
+                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock Instagram popups, TikTok profile layouts, Pinterest masonry and justified layouts and your own cache times.', 'my-social-feeds')
+            },
+            spotlight: {
+                licenses: 1,
+                cycle: 'lifetime',
+                items: [
+                    { title: __('Instagram posts in a popup', 'my-social-feeds'), description: __('Open a photo or video with its caption', 'my-social-feeds') },
+                    { title: __('Instagram name and bio', 'my-social-feeds'), description: __('Show them in the profile area', 'my-social-feeds') },
+                    { title: __('Clean Instagram captions', 'my-social-feeds'), description: __('Remove the hashtags from captions', 'my-social-feeds') },
+                    { title: __('Three TikTok profile layouts', 'my-social-feeds'), description: __('Default, Card or Compact', 'my-social-feeds') },
+                    { title: __('TikTok cache time', 'my-social-feeds'), description: __('Choose how long the profile and videos are kept', 'my-social-feeds') },
+                    { title: __('More Pinterest layouts', 'my-social-feeds'), description: __('Masonry, Carousel and Justified', 'my-social-feeds') }
+                ]
+            },
+            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+            supportUrl: 'https://bplugins.com/support/',
+            dashboardUrl,
+            terms: sprintf(
+                /* translators: %s: Last day of the sale. */
+                __('Sale ends %s. Prices are in USD.', 'my-social-feeds'),
+                endDate
+            )
+        }
+    };
+};
 
 export const demoInfo = {
     allInOneLabel: 'See All Demos',

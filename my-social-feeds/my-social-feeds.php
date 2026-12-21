@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
  * Description: Embed social feeds
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -39,7 +39,7 @@ if (function_exists('msfbp_fs')) {
 	msfbp_fs()->set_basename(false, __FILE__);
 } else {
 
-	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.6');
+	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8');
 
 	define('MSFBP_DIR_URL', plugin_dir_url(__FILE__));
 	define('MSFBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -106,8 +106,10 @@ if (function_exists('msfbp_fs')) {
 				require_once MSFBP_DIR_PATH . 'includes/InstagramAccessTokenSave.php';
 				require_once MSFBP_DIR_PATH . 'includes/PinterestAccessTokenSave.php';
 				require_once MSFBP_DIR_PATH . 'includes/TwitterUserNameIdSave.php';
+				require_once MSFBP_DIR_PATH . 'includes/Deal.php';
 				require_once MSFBP_DIR_PATH . 'includes/menu/admin-menu.php';
 				require_once MSFBP_DIR_PATH . 'includes/post/shortcode.php';
+				require_once MSFBP_DIR_PATH . 'includes/BFCMNotice.php';
 				new AccessToken\MSFBP_INSTAGRAM_ACCESS_TOKEN_SAVE();
 				new NameCredentials\MSFBP_PINTEREST_FEED_CREDENTIAL();
 				new NameCredentials\MSFBP_TWITTER_CREDENTIAL();
@@ -183,6 +185,19 @@ if (function_exists('msfbp_fs')) {
 						'color:#4527a4;font-weight:bold',
 						__('Settings', 'my-social-feeds')
 					);
+
+					if ( MSFBP_Deal::isActive() ) {
+						$links['bfcm-deal'] = sprintf(
+							'<a href="%s" style="%s">%s</a>',
+							esc_url( MSFBP_Deal::url() ),
+							esc_attr( 'color: #dc2626; font-weight: 700;' ),
+							esc_html( sprintf(
+								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+								__( 'Get Pro Now and Save %s in this BFCM!', 'my-social-feeds' ),
+								MSFBP_Deal::offText()
+							) )
+						);
+					}
 				}
 				return $links;
 			}

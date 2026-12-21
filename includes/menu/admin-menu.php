@@ -25,7 +25,7 @@ if (!class_exists('msfbp_AdminMenu')) {
 			$page = sanitize_text_field(wp_unslash($_GET['page']));
 
 			// ✅ React pages
-			if (in_array($page, ['my-social-feeds', 'my-social-feeds-settings'], true)) {
+			if (in_array($page, ['my-social-feeds', 'my-social-feeds-settings', MSFBP_Deal::SLUG], true)) {
 
 				wp_enqueue_style('msf-admin-dashboard', MSFBP_DIR_URL . 'build/admin-dashboard.css', [], MSFBP_VERSION);
 
@@ -94,7 +94,16 @@ if (!class_exists('msfbp_AdminMenu')) {
 				id="msfbpDashboard"
 				data-info="<?php echo esc_attr(wp_json_encode([
 					'version'   => MSFBP_VERSION,
-					'adminUrl'  => admin_url()
+					'adminUrl'  => admin_url(),
+					'isPremium' => function_exists( 'msfbp_fs' ) && msfbp_fs()->can_use_premium_code(),
+					'bfcm'      => [
+						'show'       => class_exists( 'MSFBP_BFCM_Notice' ) ? MSFBP_BFCM_Notice::get_instance()->is_active() : false,
+						'nonce'      => wp_create_nonce( 'msfbp_bfcm_dismiss_nonce' ),
+						'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+						'pricingUrl' => MSFBP_Deal::url(),
+						'endTime'    => MSFBP_Deal::endTime() * 1000,
+						'offText'    => MSFBP_Deal::offText(),
+					],
 				])); ?>"
 			></div>
 		<?php }
