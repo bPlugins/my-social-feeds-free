@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import BackBtn from './Elements/BackBtn';
 import fb_prompt from '../../../utils/functions';
 import { generateString } from '../../../tiktok-player/utils/functions';
@@ -7,12 +7,11 @@ import { tiktok } from '../../../utils/icons';
 import Table from './Elements/Table';
 
 
-const TikTokSettings = ({ onBack, props, fetchAccounts, loading, setLoading, accounts }) => {
+const TikTokSettings = ({ onBack, fetchAccounts, loading, setLoading, accounts }) => {
 
     const nonce = ttpAdminData?.dataGet;
     const state = generateString(12);
 
-    const slug = '/wp-admin/edit.php?post_type=msfbp';
     // const redirect = `${location.origin}${slug}&isCloseModal=lbb_auth_modal&nonce=${nonce}`;
     // const connectUrl = `https://api.bplugins.com/tiktok-landing/?state=${state}&redirect_url=${redirect}`;
     const redirectRaw = `${location.origin}/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds&isCloseModal=lbb_auth_modal&nonce=${nonce}`;
@@ -24,12 +23,14 @@ const TikTokSettings = ({ onBack, props, fetchAccounts, loading, setLoading, acc
 
     const removeAccount = async (id) => {
         setLoading(true);
-        await fetch(`${ttpAdminData.ajaxUrl}?action=ttp_remove_account&nonce=${ttpAdminData.nonce}`, {
-            method: 'POST',
-            body: new URLSearchParams({ account_id: id }),
-        });
-        fetchAccounts();
-        setLoading(false);
+        try {
+            await fetch(`${ttpAdminData.ajaxUrl}?action=ttp_remove_account&nonce=${ttpAdminData.nonce}`, {
+                method: 'POST',
+                body: new URLSearchParams({ account_id: id }),
+            });
+        } finally {
+            fetchAccounts();
+        }
     };
 
     useEffect(() => {

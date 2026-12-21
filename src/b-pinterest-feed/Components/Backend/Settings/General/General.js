@@ -2,11 +2,10 @@
 import { useState } from 'react';
 import { __ } from "@wordpress/i18n";
 import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Button } from "@wordpress/components";
-import { effectOpt, layoutOpt, ratioOpt } from '../../../../utils/options';
+import { effectOpt, ratioOpt } from '../../../../utils/options';
 import { Label, Notice } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
-import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 
 import InsertFeeds from '../../../../../utils/InsertFeeds';
 
@@ -18,9 +17,9 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 	const { isProfile, isPins, isImage, isName, isDesc, isFollower, isPin, isBtn } = elements;
 	const { left, middle, right } = fancyApps;
 	const { infobar } = left;
-	const { zoomIn, zoomOut, toggle1to1, rotateCCW, rotateCW, flipX, flipY } = middle;
+	const { zoomIn, zoomOut } = middle;
 	const { slideshow, thumbs, close } = right;
-	const { isLoop, isAutoPlay, autoPlayDelay, isMouseWheel, effect, isGrabCursor } = slider;
+	const { isLoop, isAutoPlay, autoPlayDelay, isMouseWheel, effect } = slider;
 
 	return <>
 
@@ -92,7 +91,7 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 			<ToggleControl className='mt10' label={__("Close", "my-social-feeds")} checked={close} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, close: val } } })} />
 
 			<Notice status='premium' isIcon={true}>
-				{__('There are 5 type of fancyApps (Toggle1to1, RotateCCW, RotateCW, FlipX and FlipY) are only available in the Premium version.', 'my-social-feeds')}
+				{__('The Actual size, Rotate left, Rotate right, Flip horizontal and Flip vertical buttons are only available in the Premium version.', 'my-social-feeds')}
 			</Notice>
 		</PanelBody>
 

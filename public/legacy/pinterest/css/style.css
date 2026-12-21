@@ -1,0 +1,225 @@
+/* Feeds for Pinterest: front-end styles. Per-feed values arrive as CSS custom properties on .bpfeed-feed. */
+
+.bpfeed-feed {
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.bpfeed-feed *,
+.bpfeed-feed *::before,
+.bpfeed-feed *::after {
+	box-sizing: border-box;
+}
+
+.bpfeed-feed.bpfeed-is-loading {
+	min-height: 120px;
+}
+
+.bpfeed-message {
+	margin: 0;
+	padding: 1em;
+	text-align: center;
+}
+
+/* Pin */
+.bpfeed-feed .bpfeed-thumb {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-width: var(--bpfeed-border-width, 0);
+	border-style: var(--bpfeed-border-style, solid);
+	border-color: var(--bpfeed-border-color, transparent);
+	border-radius: var(--bpfeed-radius, 0);
+}
+
+.bpfeed-feed .bpfeed-thumb:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.bpfeed-feed .bpfeed-thumb img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: auto;
+	margin: 0;
+	transition: transform 0.3s ease-out;
+}
+
+.bpfeed-feed .bpfeed-thumb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+}
+
+.bpfeed-feed.bpfeed-has-overlay .bpfeed-thumb::after {
+	background: var(--bpfeed-overlay, transparent);
+}
+
+.bpfeed-feed.bpfeed-has-overlay .bpfeed-thumb:hover::after,
+.bpfeed-feed.bpfeed-has-overlay .bpfeed-thumb:focus-visible::after {
+	opacity: 1;
+}
+
+.bpfeed-feed.bpfeed-has-zoom .bpfeed-thumb:hover img {
+	transform: scale(1.05);
+}
+
+/* Image ratio: grid and carousel */
+.bpfeed-layout-default .bpfeed-thumb,
+.bpfeed-layout-slider .bpfeed-thumb {
+	height: 0;
+	padding-top: var(--bpfeed-ratio, 100%);
+}
+
+.bpfeed-layout-default .bpfeed-thumb img,
+.bpfeed-layout-slider .bpfeed-thumb img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Grid */
+.bpfeed-layout-default .bpfeed-items {
+	display: grid;
+	grid-template-columns: repeat(var(--bpfeed-columns, 4), minmax(0, 1fr));
+	gap: var(--bpfeed-row-gap, 5px) var(--bpfeed-column-gap, 5px);
+}
+
+@media (max-width: 767px) {
+	.bpfeed-layout-default .bpfeed-items {
+		grid-template-columns: repeat(var(--bpfeed-columns-tablet, 2), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 575px) {
+	.bpfeed-layout-default .bpfeed-items {
+		grid-template-columns: repeat(var(--bpfeed-columns-mobile, 1), minmax(0, 1fr));
+	}
+}
+
+/* Masonry: MiniMasonry positions the items */
+.bpfeed-layout-masonry .bpfeed-items {
+	position: relative;
+	width: 100%;
+}
+
+.bpfeed-layout-masonry .bpfeed-item {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+/* Carousel */
+.bpfeed-layout-slider .bpfeed-swiper {
+	width: 100%;
+}
+
+.bpfeed-layout-slider .bpfeed-item {
+	height: auto;
+}
+
+/* Justified: justifiedGallery sizes the items; the link fills its item so the border shows */
+.bpfeed-layout-justified .bpfeed-thumb {
+	position: absolute;
+	inset: 0;
+}
+
+/* "Fade images in" turned off */
+.bpfeed-no-fade .justified-gallery > .jg-entry-visible > a > img {
+	transition: none;
+}
+
+/* Lightbox */
+html.bpfeed-lightbox-open {
+	overflow: hidden;
+}
+
+.bpfeed-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 56px;
+	background: rgba(11, 11, 11, 0.94);
+	box-sizing: border-box;
+}
+
+.bpfeed-lightbox[hidden] {
+	display: none;
+}
+
+.bpfeed-lightbox__image {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.bpfeed-lightbox .bpfeed-lightbox__button {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.4);
+	color: #fff;
+	font: 32px/1 Arial, sans-serif;
+	cursor: pointer;
+	opacity: 0.8;
+}
+
+.bpfeed-lightbox .bpfeed-lightbox__button[hidden] {
+	display: none;
+}
+
+.bpfeed-lightbox .bpfeed-lightbox__button:hover,
+.bpfeed-lightbox .bpfeed-lightbox__button:focus-visible {
+	opacity: 1;
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.bpfeed-lightbox__close {
+	top: 8px;
+	right: 8px;
+}
+
+.bpfeed-lightbox__prev {
+	top: 50%;
+	left: 4px;
+	transform: translateY(-50%);
+}
+
+.bpfeed-lightbox__next {
+	top: 50%;
+	right: 4px;
+	transform: translateY(-50%);
+}
+
+@media (max-width: 575px) {
+	.bpfeed-lightbox {
+		padding: 56px 8px;
+	}
+
+	.bpfeed-lightbox__prev,
+	.bpfeed-lightbox__next {
+		top: auto;
+		bottom: 4px;
+		transform: none;
+	}
+}

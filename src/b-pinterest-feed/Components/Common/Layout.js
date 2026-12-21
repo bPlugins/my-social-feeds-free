@@ -8,8 +8,8 @@ import Slider from './Layout/Slider';
 import SingleItem from './Layout/SingleItem';
 import Justified from './Layout/Justified';
 import { loadingIcon } from '../../utils/icons';
-import JustifiedPackage from './Layout/JustifiedPackage';
 import Authorization from '../../../Components/Authorization';
+import { bindLightbox } from '../../../utils/lightbox';
 
 
 const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttributes, fetchPins, isBackEnd }) => {
@@ -21,31 +21,26 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
   const { slideshow, thumbs, close } = right;
   const justifiedEle = useRef();
 
-  useEffect(() => {
-    Fancybox.bind(`[data-fancybox='bpinterest-dialog-${elId}']`, {
-      Toolbar: {
-        display: {
-          left: [
-            infobar && "infobar"
-          ],
-          middle: [
-            zoomIn && "zoomIn",
-            zoomOut && "zoomOut",
-            toggle1to1 && "toggle1to1",
-            rotateCCW && "rotateCCW",
-            rotateCW && "rotateCW",
-            flipX && "flipX",
-            flipY && "flipY",
-          ],
-          right: [
-            slideshow && "slideshow",
-            thumbs && "thumbs",
-            close && "close"
-          ],
-        },
-      },
-    });
-  }, [fancyApps]);
+  // The saved fancyApps toggles, under Peekbox's button names.
+  useEffect(() => bindLightbox(`bpinterest-dialog-${elId}`, {
+    toolbar: {
+      start: [infobar && 'counter'].filter(Boolean),
+      center: [
+        zoomIn && 'zoomIn',
+        zoomOut && 'zoomOut',
+        toggle1to1 && 'actualSize',
+        rotateCCW && 'rotateLeft',
+        rotateCW && 'rotateRight',
+        flipX && 'flipH',
+        flipY && 'flipV',
+      ].filter(Boolean),
+      end: [
+        slideshow && 'slideshow',
+        thumbs && 'thumbnails',
+        close && 'close',
+      ].filter(Boolean),
+    },
+  }), [elId, JSON.stringify(fancyApps)]);
 
   if (loading) {
     return <div className='loadingArea'>{loadingIcon}</div>
@@ -93,7 +88,8 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
 
       {layout == "masonry" && (
         <ResponsiveMasonry columnsCountBreakPoints={{ 0: columns?.mobile, 576: columns?.tablet, 768: columns?.desktop }}>
-          <Masonry columnsCount={3} gutter={`${rowGap} ${columnGap}`}>
+          {/* gutter is one length (the column width is calculated from it); the row gap goes on each column. */}
+          <Masonry columnsCount={3} gutter={columnGap || '0px'} itemStyle={{ gap: rowGap || '0px' }}>
             {pins?.pins?.map((pin, index) => {
               return <SingleItem key={index} pin={pin} elId={elId} />
             })}
@@ -107,7 +103,6 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
         <Justified justifiedEle={justifiedEle} attributes={attributes} pins={pins} elId={elId} />
       }
 
-      {/* {layout == "justified" && <JustifiedPackage attributes={attributes} pins={pins} elId={elId} />} */}
     </div>}
   </div>
 }

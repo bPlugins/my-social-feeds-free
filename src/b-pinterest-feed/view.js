@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const RenderLayout = ({ attributes, id }) => {
-	const { accountInfo } = attributes;
+	const { accountInfo, boardSig = '' } = attributes;
 	const { userName, boardName } = accountInfo;
 	const [pins, setPins] = useState([]);
 	const [status, setStatus] = useState();
@@ -31,7 +31,7 @@ const RenderLayout = ({ attributes, id }) => {
 	useEffect(() => {
 		setLoading(true);
 		const fetchPins = async () => {
-			const res = await fetch(`${bPinterestData?.ajaxUrl}?action=bPinterestAjaxRequest&userName=${userName}&boardName=${boardName}&nonce=${bPinterestData?.nonce}`);
+			const res = await fetch(`${bPinterestData?.ajaxUrl}?${new URLSearchParams({ action: 'bPinterestAjaxRequest', userName: userName || '', boardName: boardName || '', sig: boardSig, nonce: bPinterestData?.nonce || '' })}`);
 			const response = await res.json();
 			setPins(response.data?.data);
 			setStatus(response.data);

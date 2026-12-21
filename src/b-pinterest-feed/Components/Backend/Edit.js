@@ -57,11 +57,9 @@ const Edit = props => {
 				`${msfAuthorization?.ajaxUrl}?action=msfbp-get-pinterest-credentials&nonce=${msfAuthorization?.nonce}`
 			);
 			const data = await res.json();
-			setAllNames(data?.data);
-		} catch (e) {
-			console.error(e);
-		} finally {
-			// setLoading(false);
+			setAllNames(data?.data || []);
+		} catch {
+			setAllNames([]);
 		}
 	};
 

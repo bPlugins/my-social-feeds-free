@@ -56,10 +56,13 @@ export const isSameArray = (array1, array2, key) => {
 
 export const hasIdInAccounts = (accounts = [], user_id) => accounts?.map(a => a.user_id)?.includes(user_id);
 
+// Text from Instagram must not become HTML. Only & < > are escaped, so no "#" is added for the hashtag links.
+export const escapeHtml = (text = '') => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export const addHashtagLinks = (caption = '') => {
 	const hashtagRegex = /#[\w]+/g;
 
-	const linkedText = caption?.replace(hashtagRegex, (match) => {
+	const linkedText = escapeHtml(caption).replace(hashtagRegex, (match) => {
 		const hashtag = match.slice(1);
 		const link = `<a href='https://www.instagram.com/explore/tags/${hashtag}' target='_blank' rel='noreferrer nofollow noopener'>${match}</a>`;
 		return link;

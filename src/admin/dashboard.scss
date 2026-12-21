@@ -784,3 +784,14 @@ $bg-light: #f3f4f6;
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
+// Error message of the Instagram settings card (same shape as .ig-success-msg).
+.ig-settings-card .ig-error-msg {
+	padding: 10px 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	background: rgba(220, 38, 38, 0.08);
+	border: 1px solid rgba(220, 38, 38, 0.3);
+	color: #b91c1c;
+	margin: 12px 0;
+}

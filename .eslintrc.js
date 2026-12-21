@@ -17,7 +17,7 @@ module.exports = {
 	globals: {
 		wp: 'readonly',
 		jQuery: 'readonly',
-		Fancybox: 'readonly',
+		Peekbox: 'readonly',
 		Swiper: 'readonly',
 		ttpLayer: 'readonly',
 		ttpAdminData: 'readonly',

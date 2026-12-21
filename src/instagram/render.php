@@ -16,6 +16,15 @@ $msfbp_public_accounts = array_map( function ( $acc ) {
 
 $msfbp_c_id = isset( $attributes['cId'] ) ? $attributes['cId'] : '';
 
+// The block's access token stays on the server: the page gets only a reference, which the feed request sends back.
+$msfbp_token = isset( $attributes['accessToken'] ) && is_array( $attributes['accessToken'] ) ? ( $attributes['accessToken'][0] ?? '' ) : '';
+
+$msfbp_public_attributes                = $attributes;
+$msfbp_public_attributes['accessToken'] = [ '' ];
+$msfbp_public_attributes['tokenRef']    = is_string( $msfbp_token ) && '' !== $msfbp_token && class_exists( 'IFBInstagramFeed' )
+	? IFBInstagramFeed::encodeRef( $msfbp_token, IFBInstagramFeed::cacheSeconds( $attributes['cacheTime'] ?? 30, $attributes['cacheTimePeriod'] ?? 'minutes' ) )
+	: '';
+
 ?>
 <div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
-id='ifbInstagramFeed-<?php echo esc_attr( $msfbp_c_id ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>' data-accounts='<?php echo esc_attr( wp_json_encode( $msfbp_public_accounts ) ); ?>'></div>
+id='ifbInstagramFeed-<?php echo esc_attr( $msfbp_c_id ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $msfbp_public_attributes ) ); ?>' data-accounts='<?php echo esc_attr( wp_json_encode( $msfbp_public_accounts ) ); ?>'></div>

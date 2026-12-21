@@ -5,7 +5,7 @@ import TikTokSettings from './pages/TikTokSettings';
 import { instagram, tiktok } from '../../utils/icons';
 
 
-const AuthorizationSettings = (props) => {
+const AuthorizationSettings = () => {
     const [screen, setScreen] = useState("main");
     const [tokens, setTokens] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -25,8 +25,8 @@ const AuthorizationSettings = (props) => {
             );
             const data = await res.json();
             setTokens(data?.data || []);
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setTokens([]);
         } finally {
             setLoading(false);
         }
@@ -34,12 +34,15 @@ const AuthorizationSettings = (props) => {
 
     const fetchAccounts = async () => {
         setLoading(true);
-        const res = await fetch(`${accountInformation.ajaxUrl}?action=ttp_get_accounts&nonce=${accountInformation.nonce}`);
-        const json = await res.json();
-        setAccounts(json.data || []);
-        console.log(json.data);
-
-        setLoading(false);
+        try {
+            const res = await fetch(`${accountInformation.ajaxUrl}?action=ttp_get_accounts&nonce=${accountInformation.nonce}`);
+            const json = await res.json();
+            setAccounts(json.data || []);
+        } catch {
+            setAccounts([]);
+        } finally {
+            setLoading(false);
+        }
     };
 
     useEffect(() => {
@@ -99,7 +102,7 @@ const AuthorizationSettings = (props) => {
                 <InstagramSettings {...instagramProps} onBack={() => setScreen("main")} />
             )}
             {screen === "tiktok" && (
-                <TikTokSettings {...tiktokProps} props={props} onBack={() => setScreen("main")} />
+                <TikTokSettings {...tiktokProps} onBack={() => setScreen("main")} />
             )}
         </div>
     );

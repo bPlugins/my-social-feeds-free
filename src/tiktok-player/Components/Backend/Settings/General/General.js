@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, TabPanel, TextControl, ToggleControl, SelectControl, RangeControl, Button, __experimentalBoxControl as BoxControl, __experimentalUnitControl as UnitControl, Spinner, Panel } from '@wordpress/components';
+import { PanelBody, PanelRow, ToggleControl, SelectControl, RangeControl, Button, __experimentalUnitControl as UnitControl, Spinner } from '@wordpress/components';
 import { HelpPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
-import { BControlPro, PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
+import { PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
 import InsertFeeds from '../../../../../../src/utils/InsertFeeds';
 
 import options from '../../../../utils/options';
 import { adminUrl } from '../../../../../utils/functions';
-const { emUnit, perUnit, pxUnit, dUnit } = options;
+const { emUnit, perUnit, pxUnit } = options;
 
 const General = ({ attributes, setAttributes, videosLists, handleCacheClear, clientId, accounts, loading }) => {
     const { isProfile, isVideos, feedLayoutStyle, videoCoverImage, isLike, isComment, isView, isProfileImg, isBtn, columns, columnGap, rowGap, videosInfo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, selectedAccountId } = attributes;

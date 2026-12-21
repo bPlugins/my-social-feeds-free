@@ -14,7 +14,7 @@ import SingleItem from './SingleItem';
 
 const Slider = ({ attributes, pins, elId }) => {
     const { columns, columnGap, slider } = attributes;
-    const { isLoop, isAutoPlay, autoPlayDelay, isMouseWheel, effect, isGrabCursor } = slider;
+    const { isLoop, isAutoPlay, autoPlayDelay, isMouseWheel, effect } = slider;
 
     const modules = [Navigation, A11y, Autoplay, Mousewheel, EffectCards, EffectFlip, EffectCoverflow, EffectCube, EffectFade];
     const loop = isLoop ? true : false;

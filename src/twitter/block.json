@@ -13,7 +13,7 @@
 		"key2",
 		"key3"
 	],
-	"textdomain": "easy-twitter",
+	"textdomain": "my-social-feeds",
 	"attributes": {
 		"align": {
 			"type": "string",

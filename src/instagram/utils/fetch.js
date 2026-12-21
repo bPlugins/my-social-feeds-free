@@ -13,37 +13,17 @@ export const fetchTransientData = () => new Promise((resolve, reject) => {
 });
 
 
-export const clearCache = () => {
-	$.ajax({
-		url: ifbLocal?.ajaxURL,
-		type: 'POST',
-		data: {
-			action: 'ifbDeleteTransient'
-		},
-		success: () => {
-			// eslint-disable-next-line no-console
-			console.log('Cached cleared!');
-		},
-		error: (error) => {
-			// eslint-disable-next-line no-console
-			console.error('Error on clear cache:', error);
-		},
-	});
-};
 
-export const fetchUserWithData = async token => {
-	const user = await fetch(`https://graph.instagram.com/me?fields=id,username,media_count,account_type&access_token=${token}`).then(res => res?.json());
 
-	const data = await fetch(`https://graph.instagram.com/me/media?fields=id,username,media_type,media_url,thumbnail_url,caption,permalink,timestamp,children{id,media_type,media_url,thumbnail_url,permalink,timestamp}&access_token=${token}&limit=100`).then(res => res?.json());
-	// const data = await fetch(`https://graph.instagram.com/me/media?fields=id,username,media_type,media_url,thumbnail_url,caption,permalink,timestamp,comments_count,like_count,children{id,media_type,media_url,thumbnail_url,permalink,timestamp}&access_token=${token}&limit=100`).then(res => res?.json());
-
-	return {
-		user,
-		userData: {
-			[user?.username]: {
-				media: data?.data,
-				page: data?.paging?.cursors
-			}
-		}
+// Profile and media come from the server, which keeps the token: the page sends its reference, the editor sends the token with a nonce.
+export const fetchInstagramFeed = async ({ ref = '', token = '', cacheTime = '', cacheTimePeriod = '' }) => {
+	const body = new URLSearchParams({ action: 'msfbp_instagram_feed', ref, token, cacheTime: cacheTime ?? '', cacheTimePeriod: cacheTimePeriod ?? '' });
+	if (token && window.msfAuthorization?.nonce) {
+		body.append('nonce', window.msfAuthorization.nonce);
 	}
+
+	const res = await fetch(ifbLocal?.ajaxURL, { method: 'POST', body, credentials: 'same-origin' });
+	const json = await res.json();
+
+	return json?.success ? json.data : {};
 }

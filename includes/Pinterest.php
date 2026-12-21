@@ -34,43 +34,65 @@ if( !class_exists( 'bPinterestFeed' ) ){
                 rawurlencode( $boardName )
             );
 
-            $response = $this->get_pinterest_data($url);
-        
-            if (is_wp_error($response)) {
-                wp_send_json_error($response->get_error_message());
+            // Each board is fetched once an hour; a failed answer is kept for a few minutes so it is not asked again on every page view.
+            $hash   = md5( strtolower( $userName . '/' . $boardName ) );
+            $key    = 'msfbp_pinterest_' . $hash;
+            $last   = 'msfbp_pinterest_last_' . $hash; // The last good answer, kept for a week.
+            $cached = get_transient( $key );
+            $editor = current_user_can( 'edit_posts' );
+
+            // In the editor a failed board is asked again, so a fixed name shows at once.
+            if ( is_array( $cached ) && ( ! empty( $cached['success'] ) || ! $editor ) ) {
+                wp_send_json( $cached );
+            }
+
+            // Visitors may only have Pinterest asked about a board that a page of this site shows: render.php signs it.
+            $sig = isset( $_GET['sig'] ) ? sanitize_text_field( wp_unslash( $_GET['sig'] ) ) : '';
+            if ( ! $editor && ! hash_equals( self::boardSig( $userName, $boardName ), $sig ) ) {
+                $good = get_transient( $last );
+                is_array( $good ) ? wp_send_json( $good ) : wp_send_json_error( 403 );
+            }
+
+            $result = $this->get_pinterest_data( $url );
+
+            if ( $result['success'] ) {
+                set_transient( $last, $result, WEEK_IN_SECONDS );
             } else {
-                $response_code = wp_remote_retrieve_response_code($response);
-                if ($response_code != 200) {
-                    wp_send_json_error( $response_code);
-                }
-        
-                $body = wp_remote_retrieve_body($response);
-                $data = json_decode($body, true);
-        
-                if (json_last_error() === JSON_ERROR_NONE) {
-                    wp_send_json_success($data);
-                } else {
-                    wp_send_json_error('Error decoding JSON response.');
-                }
+                // When Pinterest fails, the last good pins are shown instead of an error.
+                $good   = get_transient( $last );
+                $result = is_array( $good ) ? $good : $result;
             }
-        
-            wp_die();
+            set_transient( $key, $result, ! empty( $result['success'] ) ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+
+            wp_send_json( $result );
         }
-        
-        private function get_pinterest_data($url, $retries = 3) {
-            $response = wp_remote_get($url, ['timeout' => 15]);
-        
-            if (is_wp_error($response)) {
-                if ($retries > 0) {
-                    sleep(2); // wait for 2 seconds before retrying
-                    return $this->get_pinterest_data($url, $retries - 1);
-                } else {
-                    return $response;
-                }
+
+        // The signature render.php puts on the page for the block's board.
+        public static function boardSig( $userName, $boardName ) {
+            $board = strtolower( sanitize_text_field( (string) $userName ) . '/' . sanitize_text_field( (string) $boardName ) );
+            return hash_hmac( 'sha256', $board, wp_salt( 'nonce' ) . '|msfbp-pinterest' );
+        }
+
+        // One request, no retries: a visitor's request must not hold the site for long.
+        private function get_pinterest_data( $url ) {
+            $response = wp_remote_get( $url, [ 'timeout' => 10 ] );
+
+            if ( is_wp_error( $response ) ) {
+                return [ 'success' => false, 'data' => $response->get_error_message() ];
             }
-        
-            return $response;
-        }        
+
+            $response_code = wp_remote_retrieve_response_code( $response );
+            if ( 200 !== (int) $response_code ) {
+                return [ 'success' => false, 'data' => $response_code ];
+            }
+
+            $data = json_decode( wp_remote_retrieve_body( $response ), true );
+            if ( JSON_ERROR_NONE !== json_last_error() ) {
+                return [ 'success' => false, 'data' => 'Error decoding JSON response.' ];
+            }
+
+            return [ 'success' => true, 'data' => $data ];
+        }
 
         public function onInit()
         {

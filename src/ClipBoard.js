@@ -38,9 +38,6 @@ const ClipBoard = ({ shortcode }) => {
         if (ok) {
             setHasCopied(true);
             setTimeout(() => setHasCopied(false), 2000);
-        } else {
-            // eslint-disable-next-line no-console
-            console.error("Failed to copy shortcode");
         }
     };
 

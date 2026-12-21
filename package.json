@@ -21,12 +21,10 @@
 		"zip": "npm run build && npm run find-ds && rm -f my-social-feeds.zip && zip -r my-social-feeds.zip index.php my-social-feeds.php readme.txt includes vendor build public assets languages -x '*.DS_Store' -x '*.map'"
 	},
 	"dependencies": {
-		"immer": "^10.1.1",
-		"install": "^0.13.0",
-		"react-justified-grid": "^1.0.0",
-		"react-responsive-masonry": "^2.7.1",
-		"react-router-dom": "^7.9.6",
-		"swiper": "^12.0.3"
+		"immer": "^11.2.15",
+		"react-responsive-masonry": "^2.9.1",
+		"react-router-dom": "^7.18.8",
+		"swiper": "^14.5.0"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",

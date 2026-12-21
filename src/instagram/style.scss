@@ -299,6 +299,16 @@ $secondaryColor: #8344c5;
 	}
 }
 
+// Peekbox lightbox: the popup fills its box, up to 1140px wide.
+.msfbp-peekbox {
+	--peekbox-panel-padding: 0;
+	--peekbox-content-max: 1140px;
+
+	.ifbPopupContent {
+		max-width: 100%;
+	}
+}
+
 .ifbPopupContent {
 	width: 1140px;
 	max-width: calc(100% - 100px);

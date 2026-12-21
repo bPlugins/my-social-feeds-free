@@ -8,6 +8,7 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
     const [accessToken, setAccessToken] = useState({ label: "", value: "" });
     const [showInputBox, setShowInputBox] = useState(false);
     const [successMsg, setSuccessMsg] = useState("");
+    const [errorMsg, setErrorMsg] = useState("");
 
 
     useEffect(() => {
@@ -18,6 +19,7 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
 
     // Save Token
     const handleSaveToken = async () => {
+        setErrorMsg("");
         try {
             setLoading(true);
 
@@ -37,10 +39,12 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
                     setShowInputBox(false);
                     setSuccessMsg("");
                 }, 1000);
+            } else {
+                setErrorMsg(__('The token could not be saved. Please try again.', 'my-social-feeds'));
             }
 
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setErrorMsg(__('The token could not be saved. Please try again.', 'my-social-feeds'));
         } finally {
             setLoading(false);
         }
@@ -49,7 +53,7 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
 
     // Delete
     const handleDeleteToken = async (index) => {
-
+        setErrorMsg("");
         try {
             const res = await fetch(
                 `${msfAuthorization?.ajaxUrl}?action=msfbp-delete-instagram-access-token&nonce=${msfAuthorization?.nonce}&index=${index}`
@@ -57,9 +61,11 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
             const data = await res.json();
             if (data?.success) {
                 setTokens((prev) => prev.filter((_, i) => i !== index));
+            } else {
+                setErrorMsg(__('The token could not be deleted. Please try again.', 'my-social-feeds'));
             }
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setErrorMsg(__('The token could not be deleted. Please try again.', 'my-social-feeds'));
         }
     };
 
@@ -90,6 +96,7 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
                         <button className="ig-btn ig-btn-primary" onClick={handleSaveToken}> Save </button>
                         {successMsg && <div className="ig-success-msg">{successMsg}</div>}
                     </div>}
+                {errorMsg && <div className="ig-error-msg" role="alert">{errorMsg}</div>}
                 {!showInputBox && <Table blockType="instagram" ValueName="Access Token" tokens={tokens} handleDeleteToken={handleDeleteToken} />}
             </div>
         </div>

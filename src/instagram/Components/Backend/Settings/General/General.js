@@ -1,13 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, TabPanel, RangeControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Dashicon, CheckboxControl, TextControl } from '@wordpress/components';
-import { BtnGroup, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Dashicon } from '@wordpress/components';
+import { Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
-import { blockTypeOpt, timePeriods } from '../../../../utils/options';
+import { timePeriods } from '../../../../utils/options';
 import { remLocal } from '../../../../not_used/services';
-import { BControlPro, PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
-import { useSelect, dispatch } from "@wordpress/data";
+import { PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
 import InsertFeeds from '../../../../../utils/InsertFeeds';
 import { adminUrl } from '../../../../../twitter/utils/functions';
 
@@ -16,14 +15,9 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
     const { accessToken, itemVisible, columns, columnGap, rowGap, cacheTime,
         cacheTimePeriod, cId, blockType } = attributes;
 
-    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/settings';
+    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings';
     const redirect = `${location.origin}${slug}`;
 
-
-    const insertBlockType = (type) => {
-        const block = wp.blocks.createBlock(type);
-        return dispatch('core/block-editor').replaceBlock(clientId, block);
-    };
 
     const [device, setDevice] = useState('desktop');
     return <>

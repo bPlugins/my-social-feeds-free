@@ -18,8 +18,8 @@ const useUser = (account) => {
 					.then(data => {
 						setData(data);
 					})
-					// eslint-disable-next-line no-console
-					.catch(console.error)
+					// A failed request shows the error message of ProfileName.
+					.catch(() => setData({ error: {} }))
 					.finally(() => {
 						setLoading(false);
 					});

@@ -1,32 +1,12 @@
-import { useEffect, useRef } from 'react';
- 
+import { useRef } from 'react';
+
 import Profile from '../Elements/Profile';
-import { addHashtagLinks, remHashtag, truncate } from '../../utils/functions';
+import { addHashtagLinks, escapeHtml, remHashtag, truncate } from '../../utils/functions';
 import { instagramIcon, carouselIcon, playIcon } from '../../utils/icons';
 
 const Item = ({ attributes, user, feed, index }) => {
 	const { cId, isPopup, isLink, isLinkNewTab, isCaption, isRemCaptionHash, captionLength, imgHoverEffect, captionStyle } = attributes;
 	const { id, media_type, media_url, thumbnail_url = '', caption, permalink } = feed; // timestamp present in data
-
-	// FancyBox
-	useEffect(() => {
-		Fancybox.bind(`[data-fancybox='ifbPopup-${cId}']`, {
-			Toolbar: {
-				display: [
-					'slideshow',
-					'counter',
-					'zoomIn',
-					'zoomOut',
-					'fullscreen',
-					'thumbs',
-					'close',
-				],
-			},
-			Thumbs: {
-				autoStart: true,
-			}
-		});
-	}, []);
 
 	// Components
 	const LinkCheck = ({ children }) => isLink ? <a href={permalink} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer'>{children}</a> : children;
@@ -34,7 +14,7 @@ const Item = ({ attributes, user, feed, index }) => {
 	const Image = () => <img src={'VIDEO' === media_type ? thumbnail_url : media_url} alt={caption} />
 
 	const Caption = () => isCaption && <div className={`caption ${captionStyle}`}>
-		<p dangerouslySetInnerHTML={{ __html: isRemCaptionHash ? truncate(remHashtag(caption), captionLength) : addHashtagLinks(truncate(caption, captionLength)) }} />
+		<p dangerouslySetInnerHTML={{ __html: isRemCaptionHash ? escapeHtml(truncate(remHashtag(caption), captionLength)) : addHashtagLinks(truncate(caption, captionLength)) }} />
 	</div>
 
 	const Figure = () => <figure className={imgHoverEffect}>
@@ -77,7 +57,7 @@ const Item = ({ attributes, user, feed, index }) => {
 		</div> : null}
 
 
-		{isPopup ? <a href={'VIDEO' === media_type ? thumbnail_url : media_url} data-fancybox={`ifbPopup-${cId}`} data-src={`#ifbPopupContent-${cId}-${id}`} data-caption={caption}>
+		{isPopup ? <a href={'VIDEO' === media_type ? thumbnail_url : media_url} data-msfbp-lightbox={`ifbPopup-${cId}`} data-src={`#ifbPopupContent-${cId}-${id}`} data-caption={escapeHtml(caption)}>
 			<ItemInner />
 		</a> : <LinkCheck><ItemInner /></LinkCheck>}
 	</div>;

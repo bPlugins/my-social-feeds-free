@@ -1,6 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { instagramIcon } from '../../instagram/utils/icons';
-import { gridIcon, masonryIcon, pinterest, sliderIcon, tickerIcon, tiktok, twitter } from '../../utils/icons';
+import { pinterest, tiktok, twitter } from '../../utils/icons';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
 const slug = 'my-social-feeds';

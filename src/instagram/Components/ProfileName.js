@@ -10,8 +10,6 @@ export const ProfileName = ({ account }) => {
 	}
 
 	if (data?.error) {
-		// eslint-disable-next-line no-console
-		console.error(data.error?.message);
 		return <Error message='There is an error while fetching the user' />
 	}
 

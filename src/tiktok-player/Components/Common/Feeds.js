@@ -5,12 +5,13 @@ import getTimeFromString from '../../utils/getTimeFromString';
 import { btnTiktok, contentPreloader } from '../../utils/icons';
 import Default from './components/layout/Default';
 import Authorization from '../../../Components/Authorization';
+import { bindLightbox } from '../../../utils/lightbox';
 
 const Feeds = (props) => {
 
 	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes } = props;
 
-	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, pLayoutStyle, feedLayoutStyle, shareBtn, isBio, isBtn, loadMoreBtn, loadMoreBtnColors, viewLoadBtnIcon, clearCache, videoCacheT, profileCacheT, authorized } = attributes;
+	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, pLayoutStyle, feedLayoutStyle, shareBtn, isBio, isBtn, loadMoreBtn, loadMoreBtnColors, viewLoadBtnIcon, clearCache, videoCacheT, profileCacheT } = attributes;
 
 	const [videos, setVideos] = useState([]);
 	const [userInfo, setUserInfo] = useState({});
@@ -107,12 +108,7 @@ const Feeds = (props) => {
 
 	}, [effectiveAccountId, clearCache, videosLists]);
 
-	useEffect(() => {
-		// Fancybox only if exists
-		if (typeof Fancybox !== 'undefined') {
-			Fancybox.bind(`[data-fancybox='ttp-dialog-${elId}']`, {});
-		}
-	}, []);
+	useEffect(() => bindLightbox(`ttp-dialog-${elId}`), [elId]);
 
 	const handleLoadMore = () => {
 		fetchData(info.cursor);

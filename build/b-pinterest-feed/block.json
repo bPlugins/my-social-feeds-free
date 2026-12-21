@@ -15,7 +15,7 @@
     "social",
     "media"
   ],
-  "textdomain": "b-pinterest-feed",
+  "textdomain": "my-social-feeds",
   "attributes": {
     "align": {
       "type": "string",
@@ -231,7 +231,8 @@
     "file:./index.js",
     "ttp-script",
     "jquery",
-    "justified"
+    "justified",
+    "peekbox"
   ],
   "editorStyle": [
     "file:./index.css",
@@ -239,14 +240,14 @@
   ],
   "style": [
     "file:./view.css",
-    "fancyapps",
+    "peekbox",
     "justified"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
     "ttp-script",
-    "fancyapps",
+    "peekbox",
     "jquery",
     "justified"
   ]

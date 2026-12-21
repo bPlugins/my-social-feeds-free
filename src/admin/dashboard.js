@@ -16,9 +16,8 @@ const mount = (id, render) => {
     let info = {};
     try {
         info = JSON.parse(el.dataset.info || '{}');
-    } catch (e) {
-        // eslint-disable-next-line no-console
-        console.warn('My Social Feeds: Invalid data JSON', e);
+    } catch {
+        // Invalid data: the dashboard opens with its defaults.
     }
 
     createRoot(el).render(render(info));

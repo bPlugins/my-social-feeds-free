@@ -1,14 +1,11 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, ToggleControl, __experimentalNumberControl as NumberControl, TextControl } from '@wordpress/components';
-import { InlineMediaUpload, Label, Notice } from '../../../../../../../bpl-tools/Components';
-import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
+import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
+import { Notice } from '../../../../../../../bpl-tools/Components';
 
 const Elements = ({ attributes, setAttributes, }) => {
 
     const { isProfile, isFollowBtn, isFollowBtnInFooter, isLoadMore, isCaption, profileInfo, loadMore } = attributes;
     const { followBtnText } = profileInfo || {};
-
-    console.log(followBtnText);
 
 
     return <>

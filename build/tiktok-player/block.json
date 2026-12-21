@@ -13,7 +13,7 @@
     "feed",
     "tiktok gallery"
   ],
-  "textdomain": "tiktok",
+  "textdomain": "my-social-feeds",
   "attributes": {
     "align": {
       "type": "string",
@@ -419,20 +419,20 @@
     "file:./index.js",
     "ttp-script",
     "wp-api",
-    "fancyapps"
+    "peekbox"
   ],
   "editorStyle": [
     "file:./index.css"
   ],
   "style": [
     "file:./view.css",
-    "fancyapps"
+    "peekbox"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
     "ttp-script",
     "wp-api",
-    "fancyapps"
+    "peekbox"
   ]
 }

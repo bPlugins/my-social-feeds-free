@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
-import { PanelBody, TabPanel, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
+import { PanelBody, TabPanel, TextControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
 import { produce } from 'immer';
 
 // Settings Components
@@ -13,19 +13,18 @@ import { BtnGroupPro, SelectControlPro } from '../../../bpl-tools/ProControls';
 import { tabController } from '../../../bpl-tools/utils/functions';
 import { emUnit, perUnit, pxUnit, vhUnit } from '../../../bpl-tools/utils/options';
 
-import { generalStyleTabs, yesNoOptions, themes, languages, types, twitterIcons } from './utils/options';
+import { generalStyleTabs, yesNoOptions, themes, types, twitterIcons } from './utils/options';
 import { withSelect } from '@wordpress/data';
 import InsertFeeds from '../utils/InsertFeeds';
 import { ProMiniCard } from './Components/ProPromo';
 
-const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, premiumProps, aboutProOpen, setAboutProOpen, clientId }) => {
-	const { userName, type, config, alignment, border, shadow, button, videoPostID } = attributes;
-	const { theme, width, height, scrolling, isHeader, isFooter, language } = config;
+const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, premiumProps, setAboutProOpen, clientId }) => {
+	const { userName, type, config, alignment, border, shadow, button } = attributes;
+	const { theme, width, height, scrolling } = config;
 	const { tweetText, icon, typo, colors, padding, hasTagText, iconsType } = button;
 
 	const clickToCopyToolTipRef = useRef(null);
 	const clickToCopyRef = useRef(null);
-	const [tokens, setTokens] = useState([]);
 
 	const clickToCopy = () => {
 		if (clickToCopyRef.current) {
@@ -39,27 +38,6 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		}
 	}
 
-	const fetchTokens = async () => {
-		try {
-			const res = await fetch(
-				`${msfAuthorization?.ajaxUrl}?action=msfbp-get-twitter-credentials&nonce=${msfAuthorization?.nonce}`
-			);
-			const data = await res.json();
-			setTokens(data?.data);
-
-		} catch (e) {
-			console.error(e);
-		} finally {
-			// setLoading(false);
-		}
-	};
-
-	useEffect(() => {
-		fetchTokens();
-	}, []);
-
-	const userNames = tokens.filter(item => item.isPostId === false);
-	const postIds = tokens.filter(item => item.isPostId === true);
 
 	return <>
 

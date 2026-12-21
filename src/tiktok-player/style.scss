@@ -563,6 +563,12 @@ html {
 }
 
 // Modal css 
+// Peekbox lightbox: the popup keeps its own padding.
+.msfbp-peekbox {
+	--peekbox-panel-padding: 0;
+	--peekbox-content-max: 1140px;
+}
+
 .modal_content {
 	display: none;
 	border-radius: 3px;

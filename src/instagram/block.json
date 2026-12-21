@@ -13,7 +13,7 @@
 		"instagram",
 		"feed"
 	],
-	"textdomain": "instagram-feed",
+	"textdomain": "my-social-feeds",
 	"attributes": {
 		"align": {
 			"type": "string",
@@ -247,21 +247,21 @@
 	},
 	"editorScript": [
 		"file:./index.js",
-		"fancyapps",
+		"peekbox",
 		"ttp-script"
 	],
 	"editorStyle": [
 		"file:./index.css",
-		"fancyapps"
+		"peekbox"
 	],
 	"style": [
 		"file:./view.css",
-		"fancyapps"
+		"peekbox"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"fancyapps",
+		"peekbox",
 		"jquery",
 		"ttp-script"
 	]

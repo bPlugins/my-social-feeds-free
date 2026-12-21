@@ -2,7 +2,7 @@ import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { blockTypeOpt } from '../instagram/utils/options';
 import { BtnGroup } from '../../../bpl-tools/Components';
-import { useSelect, dispatch } from "@wordpress/data";
+import { dispatch } from "@wordpress/data";
 
 const InsertFeeds = ({ blockType, clientId }) => {
 

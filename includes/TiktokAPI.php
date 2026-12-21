@@ -10,6 +10,9 @@ if ( ! class_exists('TTPTiktokAPI') ) {
     protected $user_info_fields;
     protected $video_list_fields;
 
+    const MAX_COUNT   = 20;
+    const ERROR_CACHE = 300; // 5 minutes
+
     public function __construct() {
 
         $this->migrate_old_single_account();
@@ -242,8 +245,10 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             wp_send_json_error(['message' => 'Missing access token']);
         }
 
-        $profileCacheTime = intval($_GET['profileCacheTime'] ?? HOUR_IN_SECONDS);
-        $videoCacheTime   = intval($_GET['videoCacheTime'] ?? HOUR_IN_SECONDS);
+        // Fixed cache times, as in Feeds for TikTok: the request's profileCacheTime/videoCacheTime come from visitors and are not used.
+        $profileCacheTime = 5 * HOUR_IN_SECONDS;
+        $videoCacheTime   = HOUR_IN_SECONDS;
+        $max_count        = min( max( absint( $_GET['max_count'] ?? 12 ), 1 ), self::MAX_COUNT );
 
         /* ---------- USER INFO ---------- */
         $user_info = get_transient("ttp_tiktok_user_{$account_id}");
@@ -252,7 +257,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             $response = wp_remote_get(
                 add_query_arg(['fields' => $this->user_info_fields], $this->user_info_endpoint),
                 [
-                    'timeout' => 45,
+                    'timeout' => 20,
                     'headers' => [
                         'Authorization' => "Bearer {$token}",
                         'Content-Type'  => 'application/json',
@@ -269,25 +274,39 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             // ✅ IMPORTANT: data.user (not data)
             $user_info = $body['data']['user'] ?? [];
 
-            set_transient("ttp_tiktok_user_{$account_id}", $user_info, $profileCacheTime);
+            // An error from TikTok is kept only for a few minutes.
+            set_transient("ttp_tiktok_user_{$account_id}", $user_info, $this->is_ok($body) ? $profileCacheTime : self::ERROR_CACHE);
         }
 
         /* ---------- VIDEOS ---------- */
-        $cursor = ! empty($_GET['cursor']) ? sanitize_text_field($_GET['cursor']) : '';
-        $videos = get_transient("ttp_tiktok_videos_{$account_id}");
+        // TikTok's cursor is a number.
+        $cursor = ! empty($_GET['cursor']) ? preg_replace('/\D/', '', sanitize_text_field(wp_unslash($_GET['cursor']))) : '';
+        // One cache per video count, so desktop and mobile each get their own number of videos.
+        $videos_key  = "ttp_tiktok_videos_{$account_id}_{$max_count}";
+        $cursors_key = "ttp_tiktok_cursors_{$account_id}";
 
-        // cursor থাকলে cache ব্যবহার না করে fresh আনবে
-        if ( $videos === false || $cursor ) {
+        // Only a cursor that this site got from TikTok is used, and each page is cached, so a visitor cannot make TikTok calls with made-up cursors.
+        if ( $cursor ) {
+            $allowed = get_transient($cursors_key);
+            if ( ! is_array($allowed) || ! in_array("{$max_count}:{$cursor}", $allowed, true) ) {
+                wp_send_json_error(['message' => 'Invalid cursor'], 400);
+            }
+            $videos_key .= "_c{$cursor}";
+        }
+
+        $videos = get_transient($videos_key);
+
+        if ( $videos === false ) {
 
             $payload = [
-                'max_count' => intval($_GET['max_count'] ?? 12),
+                'max_count' => $max_count,
             ];
             if ( $cursor ) $payload['cursor'] = $cursor;
 
             $response = wp_remote_post(
                 add_query_arg(['fields' => $this->video_list_fields], $this->video_list_endpoint),
                 [
-                    'timeout' => 45,
+                    'timeout' => 20,
                     'headers' => [
                         'Authorization' => "Bearer {$token}",
                         'Content-Type'  => 'application/json',
@@ -303,9 +322,17 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             $body   = json_decode(wp_remote_retrieve_body($response), true);
             $videos = $body['data'] ?? [];
 
-            // ✅ only cache first page
-            if ( ! $cursor ) {
-                set_transient("ttp_tiktok_videos_{$account_id}", $videos, $videoCacheTime);
+            set_transient($videos_key, $videos, $this->is_ok($body) ? $videoCacheTime : self::ERROR_CACHE);
+        }
+
+        // Remember the next page's cursor with its video count, so "Load More" can ask for exactly that page.
+        if ( ! empty($videos['has_more']) && ! empty($videos['cursor']) ) {
+            $next    = $max_count . ':' . preg_replace('/\D/', '', (string) $videos['cursor']);
+            $allowed = get_transient($cursors_key);
+            $allowed = is_array($allowed) ? $allowed : [];
+            if ( ! in_array($next, $allowed, true) ) {
+                $allowed[] = $next;
+                set_transient($cursors_key, array_slice($allowed, -100), DAY_IN_SECONDS);
             }
         }
 
@@ -332,8 +359,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
                 wp_send_json_error(['message' => 'Missing account id']);
             }
 
-            delete_transient("ttp_tiktok_user_{$account_id}");
-            delete_transient("ttp_tiktok_videos_{$account_id}");
+            $this->delete_account_cache($account_id);
 
             wp_send_json_success(['cleared' => true, 'account_id' => $account_id]);
         }
@@ -362,10 +388,23 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             unset($accounts[$account_id]);
             update_option('ttp_tiktok_accounts', $accounts);
 
-            delete_transient("ttp_tiktok_user_{$account_id}");
-            delete_transient("ttp_tiktok_videos_{$account_id}");
+            $this->delete_account_cache($account_id);
         }
         wp_send_json_success();
+    }
+
+    // TikTok answers with error.code "ok" when the request worked.
+    private function is_ok( $body ) {
+        return is_array( $body ) && isset( $body['data'] ) && ( ! isset( $body['error']['code'] ) || 'ok' === $body['error']['code'] );
+    }
+
+    private function delete_account_cache( $account_id ) {
+        delete_transient("ttp_tiktok_user_{$account_id}");
+        delete_transient("ttp_tiktok_videos_{$account_id}");
+        delete_transient("ttp_tiktok_cursors_{$account_id}");
+        for ( $count = 1; $count <= self::MAX_COUNT; $count++ ) {
+            delete_transient("ttp_tiktok_videos_{$account_id}_{$count}");
+        }
     }
     }
 new TTPTiktokAPI();

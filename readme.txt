@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,19 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Changelog ==
 
+= 1.0.9 - 21 December, 2026 =
+* Security: The Instagram access token is no longer printed in the page. Feeds load through the site's server, which keeps the token and caches the result.
+* Security: Pinterest board requests are signed and cached on the server. TikTok video requests are limited to 20 per page and only accept "Load More" positions that came from TikTok.
+* New: The shortcodes of the separate plugins, [etf id], [timeline], [follow_button] and [pinterest id], keep working after those plugins are deactivated.
+* Changed: The lightbox now uses Peekbox (MIT) instead of Fancybox. The Pinterest toolbar settings you saved are kept.
+* Changed: All block and lightbox texts can be translated (text domain my-social-feeds).
+* Update: Swiper 14.5.0, React Router 7.18.8, react-responsive-masonry 2.9.1, immer 11.2.15, Justified Gallery 3.8.1, Freemius Lite 2.3.2 and bpl-tools 3.1.2.
+* Fixed: The Settings link on the Plugins page and the Instagram "Create an account" link open the account settings page.
+* Fixed: The TikTok accounts page no longer stays on "Loading..." when the request fails, and saving or deleting an Instagram token shows an error when it fails.
+* Fixed: The row and column gaps of the Pinterest masonry layout.
+* Removed: Unused files, libraries and debug output.
+* Added: Build-from-source instructions in this readme.
+
 = 1.0.8 - 2 December, 2026 =
 * New: Black Friday deal page under the My Social Feeds menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
 * Update: The Black Friday banners and the link on the Plugins page now open the deal page.
@@ -246,17 +259,52 @@ Upgrade to 1.0.7 for Black Friday promotions and latest UI improvements.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**My Social Feeds on GitHub**](https://github.com/bPlugins/my-social-feeds-free)
 
+= Building from source =
+
+The `build/` folder is compiled from `src/` with @wordpress/scripts. The source also imports shared components from bpl-tools, which must sit next to this plugin's folder with the name `bpl-tools`:
+
+    plugins/
+      bpl-tools/
+      my-social-feeds/
+
+1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.9):
+   `git clone --branch 1.0.9 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
+   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.1.2` (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b)
+2. Install bpl-tools' dependencies: `cd bpl-tools && npm install`
+3. Install this plugin's dependencies: `cd ../my-social-feeds && npm ci`
+4. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
+
+Tested with Node.js 22 and npm 10.
+
 == Third-party Libraries ==
 
-= @fancyapps/ui (Fancybox & Carousel) =
-* Used for: Lightbox popup, carousel slider, and thumbnail navigation
-* Version: 5.0.36
-* Source: https://fancyapps.com/
-* License: Fancyapps UI License
-* License URI: https://fancyapps.com/pricing/
+= Peekbox =
+* Used for: Lightbox popup of the Instagram, TikTok and Pinterest feeds
+* Version: 1.1.1
+* Source: https://github.com/bPlugins/peekbox (readable build shipped in public/vendor/peekbox/peekbox.umd.js)
+* License: MIT
+* License URI: https://opensource.org/licenses/MIT
 
+
+= Swiper =
+* Used for: Pinterest carousel (bundled in the block build, and public/legacy/pinterest/vendor/swiper for the [pinterest] shortcode)
+* Version: 14.5.0
+* Source: https://github.com/nolimits4web/swiper
+* License: MIT
+
+= Justified Gallery =
+* Used for: Pinterest justified layout. jQuery plugin 3.8.1 in public/js/justifiedGallery.min.js; ES module 4.0.2 in public/legacy/pinterest/vendor/justified-gallery for the [pinterest] shortcode
+* Source: https://github.com/miromannino/Justified-Gallery
+* License: MIT
+
+= MiniMasonry =
+* Used for: Masonry layout of the [pinterest] shortcode
+* Version: 1.3.2
+* Source: https://github.com/Spope/MiniMasonry.js
+* License: MIT
 
 = bpl-tools =
+* Version: 3.1.2 (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b), compiled into `build/`. See "Building from source".
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
@@ -264,6 +312,7 @@ You can find the source code, report bugs, and contribute to the development of 
 
 = Freemius Lite SDK =
 
+* **Version:** 2.3.2
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)

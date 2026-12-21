@@ -2,14 +2,13 @@ import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
 import options from '../../../../utils/options';
 import { PanelBody, TextControl, SelectControl, RangeControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
-const { profileStyle, emUnit, pxUnit } = options;
+const { emUnit, pxUnit } = options;
 
-import { BControlPro } from '../../../../../../../bpl-tools/ProControls';
 import { ColorControl, ColorsControl, Notice, Typography } from '../../../../../../../bpl-tools/Components';
 
 const Style = ({ attributes, setAttributes }) => {
 
-    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, profilebgCTop, profilebgCbottom, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, pLayoutStyle, countNumColor, borderColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnIcon, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
+    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, profilebgCTop, profilebgCbottom, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, pLayoutStyle, countNumColor, borderColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
 
     return <>
         {isProfile && <>

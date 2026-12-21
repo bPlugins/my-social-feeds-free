@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-import { fetchTransientData, fetchUserWithData } from '../utils/fetch';
+import { fetchTransientData, fetchInstagramFeed } from '../utils/fetch';
 
 const useInstagram = (attributes) => {
-	const { accounts, accessToken } = attributes;
+	const { accounts, accessToken, tokenRef, cacheTime, cacheTimePeriod } = attributes;
 
 	const [users, setUsers] = useState([]);
 	const [usersData, setUsersData] = useState({});
@@ -25,24 +25,21 @@ const useInstagram = (attributes) => {
 				if (fUsers?.length) {
 					setUsers(fUsers);
 					setUsersData(fUsersData);
-				} else {
-					if (accessToken?.[0]) {
-						fetchUserWithData(accessToken[0]).then(data => {
-							const { user, userData } = data || {};
-							setUsers([user]);
-							setUsersData(userData);
-						});
-					}
+				} else if (tokenRef || accessToken?.[0]) {
+					// On the page only tokenRef is there (render.php removes the token); in the editor the token is sent.
+					const { user, userData } = await fetchInstagramFeed({ ref: tokenRef || '', token: tokenRef ? '' : accessToken[0], cacheTime, cacheTimePeriod });
+					setUsers(user ? [user] : []);
+					setUsersData(userData || {});
 				}
-			} catch (error) {
-				// eslint-disable-next-line no-console
-				console.error(error);
+			} catch {
+				setUsers([]);
+				setUsersData({});
 			} finally {
 				setLoading(false);
 			}
 		};
 		fetchData();
-	}, [accounts, accessToken]);
+	}, [accounts, accessToken, tokenRef]);
 
 	return { users, usersData, loading };
 };

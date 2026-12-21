@@ -27,12 +27,9 @@ const Edit = props => {
 				`${msfAuthorization?.ajaxUrl}?action=msfbp-get-instagram-access-token&nonce=${msfAuthorization?.nonce}`
 			);
 			const data = await res.json();
-			setTokens(data?.data);
-
-		} catch (e) {
-			console.error(e);
-		} finally {
-			// setLoading(false);
+			setTokens(data?.data || []);
+		} catch {
+			setTokens([]);
 		}
 	};
 

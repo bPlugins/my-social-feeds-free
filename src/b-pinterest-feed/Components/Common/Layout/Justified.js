@@ -2,8 +2,7 @@ const $ = jQuery;
 import { useEffect } from 'react';
 import SingleItem from './SingleItem';
 
-const Justified = ({attributes, pins, elId, justifiedEle}) => {
-    const { columns } = attributes;
+const Justified = ({ pins, elId, justifiedEle }) => {
     
     useEffect(() => {
         if(justifiedEle.current){

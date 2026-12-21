@@ -39,8 +39,8 @@ const Edit = (props) => {
 				// 		authorized: true,
 				// 	});
 				// }
-			} catch (e) {
-				console.error('Failed to fetch accounts', e);
+			} catch {
+				// Keep the saved account; the editor shows the connect prompt if the list is needed.
 			}
 		};
 		fetchAccounts();

@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
  * Description: Embed social feeds
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -39,7 +39,7 @@ if (function_exists('msfbp_fs')) {
 	msfbp_fs()->set_basename(false, __FILE__);
 } else {
 
-	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8');
+	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.9');
 
 	define('MSFBP_DIR_URL', plugin_dir_url(__FILE__));
 	define('MSFBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -82,6 +82,9 @@ if (function_exists('msfbp_fs')) {
 	require_once MSFBP_DIR_PATH . 'includes/TiktokAPI.php';
 	require_once MSFBP_DIR_PATH . 'includes/Instagram.php';
 	require_once MSFBP_DIR_PATH . 'includes/Pinterest.php';
+	// Shortcodes of Easy Twitter Feeds and Feeds for Pinterest, which activating this plugin turns off.
+	require_once MSFBP_DIR_PATH . 'includes/legacy/TwitterShortcodes.php';
+	require_once MSFBP_DIR_PATH . 'includes/legacy/PinterestShortcode.php';
 
 	if (!class_exists('MSFBPPlugin')) {
 		class MSFBPPlugin
@@ -160,9 +163,7 @@ if (function_exists('msfbp_fs')) {
 
 			public function enqueue_common_block_assets()
 			{
-				wp_register_style('fancyapps', MSFBP_PUBLIC_URL . 'css/fancyapps.min.css', [], MSFBP_VERSION);
 				wp_register_style('justified', MSFBP_PUBLIC_URL . 'css/justifiedGallery.min.css', [], MSFBP_VERSION);
-				wp_register_script('fancyapps', MSFBP_PUBLIC_URL . 'js/fancyapps.min.js', [], MSFBP_VERSION, true);
 				wp_register_script('justified', MSFBP_PUBLIC_URL . 'js/justifiedGallery.min.js', ['jquery'], MSFBP_VERSION, true);
 
 				wp_localize_script('ttp-tiktok-player-editor-script', 'ttpPatters', [
@@ -176,7 +177,7 @@ if (function_exists('msfbp_fs')) {
 				if (plugin_basename(__FILE__) === $file) {
 
 					$settings_url = admin_url(
-						'edit.php?post_type=msfbp&page=my-social-feeds-settings#/settings'
+						'edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings'
 					);
 
 					$links['settings'] = sprintf(

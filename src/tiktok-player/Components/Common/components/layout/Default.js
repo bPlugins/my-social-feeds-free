@@ -1,9 +1,10 @@
-
+import { __ } from '@wordpress/i18n';
 import { dateTimeConvert } from '../../../../utils/functions';
 import Image from '../child/Image';
 import PlayIcon from '../child/PlayIcon';
 import Popup from '../child/Popup';
 import TwoIcon from '../child/TwoIcon';
+import { onTriggerKeyDown } from '../../../../../utils/lightbox';
 const Default = ({ videos, attributes, elId, userInfo }) => {
     const { isLightbox, isLike, isComment, isView, overlyIconColor, overlyIcon } = attributes;
 
@@ -14,7 +15,7 @@ const Default = ({ videos, attributes, elId, userInfo }) => {
 
             <Popup index={index} attributes={attributes} elId={elId} userInfo={userInfo} id={id} share_url={share_url} title={title} comment_count={comment_count} like_count={like_count} createTime={createTime} />
 
-            <div data-fancybox={`ttp-dialog-${elId}`} data-src={`#ttp-dialog-content-${elId}${index}`} className="feedItem">
+            <div data-msfbp-lightbox={`ttp-dialog-${elId}`} data-src={`#ttp-dialog-content-${elId}${index}`} className="feedItem" role="button" tabIndex={0} aria-label={title || __('Open video', 'my-social-feeds')} onKeyDown={onTriggerKeyDown}>
                 <div className="feedItemImg square" >
                     <Image cover_image_url={cover_image_url} />
                 </div>
