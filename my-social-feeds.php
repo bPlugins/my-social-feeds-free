@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
+ * Plugin Name: My Social Feeds – Social Media Feed Embedder
  * Description: Embed Instagram, TikTok, Pinterest and Twitter feeds with Gutenberg blocks.
  * Version: 1.0.10
  * Requires at least: 6.5

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Feeds Embedder Plugin for WP 1.0.10\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: my-social-feeds.php
-msgid "My Social Feeds – Social Feeds Embedder Plugin for WP"
+msgid "My Social Feeds – Social Media Feed Embedder"
 msgstr ""
 
 #. Description of the plugin
