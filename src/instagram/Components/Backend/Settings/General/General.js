@@ -6,28 +6,26 @@ import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { timePeriods } from '../../../../utils/options';
 import { remLocal } from '../../../../not_used/services';
-import { PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
 import InsertFeeds from '../../../../../utils/InsertFeeds';
-import { adminUrl } from '../../../../../twitter/utils/functions';
+import { adminUrl } from '../../../../../utils/data';
 
 const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens }) => {
 
     const { accessToken, itemVisible, columns, columnGap, rowGap, cacheTime,
         cacheTimePeriod, cId, blockType } = attributes;
 
-    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings';
-    const redirect = `${location.origin}${slug}`;
+    const redirect = adminUrl('edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings');
 
 
     const [device, setDevice] = useState('desktop');
     return <>
         <PanelBody className='bPlPanelBody help' title={__('Help', 'my-social-feeds')} initialOpen={false}>
             <div className='helpItem'>
-                <a href='https://bblockswp.com/docs/my-social-feeds-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'my-social-feeds')}</a>
+                <a href='https://bplugins.com/docs/my-social-feeds/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'my-social-feeds')}</a>
             </div>
 
             <div className='helpItem rateUs'>
-                <a href='https://wordpress.org/support/plugin/social-feed-block/reviews/#new-post' target='_blank' rel='noreferrer'>
+                <a href='https://wordpress.org/support/plugin/my-social-feeds/reviews/#new-post' target='_blank' rel='noreferrer'>
                     <span><Dashicon icon='star-filled' />{__('Would you please rate us?', 'my-social-feeds')}</span>
                     <span>{__('We are new and we need your help to grow!🙏', 'my-social-feeds')}</span>
                 </a>
@@ -85,11 +83,6 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
             <UnitControl className='mt20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
             <UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
-        </PanelBody>
-
-        <PanelBody className='bPlPanelBody' title={<> {__('Features', 'my-social-feeds')}<PremiumBadge />
-        </>} initialOpen={false}>
-            <PremiumPanel title={__('Enable Popup', 'my-social-feeds')} description={__('Enable Popup settings are only available in the Premium version.', 'my-social-feeds')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/my-social-feeds/#demos' />
         </PanelBody>
     </>
 }

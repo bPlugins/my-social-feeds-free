@@ -1,15 +1,5 @@
 $primaryColor: #4527a4;
 
-// Common CSS
-html {
-	scroll-behavior: smooth;
-}
-
-// Dashicon
-.dashicons {
-	font-family: dashicons !important;
-}
-
 //Directory
 .wp-block-ttp-tiktok-player {
 
@@ -152,94 +142,7 @@ html {
 				}
 			}
 
-			&.masonry {
 
-				.feedMainArea {
-
-					&:hover .feedItem .feedInfoArea {
-						opacity: 1;
-					}
-
-					.feedItem {
-						break-inside: avoid;
-
-						.feedItemImg {
-							position: relative;
-							line-height: initial;
-						}
-
-						.feedInfoArea {}
-					}
-
-					.footerInfo {
-						.top {
-							display: flex;
-							justify-content: space-between;
-							padding-bottom: 10px;
-							color: inherit;
-
-							.time {
-								font-size: 13px;
-								font-weight: 400;
-								color: inherit;
-							}
-
-							.info {
-								display: flex;
-								column-gap: 3px;
-								align-items: center;
-								color: inherit;
-
-								p {
-									margin: 0;
-									display: flex;
-									align-items: center;
-									column-gap: 3px;
-									color: inherit;
-								}
-
-								span {}
-							}
-						}
-					}
-
-					.title {
-						padding-top: 15px;
-
-						p {
-							font-size: 14px;
-							font-weight: 400;
-							margin: 0;
-						}
-					}
-				}
-			}
-
-			&.slider {
-				display: unset;
-
-				.swiper {
-
-					.swiper-button-prev,
-					.swiper-button-next {
-						color: #fff;
-
-					}
-				}
-
-				.feedItemImg {
-					height: 100%;
-					line-height: initial;
-				}
-
-				.feedInfoArea {
-
-					&:hover {
-						opacity: 1;
-						transition: 0.3s;
-					}
-				}
-			}
 		}
 
 		.ttpHasMore {
@@ -387,168 +290,7 @@ html {
 				}
 			}
 
-			// Card Style 
-			.CarduserProfileInfo {
-				text-align: center;
 
-				.profileImg {
-					img {
-						width: 100px;
-						height: 100px;
-						border-radius: 50%;
-					}
-				}
-
-				.profileInfo {
-					.displayNameShare {
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						flex-direction: column;
-
-						a {
-							text-transform: capitalize;
-							text-decoration: none;
-						}
-
-						.ttpShareBtn {
-							text-decoration: none;
-							border-radius: 3px;
-							min-width: 208px;
-							margin: 5px 0px;
-						}
-					}
-
-					.social_share {
-						ul {
-							margin: 0px;
-							padding: 0;
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							margin-top: 10px;
-
-							li {
-								margin: 0;
-								padding: 0;
-								list-style: none;
-								font-size: 14px;
-								font-weight: 400;
-								text-transform: capitalize;
-								border-right: 2px solid #000;
-								padding-right: 5px;
-								margin-right: 5px;
-								line-height: 12px;
-								display: flex;
-								flex-direction: column;
-								align-items: center;
-								row-gap: 4px;
-
-								span {
-									font-weight: 500;
-									padding-right: 4px;
-								}
-							}
-
-							:last-child {
-								border-right: none;
-							}
-						}
-					}
-				}
-			}
-
-			// Compact Style 
-			.CompactuserProfileInfo {
-				display: inline-block;
-
-				.CompactuserProfileimgbtn {
-					display: flex;
-					align-items: center;
-					padding: 6px 10px;
-					column-gap: 10px;
-					border-radius: 3px 3px 0px 0px;
-					box-sizing: border-box;
-
-					.profileImg {
-						max-width: 30px;
-						max-height: 30px;
-
-						img {
-							width: 100%;
-							height: 100%;
-							border-radius: 50%;
-						}
-					}
-
-					.profileInfo {
-						width: 100%;
-
-						.displayNameShare {
-							display: flex;
-							align-items: center;
-							justify-content: space-between;
-							column-gap: 5px;
-
-							a {
-								text-transform: capitalize;
-								text-decoration: none;
-								line-height: 1.35em;
-							}
-
-							.ttpShareBtn {
-								text-decoration: none;
-								border-radius: 3px;
-								display: block;
-							}
-						}
-					}
-				}
-
-				.social_share {
-					display: inline-block;
-					padding: 8px 10px;
-					border-radius: 0px 0px 3px 3px;
-					width: 100%;
-					display: block;
-					box-sizing: border-box;
-
-					ul {
-						margin: 0px;
-						padding: 0;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-
-						li {
-							margin: 0;
-							padding: 0;
-							list-style: none;
-							font-size: 14px;
-							font-weight: 400;
-							text-transform: capitalize;
-							border-right: 2px solid #fff;
-							padding-right: 5px;
-							margin-right: 5px;
-							line-height: 12px;
-							display: flex;
-							flex-direction: column;
-							align-items: center;
-							row-gap: 4px;
-
-							span {
-								font-weight: 500;
-								padding-right: 4px;
-							}
-						}
-
-						:last-child {
-							border-right: none;
-						}
-					}
-				}
-
-			}
 		}
 	}
 
@@ -569,12 +311,8 @@ html {
 	--peekbox-content-max: 1140px;
 }
 
-.modal_content {
-	display: none;
-	border-radius: 3px;
-}
-
-.modal_content_masonry {
+// The video popup (Popup.js), hidden in the block until the lightbox shows it.
+.msfbp-tiktok-popup {
 	display: none;
 	border-radius: 3px;
 	padding: 10px 20px;
@@ -594,116 +332,6 @@ html {
 			}
 		}
 
-		.feedInfo {
-			.profile {
-				display: flex;
-				align-items: center;
-				column-gap: 20px;
-
-				.img {
-					width: 60px;
-					height: 60px;
-
-					img {
-						width: 100%;
-						height: 100%;
-						object-fit: cover;
-						border-radius: 50%;
-					}
-				}
-
-				.name {
-					color: inherit;
-
-					h3 {
-						margin: 0;
-						font-size: 18px;
-						font-weight: 500;
-						color: inherit;
-					}
-
-					a {
-						color: inherit;
-						text-decoration: none;
-						display: block;
-						font-size: 14px;
-						font-weight: 400;
-						text-transform: lowercase;
-						;
-					}
-				}
-
-				padding-bottom: 20px;
-				border-bottom: 1px solid #0000003d;
-			}
-
-			.body {
-				.body_icons_title {
-					color: inherit;
-
-					ul {
-						list-style: none;
-						display: flex;
-						margin: 0;
-						padding: 0;
-						column-gap: 30px;
-
-						li {
-							color: inherit;
-							font-size: 13px;
-							font-weight: 400;
-
-							a {
-								color: inherit;
-								text-decoration: none;
-								display: flex;
-								align-items: center;
-								column-gap: 1px;
-							}
-						}
-					}
-
-					.title {
-						font-size: 16px;
-						font-weight: 400;
-						text-transform: capitalize;
-						margin-top: 30px;
-						text-align: right;
-					}
-
-					padding: 20px 0px;
-					border-bottom: 1px solid #0000003d;
-				}
-			}
-
-			.footer {
-				margin-top: 15px;
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				column-gap: 10px;
-
-				.icons {
-					display: flex;
-					align-items: center;
-					column-gap: 3px;
-
-					p {
-						margin: 0;
-						font-size: 13px;
-						font-weight: 400;
-						display: flex;
-						align-items: center;
-						column-gap: 1px;
-					}
-				}
-
-				.time {
-					font-size: 13px;
-					font-weight: 500;
-				}
-			}
-		}
 	}
 }
 
@@ -712,7 +340,7 @@ html {
 *column set
 */
 @for $i from 1 through 12 {
-	.columns-#{$i} {
+	.ttpfeedItemArea.columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 		columns: $i;
 	}
@@ -720,7 +348,7 @@ html {
 
 @media (max-width: 768px) {
 	@for $i from 1 through 12 {
-		.columns-tablet-#{$i} {
+		.ttpfeedItemArea.columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}
@@ -729,7 +357,7 @@ html {
 
 @media (max-width: 576px) {
 	@for $i from 1 through 12 {
-		.columns-mobile-#{$i} {
+		.ttpfeedItemArea.columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}

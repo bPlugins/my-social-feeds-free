@@ -5,7 +5,7 @@ import { TabPanel } from '@wordpress/components';
 
 
 import { tabController } from '../../../utils/functions';
-import { btnTiktok, comment, heart, playCount } from '../../../utils/icons';
+import { comment, heart, playCount } from '../../../utils/icons';
 
 
 
@@ -13,13 +13,14 @@ import options from '../../../utils/options';
 import getTimeFromString from '../../../utils/getTimeFromString';
 import General from './General/General';
 import Style from './Style/Style';
+import MoreInPro from '../../../../utils/MoreInPro';
+import { ajaxUrl, nonce } from '../../../../utils/data';
 const { generalStyleTabs } = options;
 
 const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
-	const { videosLists, overlyIconColor, overlyIcon, viewLoadBtnIcon, loadMoreBtnColors, clearCache, profileCacheT, videoCacheT, selectedAccountId } = attributes;
+	const { videosLists, overlyIconColor, overlyIcon, clearCache, profileCacheT, videoCacheT, selectedAccountId } = attributes;
 
 	const [loading, setLoading] = useState(false);
-	const [, setProModalOpen] = useState(false);
 
 	// Cache Clear 
 	const handleCacheClear = async () => {
@@ -29,7 +30,7 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
 		}
 
 		setLoading(true);
-		const response = await fetch(`${ttpAdminData.ajaxUrl}?action=ttp_tiktok_clear&nonce=${ttpAdminData?.nonce}&action_type=clear_cache&key=${elId}&account_id=${selectedAccountId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`);
+		const response = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_clear&nonce=${nonce('tiktok')}&action_type=clear_cache&key=${elId}&account_id=${selectedAccountId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`);
 
 		await response.json();
 		setLoading(false);
@@ -37,20 +38,12 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
 	};
 
 	useEffect(() => {
-		handleCacheClear();
-	}, [videosLists])
-
-	useEffect(() => {
 		playCount(overlyIconColor, overlyIcon?.size);
 		comment(overlyIconColor, overlyIcon?.size);
 		heart(overlyIconColor, overlyIcon?.size);
 	}, [overlyIconColor, overlyIcon]);
 
-	useEffect(() => {
-		btnTiktok(loadMoreBtnColors?.color, viewLoadBtnIcon?.size);
-	}, [viewLoadBtnIcon]);
-
-	const requireAtt = { attributes, setAttributes, setProModalOpen, clientId }
+	const requireAtt = { attributes, setAttributes, clientId }
 
 	return <>
 		<InspectorControls>
@@ -61,6 +54,8 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
 				{'style' === tab.name && <Style {...requireAtt} />}
 
 			</>}</TabPanel>}
+
+			<MoreInPro />
 		</InspectorControls>
 	</>;
 };

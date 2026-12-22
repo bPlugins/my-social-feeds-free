@@ -1,91 +1,83 @@
 <?php
-namespace AccessToken;
-
-if(!defined('ABSPATH')){
-    return;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-class MSFBP_INSTAGRAM_ACCESS_TOKEN_SAVE{
-     
-    function __construct()
-    {
-        add_action( 'wp_ajax_msfbp-get-instagram-access-token', [$this, 'msfbp_get_instagram_access_token'] );
-        add_action( 'wp_ajax_msfbp-set-instagram-access-token', [$this, 'msfbp_set_instagram_access_token_save'] );
-        add_action( 'wp_ajax_msfbp-delete-instagram-access-token', [$this,'msfbp_delete_instagram_access_token'] );
-    }
+// Instagram access tokens saved on the dashboard's Accounts page (option msfbp_instagram_access_tokens). Admins only.
+class MSFBP_Instagram_Tokens {
 
-    public function msfbp_delete_instagram_access_token(){
+	const OPTION = 'msfbp_instagram_access_tokens';
 
-        check_ajax_referer("msf_authorization_nonce", "nonce");
+	public function __construct() {
+		add_action( 'wp_ajax_msfbp-get-instagram-access-token', [ $this, 'get_tokens' ] );
+		add_action( 'wp_ajax_msfbp-set-instagram-access-token', [ $this, 'save_token' ] );
+		add_action( 'wp_ajax_msfbp-delete-instagram-access-token', [ $this, 'delete_token' ] );
+	}
 
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( 'Unauthorized', 403 );
-        }
+	private function check_capability() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( 'Unauthorized', 403 );
+		}
+	}
 
-        $index = isset( $_GET['index'] ) ? intval( $_GET['index'] ) : -1;
+	private static function tokens() {
+		$tokens = get_option( self::OPTION, [] );
+		return is_array( $tokens ) ? array_values( $tokens ) : [];
+	}
 
-        $tokens = get_option('msfbp_instagram_access_tokens', []);
+	public function get_tokens() {
+		check_ajax_referer( 'msfbp_authorization', 'nonce' );
+		$this->check_capability();
+		wp_send_json_success( self::tokens() );
+	}
 
-        array_splice($tokens, $index, 1);
-        update_option('msfbp_instagram_access_tokens', $tokens);
+	// The token comes in the POST body, so it is not written to the server's access log.
+	public function save_token() {
+		check_ajax_referer( 'msfbp_authorization', 'nonce' );
+		$this->check_capability();
 
-        wp_send_json_success([
-            'message' => 'Deleted successfully',
-            'tokens' => $tokens,
-            'success' => true
-        ]);
-    }
+		$label = isset( $_POST['label'] ) ? sanitize_text_field( wp_unslash( $_POST['label'] ) ) : '';
+		$value = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : '';
 
+		if ( '' === $value ) {
+			wp_send_json_error( 'Token missing', 400 );
+		}
 
-    public function msfbp_get_instagram_access_token(){
-        // check nonce
-        check_ajax_referer("msf_authorization_nonce", "nonce");
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( 'Unauthorized', 403 );
-        }
-        $tokens = get_option('msfbp_instagram_access_tokens', []);
-        wp_send_json_success($tokens);
-    }
+		$tokens = self::tokens();
+		if ( ! in_array( $value, array_column( $tokens, 'value' ), true ) ) {
+			$tokens[] = [
+				'label' => $label,
+				'value' => $value,
+			];
+			update_option( self::OPTION, $tokens );
+		}
 
-    public function msfbp_set_instagram_access_token_save(){
-        // check nonce
-        check_ajax_referer("msf_authorization_nonce", "nonce");
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( 'Unauthorized', 403 );
-        }
-        $label = isset( $_GET['label'] ) ? sanitize_text_field( $_GET['label'] ) : '';
-        $value = isset( $_GET['value'] ) ? sanitize_text_field( $_GET['value'] ) : '';
+		wp_send_json_success( [
+			'message' => 'Token saved successfully',
+			'tokens'  => $tokens,
+			'success' => true,
+		] );
+	}
 
-        
-        if(!$value){
-            wp_send_json_error("Token missing");
-        }
-        
-        // get existing options array
-        $saved_tokens = get_option('msfbp_instagram_access_tokens', []);
-        
-        //Ensure it's an array
-        if( !is_array($saved_tokens) ){
-            $saved_tokens = [];
-        }
+	public function delete_token() {
+		check_ajax_referer( 'msfbp_authorization', 'nonce' );
+		$this->check_capability();
 
-        $obj = [
-            "label"=>$label,
-            "value"=>$value
-        ];
-        
-        // Add  new token if not already saved
-        if(!in_array($value, $saved_tokens)){
-            $saved_tokens[] = $obj;
-        }
+		$index  = isset( $_POST['index'] ) ? absint( wp_unslash( $_POST['index'] ) ) : -1;
+		$tokens = self::tokens();
+		// Only an existing entry: a missing index used to remove the last one.
+		if ( $index < 0 || $index >= count( $tokens ) ) {
+			wp_send_json_error( 'Unknown entry', 400 );
+		}
 
-        // Save the updated array
-        update_option('msfbp_instagram_access_tokens', $saved_tokens);
+		array_splice( $tokens, $index, 1 );
+		update_option( self::OPTION, $tokens );
 
-        wp_send_json_success([
-            "message" => "Token saved successfully",
-            "tokens"  => $saved_tokens,
-            "success" => true
-        ]);
-    }  
+		wp_send_json_success( [
+			'message' => 'Deleted successfully',
+			'tokens'  => $tokens,
+			'success' => true,
+		] );
+	}
 }
+new MSFBP_Instagram_Tokens();

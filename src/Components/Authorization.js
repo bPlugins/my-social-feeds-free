@@ -1,11 +1,10 @@
 import { __ } from '@wordpress/i18n';
 import { SelectControl, TextControl, Button } from '@wordpress/components';
 import { Label } from '../../../bpl-tools/Components';
+import { adminUrl } from '../utils/data';
 
 const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeBoardName, blockType, getData, attributes }) => {
-    const slug = '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings';
-
-    const redirect = `${location.origin}${slug}`;
+    const redirect = adminUrl('edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings');
     const { accountInfo } = attributes;
     const { userName, boardName } = accountInfo || {};
 

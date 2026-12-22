@@ -8,8 +8,8 @@
  * (https://api.pinterest.com/v3/pidgets/boards/<user>/<board>/pins/), requested by the
  * visitor's browser; the images are served by i.pinimg.com. See "External services" in readme.txt.
  *
- * Layouts: "default" (CSS grid), "masonry" (MiniMasonry), "slider" (Swiper) and
- * "justified" (justifiedGallery). The lightbox is part of this file.
+ * Every feed is a CSS grid; masonry, carousel and justified are My Social Feeds Pro layouts.
+ * The lightbox is part of this file.
  */
 ( function () {
 	'use strict';
@@ -80,14 +80,13 @@
 	/**
 	 * Builds one pin. Values are set as properties, never as HTML.
 	 *
-	 * @param {Object} pin    Pin.
-	 * @param {number} index  Position in the feed.
-	 * @param {string} layout Layout.
+	 * @param {Object} pin   Pin.
+	 * @param {number} index Position in the feed.
 	 * @return {HTMLElement} Item.
 	 */
-	function buildItem( pin, index, layout ) {
+	function buildItem( pin, index ) {
 		var item = document.createElement( 'div' );
-		item.className = 'bpfeed-item' + ( 'slider' === layout ? ' swiper-slide' : '' );
+		item.className = 'bpfeed-item';
 
 		var link = document.createElement( 'a' );
 		link.className = 'bpfeed-thumb';
@@ -102,9 +101,7 @@
 			img.width = pin.width;
 			img.height = pin.height;
 		}
-		if ( 'justified' !== layout ) {
-			img.loading = 'lazy';
-		}
+		img.loading = 'lazy';
 
 		link.appendChild( img );
 		item.appendChild( link );
@@ -122,126 +119,6 @@
 		if ( message && text ) {
 			message.textContent = text;
 			message.hidden = false;
-		}
-	}
-
-	/* ------------------------------------------------------------------ *
-	 * Layouts
-	 * ------------------------------------------------------------------ */
-
-	/**
-	 * Masonry: MiniMasonry places the items; the column count follows the setting
-	 * and drops on narrow screens.
-	 *
-	 * @param {HTMLElement} items   Items container.
-	 * @param {Object}      options Masonry options.
-	 */
-	function initMasonry( items, options ) {
-		if ( typeof window.MiniMasonry !== 'function' ) {
-			return;
-		}
-
-		var columns = Math.max( 1, options.columns || 4 );
-		var gapX = options.colGap || 0;
-		var gapY = options.rowGap || 0;
-		var width = items.clientWidth || items.parentNode.clientWidth;
-
-		var masonry = new window.MiniMasonry( {
-			container: items,
-			baseWidth: Math.max( 60, Math.floor( ( width - gapX * ( columns - 1 ) ) / columns ) - 1 ),
-			gutterX: gapX,
-			gutterY: gapY,
-			surroundingGutter: false,
-		} );
-
-		var pending = null;
-		items.querySelectorAll( 'img' ).forEach( function ( img ) {
-			img.addEventListener( 'load', function () {
-				window.clearTimeout( pending );
-				pending = window.setTimeout( function () {
-					masonry.layout();
-				}, 50 );
-			} );
-		} );
-	}
-
-	/**
-	 * Carousel: Swiper. Fade, flip and cards show one slide at a time.
-	 *
-	 * @param {HTMLElement} feed    Feed element.
-	 * @param {Object}      options Slider options.
-	 */
-	function initSlider( feed, options ) {
-		var container = feed.querySelector( '.bpfeed-swiper' );
-		if ( ! container || typeof window.Swiper !== 'function' ) {
-			return;
-		}
-
-		var single = 'slide' !== options.effect;
-		var perView = function ( count ) {
-			return single ? 1 : Math.max( 1, count || 1 );
-		};
-
-		var config = {
-			effect: options.effect,
-			loop: !! options.loop,
-			mousewheel: !! options.mousewheel,
-			spaceBetween: options.gap || 0,
-			slidesPerView: perView( options.mobile ),
-			navigation: {
-				nextEl: container.querySelector( '.swiper-button-next' ),
-				prevEl: container.querySelector( '.swiper-button-prev' ),
-			},
-			breakpoints: {
-				577: { slidesPerView: perView( options.tablet ) },
-				769: { slidesPerView: perView( options.desktop ) },
-			},
-		};
-
-		if ( 'fade' === options.effect ) {
-			config.fadeEffect = { crossFade: true };
-		}
-
-		if ( options.autoplay ) {
-			config.autoplay = {
-				delay: options.delay || 2500,
-				disableOnInteraction: false,
-			};
-		}
-
-		new window.Swiper( container, config );
-	}
-
-	/**
-	 * Justified: Justified Gallery 4 sizes the rows. It is an ES module, loaded by
-	 * justified.js, which may finish after the pins arrive.
-	 *
-	 * @param {HTMLElement} items   Items container.
-	 * @param {Object}      options Justified options.
-	 */
-	function initJustified( items, options ) {
-		var start = function () {
-			var gallery = new window.bpfeedJustifiedGallery( items, {
-				selector: '.bpfeed-item',
-				imgSelector: 'a > img',
-				rowHeight: 200,
-				maxRowHeight: 800,
-				margins: options.margin || 0,
-				lastRow: options.lastRow || 'nojustify',
-				captions: false,
-				waitThumbnailsLoad: false,
-				// Keep the pin's own image address (no size suffixes).
-				thumbnailPath: function ( path ) {
-					return path;
-				},
-			} );
-			gallery.init();
-		};
-
-		if ( typeof window.bpfeedJustifiedGallery === 'function' ) {
-			start();
-		} else {
-			document.addEventListener( 'bpfeed:justified-gallery-ready', start, { once: true } );
 		}
 	}
 
@@ -449,7 +326,7 @@
 
 				var fragment = document.createDocumentFragment();
 				pins.forEach( function ( pin, index ) {
-					fragment.appendChild( buildItem( pin, index, options.layout ) );
+					fragment.appendChild( buildItem( pin, index ) );
 				} );
 				items.appendChild( fragment );
 
@@ -462,14 +339,6 @@
 						event.preventDefault();
 						lightbox.open( pins, parseInt( link.getAttribute( 'data-bpfeed-index' ), 10 ) || 0 );
 					} );
-				}
-
-				if ( 'masonry' === options.layout ) {
-					initMasonry( items, options.masonry || {} );
-				} else if ( 'slider' === options.layout ) {
-					initSlider( feed, options.slider || {} );
-				} else if ( 'justified' === options.layout ) {
-					initJustified( items, options.justified || {} );
 				}
 			} )
 			.catch( function () {

@@ -417,22 +417,20 @@
   },
   "editorScript": [
     "file:./index.js",
-    "ttp-script",
-    "wp-api",
-    "peekbox"
+    "msfbp-editor-data",
+    "msfbp-peekbox"
   ],
   "editorStyle": [
     "file:./index.css"
   ],
   "style": [
     "file:./view.css",
-    "peekbox"
+    "msfbp-peekbox"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "ttp-script",
-    "wp-api",
-    "peekbox"
+    "msfbp-view-data",
+    "msfbp-peekbox"
   ]
 }

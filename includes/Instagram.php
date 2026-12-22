@@ -2,287 +2,280 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-// define( 'MSFBP_DIR_URL', plugin_dir_url( __FILE__ ) );
-// define( 'MSFBP_PUBLIC_URL', MSFBP_DIR_URL . 'public/');
 // Instagram Feed
-if( !class_exists( 'IFBInstagramFeed' ) ){
-	class IFBInstagramFeed{
-		private $graphFBUrl = 'https://graph.facebook.com';
-		private $graphIGUrl = 'https://graph.instagram.com';
+class MSFBP_Instagram{
+	private $graphFBUrl = 'https://graph.facebook.com';
+	private $graphIGUrl = 'https://graph.instagram.com';
 
-		private $businessUserFields = 'biography,id,ig_id,followers_count,follows_count,name,profile_picture_url,username,website';
-		private $personalUserFields = 'account_type,id,media_count,username';
+	private $businessUserFields = 'biography,id,ig_id,followers_count,follows_count,name,profile_picture_url,username,website';
+	private $personalUserFields = 'account_type,id,media_count,username';
 
-		private $businessMediaFields = 'caption,comments_count,id,ig_id,is_comment_enabled,is_shared_to_feed,like_count,media_product_type,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp,username,children{id,ig_id,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp},comments{from,hidden,id,like_count,media,text,timestamp,replies{from,hidden,id,like_count,media,parent_id,text,timestamp}}';
-		private $personalMediaFields = 'caption,id,is_shared_to_feed,media_type,media_url,permalink,thumbnail_url,timestamp,username,children{id,media_type,media_url,permalink,thumbnail_url,timestamp}';
+	private $businessMediaFields = 'caption,comments_count,id,ig_id,is_comment_enabled,is_shared_to_feed,like_count,media_product_type,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp,username,children{id,ig_id,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp},comments{from,hidden,id,like_count,media,text,timestamp,replies{from,hidden,id,like_count,media,parent_id,text,timestamp}}';
+	private $personalMediaFields = 'caption,id,is_shared_to_feed,media_type,media_url,permalink,thumbnail_url,timestamp,username,children{id,media_type,media_url,permalink,thumbnail_url,timestamp}';
 
-		private function getUserURL( $accessToken, $user_id, $connectType ){
-			return 'business' === $connectType ?
-			"$this->graphFBUrl/$user_id?fields=$this->businessUserFields&access_token=$accessToken" :
-			"$this->graphIGUrl/me?fields=$this->personalUserFields&access_token=$accessToken";
-		}
-
-		private function getMediaURL( $accessToken, $user_id, $connectType, $limit = 200 ){
-			return 'business' === $connectType ?
-			"$this->graphFBUrl/$user_id/media?fields=$this->businessMediaFields&limit=$limit&access_token=$accessToken" :
-			"$this->graphIGUrl/me/media?fields=$this->personalMediaFields&limit=$limit&access_token=$accessToken";
-		}
-
-		const TOKENS_OPTION = 'msfbp_instagram_access_tokens';
-		const FEED_CACHE    = 'msfbp_ig_feed_';
-
-		function __construct(){
-			add_action( 'init', [$this, 'onInit'] );
-			add_action( 'wp_ajax_ifbAjaxRequest', [$this, 'ajaxRequest'] );
-			add_action( 'wp_ajax_nopriv_ifbAjaxRequest', [$this, 'ajaxRequest'] );
-			add_action( 'wp_ajax_ifbDeleteTransient', [$this, 'deleteTransient'] );
-			add_action( 'wp_ajax_msfbp_instagram_feed', [$this, 'ajaxFeed'] );
-			add_action( 'wp_ajax_nopriv_msfbp_instagram_feed', [$this, 'ajaxFeed'] );
-		}
-
-		// The block's cache time, kept between 5 minutes and 7 days: Instagram's image links stop working after some days.
-		public static function cacheSeconds( $time, $period ) {
-			$units = [
-				'minutes' => MINUTE_IN_SECONDS,
-				'hours'   => HOUR_IN_SECONDS,
-				'days'    => DAY_IN_SECONDS,
-				'months'  => MONTH_IN_SECONDS,
-				'years'   => YEAR_IN_SECONDS,
-			];
-			$time    = absint( $time );
-			$period  = sanitize_key( (string) $period );
-			$seconds = $time ? $time * ( $units[ $period ] ?? MINUTE_IN_SECONDS ) : 30 * MINUTE_IN_SECONDS;
-
-			return min( max( $seconds, 5 * MINUTE_IN_SECONDS ), 7 * DAY_IN_SECONDS );
-		}
-
-		private static function cryptKey() {
-			return hash( 'sha256', wp_salt( 'auth' ) . '|msfbp-instagram-feed', true );
-		}
-
-		// What the page gets instead of the token: the token and the cache time, encrypted with a key only the server has. Nothing is stored, and a visitor can change neither.
-		public static function encodeRef( $token, $cache ) {
-			$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
-			$box   = sodium_crypto_secretbox( wp_json_encode( [ 't' => (string) $token, 'c' => (int) $cache ] ), $nonce, self::cryptKey() );
-
-			return rtrim( strtr( base64_encode( $nonce . $box ), '+/', '-_' ), '=' );
-		}
-
-		private static function decodeRef( $ref ) {
-			$ref = strtr( $ref, '-_', '+/' );
-			$raw = base64_decode( str_pad( $ref, strlen( $ref ) + ( 4 - strlen( $ref ) % 4 ) % 4, '=' ), true );
-			if ( false === $raw || strlen( $raw ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES + SODIUM_CRYPTO_SECRETBOX_MACBYTES ) {
-				return null;
-			}
-
-			try {
-				$json = sodium_crypto_secretbox_open( substr( $raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), self::cryptKey() );
-			} catch ( Exception $e ) {
-				return null;
-			}
-			$data = false === $json ? null : json_decode( $json, true );
-
-			if ( ! is_array( $data ) || empty( $data['t'] ) || ! is_string( $data['t'] ) ) {
-				return null;
-			}
-			return [ 'token' => $data['t'], 'cache' => min( max( (int) ( $data['c'] ?? 0 ), 5 * MINUTE_IN_SECONDS ), 7 * DAY_IN_SECONDS ) ];
-		}
-
-		// Tokens saved in the dashboard.
-		private static function savedTokens() {
-			$tokens = [];
-			$saved  = get_option( self::TOKENS_OPTION, [] );
-			foreach ( is_array( $saved ) ? $saved : [] as $item ) {
-				if ( is_array( $item ) && isset( $item['value'] ) && is_string( $item['value'] ) && '' !== $item['value'] ) {
-					$tokens[] = $item['value'];
-				}
-			}
-			return $tokens;
-		}
-
-		// Profile and media of one account, fetched on the server so the token stays here.
-		private function fetchFeed( $token ) {
-			$args = [ 'timeout' => 15 ];
-
-			$userRes = wp_remote_get( 'https://graph.instagram.com/me?' . http_build_query( [
-				'fields'       => 'id,username,media_count,account_type',
-				'access_token' => $token,
-			] ), $args );
-			$user = is_wp_error( $userRes ) ? null : json_decode( wp_remote_retrieve_body( $userRes ), true );
-
-			if ( ! is_array( $user ) || empty( $user['username'] ) ) {
-				$message = is_array( $user ) && isset( $user['error']['message'] ) ? $user['error']['message'] : 'Could not load the Instagram account.';
-				return [ [ 'user' => [ 'error' => [ 'message' => sanitize_text_field( $message ) ] ], 'userData' => (object) [] ], false ];
-			}
-
-			$mediaRes = wp_remote_get( 'https://graph.instagram.com/me/media?' . http_build_query( [
-				'fields'       => 'id,username,media_type,media_url,thumbnail_url,caption,permalink,timestamp,children{id,media_type,media_url,thumbnail_url,permalink,timestamp}',
-				'access_token' => $token,
-				'limit'        => 100,
-			] ), $args );
-			$media = is_wp_error( $mediaRes ) ? null : json_decode( wp_remote_retrieve_body( $mediaRes ), true );
-			$ok    = is_array( $media ) && isset( $media['data'] ) && is_array( $media['data'] );
-
-			$data = [
-				'user'     => $user,
-				'userData' => [
-					$user['username'] => [
-						'media' => $ok ? $media['data'] : [],
-						'page'  => $ok && isset( $media['paging']['cursors'] ) ? $media['paging']['cursors'] : [],
-					],
-				],
-			];
-
-			return [ $data, $ok ];
-		}
-
-		// The feed of one block. The page sends its encrypted reference. A token itself is accepted from the editor preview (edit_posts and nonce), or if it is a dashboard token (pages cached before this change).
-		public function ajaxFeed() {
-			// phpcs:disable WordPress.Security.NonceVerification.Missing -- public, read-only feed already shown on the page; the nonce is checked below where a token is sent.
-			$ref    = isset( $_POST['ref'] ) && is_string( $_POST['ref'] ) ? substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', wp_unslash( $_POST['ref'] ) ), 0, 4096 ) : '';
-			$token  = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
-			$nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-			$time   = isset( $_POST['cacheTime'] ) ? absint( $_POST['cacheTime'] ) : 0;
-			$period = isset( $_POST['cacheTimePeriod'] ) ? sanitize_key( wp_unslash( $_POST['cacheTimePeriod'] ) ) : '';
-			// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-			$feed = '' !== $ref ? self::decodeRef( $ref ) : null;
-
-			if ( ! $feed && '' !== $token ) {
-				$editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msf_authorization_nonce' );
-				if ( $editor || in_array( $token, self::savedTokens(), true ) ) {
-					$feed = [ 'token' => $token, 'cache' => $editor ? self::cacheSeconds( $time, $period ) : 30 * MINUTE_IN_SECONDS ];
-				}
-			}
-
-			if ( ! $feed ) {
-				wp_send_json_error( 'Unknown account', 403 );
-			}
-
-			$key  = self::FEED_CACHE . md5( $feed['token'] );
-			$data = get_transient( $key );
-
-			if ( false === $data ) {
-				list( $data, $ok ) = $this->fetchFeed( $feed['token'] );
-				// A failed request is kept only briefly, so a broken account does not call Instagram on every page view.
-				set_transient( $key, $data, $ok ? $feed['cache'] : 5 * MINUTE_IN_SECONDS );
-			}
-
-			wp_send_json_success( $data );
-		}
-
-		function ajaxRequest() {
-			$ifbData = json_decode( get_option( 'ifbData' ), true );
-			$accounts = $ifbData['iAccounts'] ?? [];
-			$cacheTime = $ifbData['iCacheTime'] ?? 1800;
-		
-			$key = 'ifbInstagramData';
-		
-			// Check if transient data exists
-			$transientData = get_transient( $key );
-		
-			if ( !empty( $transientData ) && empty( $transientData['error'] ) ) {
-				$response = [
-					'success' => true,
-					'data'    => $transientData,
-				];
-			} else {
-				$users = [];
-				$usersData = [];
-				$error = '';
-
-				foreach ( $accounts as $account ) {
-					if ( ! is_array( $account ) ) {
-						continue;
-					}
-					$access_token = $account['access_token'] ?? '';
-					$user_id      = $account['user_id'] ?? '';
-					$connectType  = $account['connectType'] ?? 'personal';
-
-					// Retrieve user data
-					$userURL = $this->getUserURL( $access_token, $user_id, $connectType );
-					$userRes = wp_remote_get( $userURL );
-					$user = json_decode( wp_remote_retrieve_body( $userRes ), true );
-					$user['connectType'] = $connectType;
-					
-					// Retrieve media data
-					$userDataURL = $this->getMediaURL( $access_token, $user_id, $connectType );
-					$userDataRes = wp_remote_get( $userDataURL );
-					$userData = json_decode( wp_remote_retrieve_body( $userDataRes ), true );
-
-					// Fetch comment count and like count for each media item
-					// foreach ($userData['data'] as $mediaItem) {
-					// 	$mediaID = $mediaItem['id'];
-					// 	$commentsURL = "https://graph.instagram.com/$mediaID/comments?summary=true&access_token=$access_token";
-					// 	$commentsRes = wp_remote_get($commentsURL);
-					// 	$commentsData = json_decode(wp_remote_retrieve_body($commentsRes), true);
-					// 	$mediaItem['comment_count'] = $commentsData['summary']['total_count'];
-		
-					// 	$likesURL = "https://graph.instagram.com/$mediaID/likes?summary=true&access_token=$access_token";
-					// 	$likesRes = wp_remote_get($likesURL);
-					// 	$likesData = json_decode(wp_remote_retrieve_body($likesRes), true);
-					// 	$mediaItem['like_count'] = $likesData['summary']['total_count'];
-					// }
-
-					// Set to array
-					if( ! empty( $user['username'] ) ){
-						$users[] = $user;
-
-						$username = $user['username'];
-						$usersData[$username] = [
-							'media' => $userData['data'] ?? [],
-							'page' => $userData['paging']['cursors'] ?? []
-						];
-					}else if( ! empty( $user['error'] ) ){
-						$error = $user['error']['message'] ?? 'Unknown error';
-					}
-				}
-
-				$instagramData = array_filter([ 'users' => $users, 'usersData' => $usersData, 'error' => $error ], function ( $value ) {
-					return !empty($value);
-				});
-		
-				// Store the Instagram Data in the transient
-				set_transient( $key, $instagramData, $cacheTime );
-		
-				$response = [
-					'success' => $error ? false : true,
-					'data'    => $instagramData
-				];
-			}
-		
-			wp_send_json( $response );
-		}
-
-		function deleteTransient() {
-			// Only users who can manage the site may flush the feed cache.
-			// This prevents anonymous visitors from forcing repeated Instagram/Graph
-			// API refetches (rate-limit abuse / DoS).
-			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( 'Unauthorized', 403 );
-			}
-
-			delete_transient('ifbInstagramData');
-			foreach ( self::savedTokens() as $token ) {
-				delete_transient( self::FEED_CACHE . md5( $token ) );
-			}
-
-			wp_send_json_success();
-		}
-
-		function onInit() {
-			// Peekbox lightbox (bPlugins, MIT). Shared handle: another plugin may already have registered it.
-			if ( ! wp_script_is( 'peekbox', 'registered' ) ) {
-				wp_register_script( 'peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.umd.js', [], '1.1.1', [ 'in_footer' => true ] );
-			}
-			if ( ! wp_style_is( 'peekbox', 'registered' ) ) {
-				wp_register_style( 'peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.css', [], '1.1.1' );
-			}
-
-			wp_register_script('ttp-script', MSFBP_PUBLIC_URL . 'js/ttp_script.js', [], MSFBP_VERSION);
-			wp_localize_script( 'ttp-script', 'ifbLocal', [ 'ajaxURL' => admin_url( 'admin-ajax.php' ) ] );
-
-		}
+	private function getUserURL( $accessToken, $user_id, $connectType ){
+		return 'business' === $connectType ?
+		"$this->graphFBUrl/$user_id?fields=$this->businessUserFields&access_token=$accessToken" :
+		"$this->graphIGUrl/me?fields=$this->personalUserFields&access_token=$accessToken";
 	}
-	new IFBInstagramFeed;
+
+	private function getMediaURL( $accessToken, $user_id, $connectType, $limit = 200 ){
+		return 'business' === $connectType ?
+		"$this->graphFBUrl/$user_id/media?fields=$this->businessMediaFields&limit=$limit&access_token=$accessToken" :
+		"$this->graphIGUrl/me/media?fields=$this->personalMediaFields&limit=$limit&access_token=$accessToken";
+	}
+
+	const TOKENS_OPTION = 'msfbp_instagram_access_tokens';
+	const FEED_CACHE    = 'msfbp_ig_feed_';
+	const LEGACY_CACHE  = 'msfbp_ig_legacy_feed';
+
+	function __construct(){
+		add_action( 'init', [$this, 'onInit'] );
+		add_action( 'wp_ajax_msfbp_instagram_legacy_feed', [$this, 'ajaxRequest'] );
+		add_action( 'wp_ajax_nopriv_msfbp_instagram_legacy_feed', [$this, 'ajaxRequest'] );
+		add_action( 'wp_ajax_msfbp_instagram_clear_cache', [$this, 'deleteTransient'] );
+		add_action( 'wp_ajax_msfbp_instagram_feed', [$this, 'ajaxFeed'] );
+		add_action( 'wp_ajax_nopriv_msfbp_instagram_feed', [$this, 'ajaxFeed'] );
+	}
+
+	// The block's cache time, kept between 5 minutes and 7 days: Instagram's image links stop working after some days.
+	public static function cacheSeconds( $time, $period ) {
+		$units = [
+			'minutes' => MINUTE_IN_SECONDS,
+			'hours'   => HOUR_IN_SECONDS,
+			'days'    => DAY_IN_SECONDS,
+			'months'  => MONTH_IN_SECONDS,
+			'years'   => YEAR_IN_SECONDS,
+		];
+		$time    = absint( $time );
+		$period  = sanitize_key( (string) $period );
+		$seconds = $time ? $time * ( $units[ $period ] ?? MINUTE_IN_SECONDS ) : 30 * MINUTE_IN_SECONDS;
+
+		return min( max( $seconds, 5 * MINUTE_IN_SECONDS ), 7 * DAY_IN_SECONDS );
+	}
+
+	private static function cryptKey() {
+		return hash( 'sha256', wp_salt( 'auth' ) . '|msfbp-instagram-feed', true );
+	}
+
+	// What the page gets instead of the token: the token and the cache time, encrypted with a key only the server has. Nothing is stored, and a visitor can change neither.
+	public static function encodeRef( $token, $cache ) {
+		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		$box   = sodium_crypto_secretbox( wp_json_encode( [ 't' => (string) $token, 'c' => (int) $cache ] ), $nonce, self::cryptKey() );
+
+		// Base64url of the encrypted bytes, so the reference fits in an attribute.
+		return rtrim( strtr( base64_encode( $nonce . $box ), '+/', '-_' ), '=' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- encodes ciphertext, not code.
+	}
+
+	private static function decodeRef( $ref ) {
+		$ref = strtr( $ref, '-_', '+/' );
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decodes the reference made by encodeRef().
+		$raw = base64_decode( str_pad( $ref, strlen( $ref ) + ( 4 - strlen( $ref ) % 4 ) % 4, '=' ), true );
+		if ( false === $raw || strlen( $raw ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES + SODIUM_CRYPTO_SECRETBOX_MACBYTES ) {
+			return null;
+		}
+
+		try {
+			$json = sodium_crypto_secretbox_open( substr( $raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), self::cryptKey() );
+		} catch ( Exception $e ) {
+			return null;
+		}
+		$data = false === $json ? null : json_decode( $json, true );
+
+		if ( ! is_array( $data ) || empty( $data['t'] ) || ! is_string( $data['t'] ) ) {
+			return null;
+		}
+		return [ 'token' => $data['t'], 'cache' => min( max( (int) ( $data['c'] ?? 0 ), 5 * MINUTE_IN_SECONDS ), 7 * DAY_IN_SECONDS ) ];
+	}
+
+	// Tokens saved in the dashboard.
+	private static function savedTokens() {
+		$tokens = [];
+		$saved  = get_option( self::TOKENS_OPTION, [] );
+		foreach ( is_array( $saved ) ? $saved : [] as $item ) {
+			if ( is_array( $item ) && isset( $item['value'] ) && is_string( $item['value'] ) && '' !== $item['value'] ) {
+				$tokens[] = $item['value'];
+			}
+		}
+		return $tokens;
+	}
+
+	// Profile and media of one account, fetched on the server so the token stays here.
+	private function fetchFeed( $token ) {
+		$args = [ 'timeout' => 15 ];
+
+		$userRes = wp_remote_get( 'https://graph.instagram.com/me?' . http_build_query( [
+			'fields'       => 'id,username,media_count,account_type',
+			'access_token' => $token,
+		] ), $args );
+		$user = is_wp_error( $userRes ) ? null : json_decode( wp_remote_retrieve_body( $userRes ), true );
+
+		if ( ! is_array( $user ) || empty( $user['username'] ) ) {
+			$message = is_array( $user ) && isset( $user['error']['message'] ) ? $user['error']['message'] : 'Could not load the Instagram account.';
+			return [ [ 'user' => [ 'error' => [ 'message' => sanitize_text_field( $message ) ] ], 'userData' => (object) [] ], false ];
+		}
+
+		$mediaRes = wp_remote_get( 'https://graph.instagram.com/me/media?' . http_build_query( [
+			'fields'       => 'id,username,media_type,media_url,thumbnail_url,caption,permalink,timestamp,children{id,media_type,media_url,thumbnail_url,permalink,timestamp}',
+			'access_token' => $token,
+			'limit'        => 100,
+		] ), $args );
+		$media = is_wp_error( $mediaRes ) ? null : json_decode( wp_remote_retrieve_body( $mediaRes ), true );
+		$ok    = is_array( $media ) && isset( $media['data'] ) && is_array( $media['data'] );
+
+		$data = [
+			'user'     => $user,
+			'userData' => [
+				$user['username'] => [
+					'media' => $ok ? $media['data'] : [],
+					'page'  => $ok && isset( $media['paging']['cursors'] ) ? $media['paging']['cursors'] : [],
+				],
+			],
+		];
+
+		return [ $data, $ok ];
+	}
+
+	// The feed of one block. The page sends its encrypted reference. A token itself is accepted from the editor preview (edit_posts and nonce), or if it is a dashboard token (pages cached before this change).
+	public function ajaxFeed() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public, read-only feed already shown on the page; the nonce is checked below where a token is sent.
+		$ref    = isset( $_POST['ref'] ) && is_string( $_POST['ref'] ) ? substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', sanitize_text_field( wp_unslash( $_POST['ref'] ) ) ), 0, 4096 ) : '';
+		$token  = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
+		$nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$time   = isset( $_POST['cacheTime'] ) ? absint( $_POST['cacheTime'] ) : 0;
+		$period = isset( $_POST['cacheTimePeriod'] ) ? sanitize_key( wp_unslash( $_POST['cacheTimePeriod'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$feed = '' !== $ref ? self::decodeRef( $ref ) : null;
+
+		if ( ! $feed && '' !== $token ) {
+			$editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msfbp_authorization' );
+			if ( $editor || in_array( $token, self::savedTokens(), true ) ) {
+				$feed = [ 'token' => $token, 'cache' => $editor ? self::cacheSeconds( $time, $period ) : 30 * MINUTE_IN_SECONDS ];
+			}
+		}
+
+		if ( ! $feed ) {
+			wp_send_json_error( 'Unknown account', 403 );
+		}
+
+		$key  = self::FEED_CACHE . md5( $feed['token'] );
+		$data = get_transient( $key );
+
+		if ( false === $data ) {
+			list( $data, $ok ) = $this->fetchFeed( $feed['token'] );
+			// A failed request is kept only briefly, so a broken account does not call Instagram on every page view.
+			set_transient( $key, $data, $ok ? $feed['cache'] : 5 * MINUTE_IN_SECONDS );
+		}
+
+		wp_send_json_success( $data );
+	}
+
+	// Accounts saved by the older Instagram Feed Block plugin (its option ifbData, only read here).
+	function ajaxRequest() {
+		$ifbData = json_decode( get_option( 'ifbData' ), true );
+		$accounts = $ifbData['iAccounts'] ?? [];
+		$cacheTime = $ifbData['iCacheTime'] ?? 1800;
+	
+		$key = self::LEGACY_CACHE;
+	
+		// Check if transient data exists
+		$transientData = get_transient( $key );
+	
+		if ( !empty( $transientData ) && empty( $transientData['error'] ) ) {
+			$response = [
+				'success' => true,
+				'data'    => $transientData,
+			];
+		} else {
+			$users = [];
+			$usersData = [];
+			$error = '';
+
+			foreach ( $accounts as $account ) {
+				if ( ! is_array( $account ) ) {
+					continue;
+				}
+				$access_token = $account['access_token'] ?? '';
+				$user_id      = $account['user_id'] ?? '';
+				$connectType  = $account['connectType'] ?? 'personal';
+
+				// Retrieve user data
+				$userURL = $this->getUserURL( $access_token, $user_id, $connectType );
+				$userRes = wp_remote_get( $userURL );
+				$user = json_decode( wp_remote_retrieve_body( $userRes ), true );
+				$user['connectType'] = $connectType;
+				
+				// Retrieve media data
+				$userDataURL = $this->getMediaURL( $access_token, $user_id, $connectType );
+				$userDataRes = wp_remote_get( $userDataURL );
+				$userData = json_decode( wp_remote_retrieve_body( $userDataRes ), true );
+
+				// Fetch comment count and like count for each media item
+				// foreach ($userData['data'] as $mediaItem) {
+				// 	$mediaID = $mediaItem['id'];
+				// 	$commentsURL = "https://graph.instagram.com/$mediaID/comments?summary=true&access_token=$access_token";
+				// 	$commentsRes = wp_remote_get($commentsURL);
+				// 	$commentsData = json_decode(wp_remote_retrieve_body($commentsRes), true);
+				// 	$mediaItem['comment_count'] = $commentsData['summary']['total_count'];
+	
+				// 	$likesURL = "https://graph.instagram.com/$mediaID/likes?summary=true&access_token=$access_token";
+				// 	$likesRes = wp_remote_get($likesURL);
+				// 	$likesData = json_decode(wp_remote_retrieve_body($likesRes), true);
+				// 	$mediaItem['like_count'] = $likesData['summary']['total_count'];
+				// }
+
+				// Set to array
+				if( ! empty( $user['username'] ) ){
+					$users[] = $user;
+
+					$username = $user['username'];
+					$usersData[$username] = [
+						'media' => $userData['data'] ?? [],
+						'page' => $userData['paging']['cursors'] ?? []
+					];
+				}else if( ! empty( $user['error'] ) ){
+					$error = $user['error']['message'] ?? 'Unknown error';
+				}
+			}
+
+			$instagramData = array_filter([ 'users' => $users, 'usersData' => $usersData, 'error' => $error ], function ( $value ) {
+				return !empty($value);
+			});
+	
+			// Store the Instagram Data in the transient
+			set_transient( $key, $instagramData, $cacheTime );
+	
+			$response = [
+				'success' => $error ? false : true,
+				'data'    => $instagramData
+			];
+		}
+	
+		wp_send_json( $response );
+	}
+
+	function deleteTransient() {
+		// Only users who can manage the site may flush the feed cache.
+		// This prevents anonymous visitors from forcing repeated Instagram/Graph
+		// API refetches (rate-limit abuse / DoS).
+		check_ajax_referer( 'msfbp_authorization', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( 'Unauthorized', 403 );
+		}
+
+		delete_transient( self::LEGACY_CACHE );
+		foreach ( self::savedTokens() as $token ) {
+			delete_transient( self::FEED_CACHE . md5( $token ) );
+		}
+
+		wp_send_json_success();
+	}
+
+	function onInit() {
+		// Peekbox lightbox (bPlugins, MIT), used by the TikTok and Pinterest blocks.
+		wp_register_script( 'msfbp-peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.umd.js', [], '1.1.1', [ 'in_footer' => true ] );
+		wp_register_style( 'msfbp-peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.css', [], '1.1.1' );
+	}
 }
+new MSFBP_Instagram();

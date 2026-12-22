@@ -1,8 +1,7 @@
-import { XIcon, twitterIcon } from "../../utils/icons";
+import { twitterIcon } from "../../utils/icons";
 
 const TweetButton = ({ attributes }) => {
     const { userName, button } = attributes
-    const { iconsType } = button
 
     const handleTwitterTweet = () => {
         const twitterUrl = `https://twitter.com/intent/tweet?screen_name=${userName}&text=${button.tweetText}`;
@@ -10,7 +9,7 @@ const TweetButton = ({ attributes }) => {
     };
 
     return <a onClick={handleTwitterTweet} className="etfButton">
-        {iconsType == "tIcon" ? twitterIcon() : XIcon()}
+        {twitterIcon()}
         <span>Tweet to @{userName}</span>
     </a>
 }

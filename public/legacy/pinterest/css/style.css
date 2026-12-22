@@ -69,15 +69,13 @@
 	transform: scale(1.05);
 }
 
-/* Image ratio: grid and carousel */
-.bpfeed-layout-default .bpfeed-thumb,
-.bpfeed-layout-slider .bpfeed-thumb {
+/* Image ratio */
+.bpfeed-layout-default .bpfeed-thumb {
 	height: 0;
 	padding-top: var(--bpfeed-ratio, 100%);
 }
 
-.bpfeed-layout-default .bpfeed-thumb img,
-.bpfeed-layout-slider .bpfeed-thumb img {
+.bpfeed-layout-default .bpfeed-thumb img {
 	position: absolute;
 	inset: 0;
 	height: 100%;
@@ -101,38 +99,6 @@
 	.bpfeed-layout-default .bpfeed-items {
 		grid-template-columns: repeat(var(--bpfeed-columns-mobile, 1), minmax(0, 1fr));
 	}
-}
-
-/* Masonry: MiniMasonry positions the items */
-.bpfeed-layout-masonry .bpfeed-items {
-	position: relative;
-	width: 100%;
-}
-
-.bpfeed-layout-masonry .bpfeed-item {
-	position: absolute;
-	top: 0;
-	left: 0;
-}
-
-/* Carousel */
-.bpfeed-layout-slider .bpfeed-swiper {
-	width: 100%;
-}
-
-.bpfeed-layout-slider .bpfeed-item {
-	height: auto;
-}
-
-/* Justified: justifiedGallery sizes the items; the link fills its item so the border shows */
-.bpfeed-layout-justified .bpfeed-thumb {
-	position: absolute;
-	inset: 0;
-}
-
-/* "Fade images in" turned off */
-.bpfeed-no-fade .justified-gallery > .jg-entry-visible > a > img {
-	transition: none;
 }
 
 /* Lightbox */

@@ -7,11 +7,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     $msfbp_id          = wp_unique_id( 'ttpTiktok-' );
     $msfbp_block_class = 'wp-block-ttp-tiktok-player ' . $msfbp_class_name . ' align' . $msfbp_align;
 
-    $msfbp_videos    = get_transient('ttp_tiktok_videos');
-    $msfbp_user_info = get_transient('ttp_tiktok_user_info');
-
-    wp_enqueue_style('ttp-style');
-    wp_enqueue_script('ttp-script');
+    // Blocks saved before accounts could be chosen have no selectedAccountId: they show the first connected account.
+    // Visitors cannot ask for the account list (admins only), so it is set here.
+    $msfbp_attributes = $attributes;
+    if ( empty( $msfbp_attributes['selectedAccountId'] ) && class_exists( 'MSFBP_TikTok_API' ) ) {
+        $msfbp_attributes['selectedAccountId'] = MSFBP_TikTok_API::first_account_id();
+    }
 ?>
 
-<div class='<?php echo esc_attr($msfbp_block_class); ?>' data-data="<?php echo esc_attr(wp_json_encode(['videos' => $msfbp_videos, 'user_info' => $msfbp_user_info])) ?>"  id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>'></div>
+<div class='<?php echo esc_attr($msfbp_block_class); ?>' id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr(wp_json_encode($msfbp_attributes)); ?>'></div>

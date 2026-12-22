@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import BackBtn from './Elements/BackBtn';
 import Table from './Elements/Table';
 import { minus, plus } from '../../../utils/icons';
+import { ajaxUrl, nonce } from '../../../utils/data';
 
 const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens, loading }) => {
     const [accessToken, setAccessToken] = useState({ label: "", value: "" });
@@ -23,9 +24,12 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
         try {
             setLoading(true);
 
-            const res = await fetch(
-                `${msfAuthorization?.ajaxUrl}?action=msfbp-set-instagram-access-token&nonce=${msfAuthorization?.nonce}&label=${accessToken?.label}&value=${accessToken?.value}`
-            );
+            // POST: the token stays out of the address, so it is not written to the server's access log.
+            const res = await fetch(ajaxUrl(), {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: new URLSearchParams({ action: 'msfbp-set-instagram-access-token', nonce: nonce('authorization'), label: accessToken?.label || '', value: accessToken?.value || '' }),
+            });
 
             const data = await res.json();
 
@@ -51,13 +55,36 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
     };
 
 
+    // Feeds are kept on the server for the block's cache time (up to 7 days): this loads them again from Instagram.
+    const handleClearCache = async () => {
+        setErrorMsg("");
+        setSuccessMsg("");
+        try {
+            const res = await fetch(ajaxUrl(), {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: new URLSearchParams({ action: 'msfbp_instagram_clear_cache', nonce: nonce('authorization') }),
+            });
+            const data = await res.json();
+            if (data?.success) {
+                setSuccessMsg(__('Cache cleared. Feeds load again from Instagram.', 'my-social-feeds'));
+            } else {
+                setErrorMsg(__('The cache could not be cleared. Please try again.', 'my-social-feeds'));
+            }
+        } catch {
+            setErrorMsg(__('The cache could not be cleared. Please try again.', 'my-social-feeds'));
+        }
+    };
+
     // Delete
     const handleDeleteToken = async (index) => {
         setErrorMsg("");
         try {
-            const res = await fetch(
-                `${msfAuthorization?.ajaxUrl}?action=msfbp-delete-instagram-access-token&nonce=${msfAuthorization?.nonce}&index=${index}`
-            );
+            const res = await fetch(ajaxUrl(), {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: new URLSearchParams({ action: 'msfbp-delete-instagram-access-token', nonce: nonce('authorization'), index: String(index) }),
+            });
             const data = await res.json();
             if (data?.success) {
                 setTokens((prev) => prev.filter((_, i) => i !== index));
@@ -85,19 +112,22 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
                 {/* save token html  */}
                 {showInputBox &&
                     <div className="ig-input-row">
-                        <input type="text" className="ig-input" placeholder="Label Here..." value={accessToken?.label} onChange={(e) => setAccessToken({ ...accessToken, label: e.target.value })} />
-                        <p className="ig-help-text"> This name is only for your reference. It helps you identify the token later. </p>
+                        <input type="text" className="ig-input" placeholder={__('Label here...', 'my-social-feeds')} value={accessToken?.label} onChange={(e) => setAccessToken({ ...accessToken, label: e.target.value })} />
+                        <p className="ig-help-text">{__('This name is only for your reference. It helps you identify the token later.', 'my-social-feeds')}</p>
 
-                        <input type="text" className="ig-input" placeholder="Access Token..." value={accessToken?.value} onChange={(e) => setAccessToken({ ...accessToken, value: e.target.value })} />
+                        <input type="password" autoComplete="off" className="ig-input" placeholder={__('Access token...', 'my-social-feeds')} value={accessToken?.value} onChange={(e) => setAccessToken({ ...accessToken, value: e.target.value })} />
                         <p className="ig-help-text">
-                            Paste your Instagram Access Token here. This token is required to fetch feeds.
-                            <a href="https://bplugins.com/docs/social-feed-block/get-access-token" target="_blank" rel="noreferrer"> Learn how to get it. </a>
+                            {__('Paste your Instagram access token here. This token is required to fetch feeds.', 'my-social-feeds')}{' '}
+                            <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started" target="_blank" rel="noreferrer">{__('Learn how to get it.', 'my-social-feeds')}</a>
                         </p>
-                        <button className="ig-btn ig-btn-primary" onClick={handleSaveToken}> Save </button>
-                        {successMsg && <div className="ig-success-msg">{successMsg}</div>}
+                        <button className="ig-btn ig-btn-primary" onClick={handleSaveToken}>{__('Save', 'my-social-feeds')}</button>
                     </div>}
+                {successMsg && <div className="ig-success-msg" role="status">{successMsg}</div>}
                 {errorMsg && <div className="ig-error-msg" role="alert">{errorMsg}</div>}
-                {!showInputBox && <Table blockType="instagram" ValueName="Access Token" tokens={tokens} handleDeleteToken={handleDeleteToken} />}
+                {!showInputBox && <>
+                    <Table blockType="instagram" ValueName={__('Access Token', 'my-social-feeds')} tokens={tokens} handleDeleteToken={handleDeleteToken} />
+                    {tokens?.length > 0 && <button type="button" className="ig-btn" onClick={handleClearCache}>{__('Clear feed cache', 'my-social-feeds')}</button>}
+                </>}
             </div>
         </div>
     );

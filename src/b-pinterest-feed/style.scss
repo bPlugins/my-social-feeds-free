@@ -167,78 +167,8 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.masonry {
-				// position: relative;
-				display: initial;
-
-				.single-pin {
-
-					// position: absolute;
-					a {
-						height: 100%;
-
-						.imgArea {
-							img {}
-						}
-					}
 
 
-				}
-			}
-
-			&.slider {
-				height: 100% !important;
-				width: 100% !important;
-				display: flex;
-
-				.swiper {
-					height: 100% !important;
-					width: 100% !important;
-
-					.swiper-wrapper {
-						display: flex;
-						height: 100% !important;
-
-						.swiper-slide {
-							height: auto !important;
-
-							.single-pin {
-								height: 100%;
-								width: 100%;
-
-								.imgArea {
-									img {
-										position: absolute;
-										top: 0;
-										left: 0;
-										bottom: 0;
-										right: 0;
-										width: 100%;
-										height: 100%;
-										object-fit: cover;
-									}
-								}
-							}
-						}
-					}
-				}
-
-			}
-
-			&.justified {
-
-				display: grid;
-
-				.single-pin {
-					a {
-						height: 100%;
-
-						.imgArea {
-							img {}
-						}
-					}
-				}
-			}
 		}
 	}
 }
@@ -249,7 +179,7 @@ $primaryColor: #4527a4;
 *column set
 */
 @for $i from 1 through 12 {
-	.columns-#{$i} {
+	.wp-block-bpf-b-pinterest-feed .layout.columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 		columns: $i;
 	}
@@ -257,7 +187,7 @@ $primaryColor: #4527a4;
 
 @media (max-width: 768px) {
 	@for $i from 1 through 12 {
-		.columns-tablet-#{$i} {
+		.wp-block-bpf-b-pinterest-feed .layout.columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}
@@ -266,7 +196,7 @@ $primaryColor: #4527a4;
 
 @media (max-width: 576px) {
 	@for $i from 1 through 12 {
-		.columns-mobile-#{$i} {
+		.wp-block-bpf-b-pinterest-feed .layout.columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}

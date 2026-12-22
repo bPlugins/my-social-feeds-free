@@ -45,6 +45,5 @@
 	"style": [
 		"file:./index.css"
 	],
-	"render": "file:./render.php",
 	"viewScript": []
 }

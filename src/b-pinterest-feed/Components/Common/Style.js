@@ -1,19 +1,17 @@
-import { getBoxValue } from '../../../../../bpl-tools/utils/functions';
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
 import { ratioCheck } from '../../utils/functions';
+import { box, css, cssId, prop } from '../../../utils/css';
 
 const Style = ({ attributes, eleId }) => {
 	const { profileWrapper, name, about, countArea, button, columnGap, rowGap, pinCoverImage, image } = attributes;
-	const { background } = profileWrapper;
+	const { background } = profileWrapper || {};
 
-	const mainSl = `#${eleId}`;
+	const ratio = css(ratioCheck(String(pinCoverImage?.ratio || '9:16')));
+
+	const mainSl = `#${cssId(eleId)}`;
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 
-			${getTypoCSS('', button?.typo)?.googleFontLink}
-			${getTypoCSS('', countArea?.typo)?.googleFontLink}
-			${getTypoCSS('', about?.typo)?.googleFontLink}
-			${getTypoCSS('', name?.typo)?.googleFontLink}
 			${getTypoCSS(`${mainSl} .profile .followBtn a`, button?.typo)?.styles}
 			${getTypoCSS(`${mainSl} .profile .count-area span`, countArea?.typo)?.styles}
 			${getTypoCSS(`${mainSl} .profile .about p`, about?.typo)?.styles}
@@ -24,20 +22,20 @@ const Style = ({ attributes, eleId }) => {
             }
 
 			${mainSl} .profile .name a span {
-				color:${name?.color};
+				${prop('color', css(name?.color))}
 			}
 
 			${mainSl} .profile .about p {
-				color:${about?.color};
+				${prop('color', css(about?.color))}
 			}
 
 			${mainSl} .profile .count-area span {
-				color:${countArea?.color};
+				${prop('color', css(countArea?.color))}
 			}
 
 			${mainSl} .profile .followBtn a {
 				${getColorsCSS(button?.colors)};
-				padding:${getBoxValue(button?.padding?.desktop)};
+				${prop('padding', box(button?.padding?.desktop))}
 				${getBorderCSS(button?.border)};
 			}
 
@@ -47,30 +45,30 @@ const Style = ({ attributes, eleId }) => {
 
 			@media (max-width: 768px) {
 				${mainSl} .profile .followBtn a {
-					padding:${getBoxValue(button?.padding?.tablet)};
+					${prop('padding', box(button?.padding?.tablet))}
 				}
 			}
 
 			@media (max-width: 576px) { 
 				${mainSl} .profile .followBtn a {
-					padding:${getBoxValue(button?.padding?.mobile)};
+					${prop('padding', box(button?.padding?.mobile))}
 				}
 			}
 
 			${mainSl} .layout {
-				grid-gap: ${rowGap} ${columnGap};
+				${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 			}
 
-			${mainSl} .default .imgArea, ${mainSl} .slider .imgArea{
-				padding-top: ${ratioCheck(pinCoverImage?.ratio)}%;
+			${mainSl} .default .imgArea{
+				${prop('padding-top', ratio && `${ratio}%`)}
 			}
 			
 			${mainSl} .layout .single-pin .imgArea::after {
-				background:${image.overlyColor};
+				${prop('background', css(image?.overlyColor))}
 			}
 
 			${mainSl} .layout .single-pin .imgArea:hover::after {
-				opacity: ${image.isOverly == true ? 1 : 0};
+				opacity: ${image?.isOverly == true ? 1 : 0};
 			}
 
 			${mainSl} .layout .single-pin .imgArea {

@@ -110,9 +110,7 @@
 	},
 	"editorScript": [
 		"file:./index.js",
-		"wp-api",
-		"wp-api-request",
-		"wp-util"
+		"msfbp-editor-data"
 	],
 	"editorStyle": [
 		"file:./index.css"
@@ -122,8 +120,6 @@
 	],
 	"render": "file:./render.php",
 	"viewScript": [
-		"file:./view.js",
-		"wp-api",
-		"wp-util"
+		"file:./view.js"
 	]
 }

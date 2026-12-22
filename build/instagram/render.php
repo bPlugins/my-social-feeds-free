@@ -21,8 +21,8 @@ $msfbp_token = isset( $attributes['accessToken'] ) && is_array( $attributes['acc
 
 $msfbp_public_attributes                = $attributes;
 $msfbp_public_attributes['accessToken'] = [ '' ];
-$msfbp_public_attributes['tokenRef']    = is_string( $msfbp_token ) && '' !== $msfbp_token && class_exists( 'IFBInstagramFeed' )
-	? IFBInstagramFeed::encodeRef( $msfbp_token, IFBInstagramFeed::cacheSeconds( $attributes['cacheTime'] ?? 30, $attributes['cacheTimePeriod'] ?? 'minutes' ) )
+$msfbp_public_attributes['tokenRef']    = is_string( $msfbp_token ) && '' !== $msfbp_token && class_exists( 'MSFBP_Instagram' )
+	? MSFBP_Instagram::encodeRef( $msfbp_token, MSFBP_Instagram::cacheSeconds( $attributes['cacheTime'] ?? 30, $attributes['cacheTimePeriod'] ?? 'minutes' ) )
 	: '';
 
 ?>

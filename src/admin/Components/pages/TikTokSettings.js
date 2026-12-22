@@ -5,16 +5,15 @@ import fb_prompt from '../../../utils/functions';
 import { generateString } from '../../../tiktok-player/utils/functions';
 import { tiktok } from '../../../utils/icons';
 import Table from './Elements/Table';
+import { ajaxUrl, adminUrl, nonce } from '../../../utils/data';
 
 
 const TikTokSettings = ({ onBack, fetchAccounts, loading, setLoading, accounts }) => {
 
-    const nonce = ttpAdminData?.dataGet;
+    const connectNonce = nonce('tiktokConnect');
     const state = generateString(12);
 
-    // const redirect = `${location.origin}${slug}&isCloseModal=lbb_auth_modal&nonce=${nonce}`;
-    // const connectUrl = `https://api.bplugins.com/tiktok-landing/?state=${state}&redirect_url=${redirect}`;
-    const redirectRaw = `${location.origin}/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds&isCloseModal=lbb_auth_modal&nonce=${nonce}`;
+    const redirectRaw = adminUrl(`edit.php?post_type=msfbp&page=my-social-feeds&isCloseModal=lbb_auth_modal&nonce=${connectNonce}`);
 
     const redirect = encodeURIComponent(redirectRaw);
     const connectUrl = `https://api.bplugins.com/tiktok-landing/?state=${state}&redirect_url=${redirect}`;
@@ -24,7 +23,7 @@ const TikTokSettings = ({ onBack, fetchAccounts, loading, setLoading, accounts }
     const removeAccount = async (id) => {
         setLoading(true);
         try {
-            await fetch(`${ttpAdminData.ajaxUrl}?action=ttp_remove_account&nonce=${ttpAdminData.nonce}`, {
+            await fetch(`${ajaxUrl()}?action=msfbp_tiktok_remove_account&nonce=${nonce('tiktok')}`, {
                 method: 'POST',
                 body: new URLSearchParams({ account_id: id }),
             });

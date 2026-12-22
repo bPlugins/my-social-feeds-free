@@ -1,9 +1,9 @@
 
 import { useState } from 'react';
 import { __ } from "@wordpress/i18n";
-import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Button } from "@wordpress/components";
-import { effectOpt, ratioOpt } from '../../../../utils/options';
-import { Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, Button } from "@wordpress/components";
+import { ratioOpt } from '../../../../utils/options';
+import { Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 
@@ -12,14 +12,13 @@ import InsertFeeds from '../../../../../utils/InsertFeeds';
 const General = ({ attributes, updateObject, getData, setAttributes, clientId }) => {
 	const [device, setDevice] = useState('desktop');
 
-	const { accountInfo, elements, layout, columns, columnGap, rowGap, pinCoverImage, fancyApps, slider } = attributes;
+	const { accountInfo, elements, columns, columnGap, rowGap, pinCoverImage, fancyApps } = attributes;
 	const { userName, boardName } = accountInfo;
 	const { isProfile, isPins, isImage, isName, isDesc, isFollower, isPin, isBtn } = elements;
 	const { left, middle, right } = fancyApps;
 	const { infobar } = left;
 	const { zoomIn, zoomOut } = middle;
 	const { slideshow, thumbs, close } = right;
-	const { isLoop, isAutoPlay, autoPlayDelay, isMouseWheel, effect } = slider;
 
 	return <>
 
@@ -53,7 +52,7 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 
 		<PanelBody className="bPlPanelBody" title={__("Layout", "my-social-feeds")} initialOpen={false}>
 
-			{(isPins && (layout === 'default' || layout === 'slider')) &&
+			{isPins &&
 				<SelectControl className="mt15" label={__('Ratio', 'my-social-feeds')} labelPosition="side" value={pinCoverImage?.ratio} options={ratioOpt} onChange={(val) => { updateObject("pinCoverImage", "ratio", val) }} />
 			}
 
@@ -69,11 +68,7 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 			<UnitControl className='mt20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
 
 			{/* row Gap  */}
-			{layout != 'slider' && <UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
-
-			<Notice status='premium' isIcon={true}>
-				{__('There are 3 type of layout (masonry, justified, slider) are only available in the Premium version.', 'my-social-feeds')}
-			</Notice>
+			<UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" title={__("Lightbox", "my-social-feeds")} initialOpen={false}>
@@ -89,24 +84,8 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 			<ToggleControl className='mt10' label={__("Thumbs", "my-social-feeds")} checked={thumbs} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, thumbs: val } } })} />
 
 			<ToggleControl className='mt10' label={__("Close", "my-social-feeds")} checked={close} onChange={val => setAttributes({ fancyApps: { ...fancyApps, right: { ...right, close: val } } })} />
-
-			<Notice status='premium' isIcon={true}>
-				{__('The Actual size, Rotate left, Rotate right, Flip horizontal and Flip vertical buttons are only available in the Premium version.', 'my-social-feeds')}
-			</Notice>
 		</PanelBody>
 
-		{layout === "slider" && <PanelBody className="bPlPanelBody" title={__("Carousel", "my-social-feeds")} initialOpen={false}>
-
-			<SelectControl label={__('Effect', "my-social-feeds")} value={effect} options={effectOpt} onChange={val => updateObject("slider", "effect", val)} />
-
-			<ToggleControl className='' label={__("Loop", "my-social-feeds")} checked={isLoop} onChange={val => updateObject("slider", "isLoop", val)} />
-
-			<ToggleControl className='mt10' label={__("Auto Play", "my-social-feeds")} checked={isAutoPlay} onChange={val => updateObject("slider", "isAutoPlay", val)} />
-
-			{isAutoPlay && <NumberControl className='mt10' label={__("Duration", "my-social-feeds")} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} onChange={val => updateObject("slider", "autoPlayDelay", val)} />}
-
-			<ToggleControl className='mt10' label={__("Mouse Wheel", "my-social-feeds")} checked={isMouseWheel} onChange={val => updateObject("slider", "isMouseWheel", val)} />
-		</PanelBody>}
 
 	</>
 }

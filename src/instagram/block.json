@@ -80,7 +80,7 @@
 		},
 		"profileImg": {
 			"type": "string",
-			"default": "https://i.ibb.co/9pfnwXH/bplugins-logo.png"
+			"default": ""
 		},
 		"profileInfo": {
 			"type": "object",
@@ -247,22 +247,18 @@
 	},
 	"editorScript": [
 		"file:./index.js",
-		"peekbox",
-		"ttp-script"
+		"msfbp-editor-data",
+		"wp-api"
 	],
 	"editorStyle": [
-		"file:./index.css",
-		"peekbox"
+		"file:./index.css"
 	],
 	"style": [
-		"file:./view.css",
-		"peekbox"
+		"file:./view.css"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"peekbox",
-		"jquery",
-		"ttp-script"
+		"msfbp-view-data"
 	]
 }

@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * [pinterest id="123"] of Feeds for Pinterest (b-pinterest-feed), which this plugin turns off.
  * Feeds stay in the kpp_pinterest posts, settings in the kp_pinterest_options meta.
+ * Every feed shows as the grid: masonry, carousel and justified are My Social Feeds Pro layouts.
+ * A feed saved with one of them keeps that setting in its meta; it is only not read here.
  */
 class MSFBP_Legacy_Pinterest_Shortcode {
 
@@ -49,15 +51,6 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 				'dialog'    => __( 'Image viewer', 'my-social-feeds' ),
 			]
 		);
-
-		wp_register_style( self::HANDLE . '-swiper', $url . 'vendor/swiper/swiper-bundle.min.css', [], '14.5.0' );
-		wp_register_script( self::HANDLE . '-swiper', $url . 'vendor/swiper/swiper-bundle.min.js', [], '14.5.0', true );
-		wp_register_script( self::HANDLE . '-minimasonry', $url . 'vendor/minimasonry/minimasonry.min.js', [], '1.3.2', true );
-
-		// Justified Gallery 4 is an ES module; justified.js imports it and hands it to feed.js.
-		wp_register_style( self::HANDLE . '-justified', $url . 'vendor/justified-gallery/justified-gallery.css', [], '4.0.2' );
-		wp_register_script_module( '@msfbp/pinterest-justified-gallery', $url . 'vendor/justified-gallery/justified-gallery.js', [], '4.0.2' );
-		wp_register_script_module( '@msfbp/pinterest-justified', $url . 'js/justified.js', [ '@msfbp/pinterest-justified-gallery' ], MSFBP_VERSION );
 	}
 
 	public function render( $atts ) {
@@ -75,53 +68,27 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 		}
 
 		$this->register_assets();
-		$layout = $feed['layout'];
-		$this->enqueue_assets( $layout );
+		wp_enqueue_style( self::HANDLE );
+		wp_enqueue_script( self::HANDLE );
 
 		++$this->instance;
 		$element_id = 'bpfeed-' . $post_id . '-' . $this->instance;
 
-		$classes = [ 'bpfeed-feed', 'bpfeed-layout-' . $layout ];
+		$classes = [ 'bpfeed-feed', 'bpfeed-layout-default' ];
 		if ( $feed['isOverly'] ) {
 			$classes[] = 'bpfeed-has-overlay';
 		}
 		if ( $feed['isTransform'] ) {
 			$classes[] = 'bpfeed-has-zoom';
 		}
-		if ( 'justified' === $layout && ! $feed['isCssAnimation'] ) {
-			$classes[] = 'bpfeed-no-fade';
-		}
-
-		if ( 'slider' === $layout ) {
-			$items = '<div class="swiper bpfeed-swiper"><div class="swiper-wrapper bpfeed-items"></div>'
-				. '<div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>';
-		} else {
-			$items = '<div class="bpfeed-items"></div>';
-		}
 
 		return sprintf(
-			'<div id="%1$s" class="%2$s" style="%3$s" data-bpfeed="%4$s">%5$s<p class="bpfeed-message" role="status" hidden></p></div>',
+			'<div id="%1$s" class="%2$s" style="%3$s" data-bpfeed="%4$s"><div class="bpfeed-items"></div><p class="bpfeed-message" role="status" hidden></p></div>',
 			esc_attr( $element_id ),
 			esc_attr( implode( ' ', $classes ) ),
 			esc_attr( $this->style_properties( $feed ) ),
-			esc_attr( wp_json_encode( $this->script_options( $feed ) ) ),
-			wp_kses_post( $items )
+			esc_attr( wp_json_encode( $this->script_options( $feed ) ) )
 		);
-	}
-
-	private function enqueue_assets( $layout ) {
-		wp_enqueue_style( self::HANDLE );
-		wp_enqueue_script( self::HANDLE );
-
-		if ( 'slider' === $layout ) {
-			wp_enqueue_style( self::HANDLE . '-swiper' );
-			wp_enqueue_script( self::HANDLE . '-swiper' );
-		} elseif ( 'masonry' === $layout ) {
-			wp_enqueue_script( self::HANDLE . '-minimasonry' );
-		} elseif ( 'justified' === $layout ) {
-			wp_enqueue_style( self::HANDLE . '-justified' );
-			wp_enqueue_script_module( '@msfbp/pinterest-justified' );
-		}
 	}
 
 	// Every value comes from sanitize_feed(): whole numbers, listed keywords or hex colors.
@@ -159,38 +126,14 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 	// Options read by public/legacy/pinterest/js/feed.js.
 	private function script_options( $feed ) {
 		return [
-			'user'      => $feed['kp-pinterest-username'],
-			'board'     => $feed['kp-pinterest-boardName'],
-			'layout'    => $feed['layout'],
-			'popup'     => self::popup_enabled(),
-			'masonry'   => [
-				'columns' => (int) $feed['masonry_col'],
-				'rowGap'  => (int) $feed['bpinterest_row_gap'],
-				'colGap'  => (int) $feed['bpinterest_col_gap'],
-			],
-			'slider'    => [
-				'desktop'    => (int) $feed['slider_column'],
-				'tablet'     => (int) $feed['slider_col_tablet'],
-				'mobile'     => (int) $feed['slider_col_mobile'],
-				'gap'        => (int) $feed['slider_item_gap'],
-				'loop'       => (bool) $feed['loop'],
-				'mousewheel' => (bool) $feed['mouseWheel'],
-				'autoplay'   => (bool) $feed['autoPlay'],
-				'delay'      => (int) $feed['delay'],
-				'effect'     => 'none' === $feed['effect'] ? 'slide' : $feed['effect'],
-			],
-			'justified' => [
-				'margin'  => (int) $feed['bpinterest_justified_margin'],
-				'lastRow' => $feed['lastrow'],
-			],
+			'user'  => $feed['kp-pinterest-username'],
+			'board' => $feed['kp-pinterest-boardName'],
+			'popup' => self::popup_enabled(),
 		];
 	}
 
 	private static function choices() {
 		return [
-			'layout'  => [ 'default', 'masonry', 'slider', 'justified' ],
-			'effect'  => [ 'none', 'fade', 'flip', 'cards' ],
-			'lastrow' => [ 'nojustify', 'justify', 'center', 'right' ],
 			'ratio'   => [ 'landscape', 'horizontal', 'square', 'vertical', 'potrait' ],
 			'columns' => [ '1', '2', '3', '4', '5' ],
 			'border'  => [ 'none', 'solid', 'dashed', 'dotted', 'double', 'inset', 'outset', 'groove', 'ridge' ],
@@ -201,25 +144,11 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 		return [
 			'kp-pinterest-username'       => [ 'type' => 'slug', 'default' => '' ],
 			'kp-pinterest-boardName'      => [ 'type' => 'slug', 'default' => '' ],
-			'layout'                      => [ 'type' => 'choice', 'choices' => 'layout', 'default' => 'default' ],
 			'column'                      => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '4' ],
 			'col_tablet'                  => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '2' ],
 			'col_mobile'                  => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '1' ],
-			'masonry_col'                 => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '4' ],
-			'slider_column'               => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '4' ],
-			'slider_col_tablet'           => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '2' ],
-			'slider_col_mobile'           => [ 'type' => 'choice', 'choices' => 'columns', 'default' => '1' ],
-			'loop'                        => [ 'type' => 'switch', 'default' => '1' ],
-			'mouseWheel'                  => [ 'type' => 'switch', 'default' => '1' ],
-			'autoPlay'                    => [ 'type' => 'switch', 'default' => '1' ],
-			'delay'                       => [ 'type' => 'int', 'min' => 500, 'max' => 60000, 'default' => 2500 ],
-			'effect'                      => [ 'type' => 'choice', 'choices' => 'effect', 'default' => 'none' ],
 			'bpinterest_row_gap'          => [ 'type' => 'int', 'min' => 0, 'max' => 200, 'default' => 5 ],
 			'bpinterest_col_gap'          => [ 'type' => 'int', 'min' => 0, 'max' => 200, 'default' => 5 ],
-			'slider_item_gap'             => [ 'type' => 'int', 'min' => 0, 'max' => 200, 'default' => 5 ],
-			'bpinterest_justified_margin' => [ 'type' => 'int', 'min' => 0, 'max' => 200, 'default' => 5 ],
-			'isCssAnimation'              => [ 'type' => 'switch', 'default' => '1' ],
-			'lastrow'                     => [ 'type' => 'choice', 'choices' => 'lastrow', 'default' => 'nojustify' ],
 			'ratio'                       => [ 'type' => 'choice', 'choices' => 'ratio', 'default' => 'square' ],
 			'isOverly'                    => [ 'type' => 'switch', 'default' => '' ],
 			'overlyColor'                 => [ 'type' => 'color', 'default' => '#00000038' ],

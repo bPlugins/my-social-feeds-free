@@ -1,21 +1,18 @@
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getSpaceCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { css, cssId, prop } from '../../../utils/css';
 
 const Style = ({ attributes, clientId }) => {
-	const { cId, columnGap, rowGap, profileInfo, background, padding, border, followBtnColors, followBtnHovColors, loadMoreBtnColors, loadMoreBtnHovColors, loadMoreBtnTypo, captionBG, captionTypo, captionColor } = attributes;
-	const { photoSize = '55px', popupPhotoSize = '40px', userNameColor = '#4527a4', followersColor, followsColor, nameColor, bioColor } = profileInfo || {};
+	const { columnGap, rowGap, profileInfo, background, padding, border, followBtnColors, followBtnHovColors, loadMoreBtnColors, loadMoreBtnHovColors, loadMoreBtnTypo, captionBG, captionTypo, captionColor } = attributes;
+	const { photoSize = '55px', userNameColor = '#4527a4' } = profileInfo || {};
 
-	const feedSl = `#ifbInstagramFeed-${clientId} .ifbInstagramFeed`;
+	const feedSl = `#ifbInstagramFeed-${cssId(clientId)} .ifbInstagramFeed`;
 	const galleryItemSl = `${feedSl} .galleryItem`;
 	const profileSl = `${feedSl} .ifbProfile`;
-	const popupSl = `.ifbPopupContent-${cId}`;
-	const popupProfileSl = `${popupSl} .ifbProfile`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS('', captionTypo)?.googleFontLink}
 		${getTypoCSS(`${galleryItemSl} .caption p`, captionTypo)?.styles}
 
-		${getTypoCSS('', loadMoreBtnTypo)?.googleFontLink}
 		${getTypoCSS(`${feedSl} .loadMoreBtn`, loadMoreBtnTypo)?.styles}
 
 		${feedSl}{
@@ -23,37 +20,17 @@ const Style = ({ attributes, clientId }) => {
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
 		}
-		${popupSl}{
-			${getBackgroundCSS(background)}
-		}
 		${feedSl} .galleryHeader{
-			margin-bottom: ${rowGap};
+			${prop('margin-bottom', css(rowGap))}
 		}
 
 		${profileSl} .profileImg  {
-			width: ${photoSize};
-			min-width: ${photoSize};
-			height: ${photoSize};
+			width: ${css(photoSize, '55px')};
+			min-width: ${css(photoSize, '55px')};
+			height: ${css(photoSize, '55px')};
 		}
-		${popupProfileSl} .profileImg{
-			width: ${popupPhotoSize};
-			min-width: ${popupPhotoSize};
-			height: ${popupPhotoSize};
-		}
-		${profileSl} .userName, ${popupProfileSl} .userName {
-			color: ${userNameColor};
-		}
-		${profileSl} .follow .followers, ${popupProfileSl} .follow .followers {
-			color: ${followersColor};
-		}
-		${profileSl} .follow .following, ${popupProfileSl} .follow .following {
-			color: ${followsColor};
-		}
-		${profileSl} .name, ${popupProfileSl} .name {
-			color: ${nameColor};
-		}
-		${profileSl} .biography, ${popupProfileSl} .biography {
-			color: ${bioColor};
+		${profileSl} .userName {
+			${prop('color', css(userNameColor))}
 		}
 
 		${feedSl} .followBtn{
@@ -71,13 +48,13 @@ const Style = ({ attributes, clientId }) => {
 		}
 
 		${feedSl} .ifbGallery{
-			grid-gap: ${rowGap} ${columnGap};
+			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 		}
 		${galleryItemSl} figure .caption{
 			${getBackgroundCSS(captionBG)}
 		}
 		${galleryItemSl} .caption p{
-			color: ${captionColor};
+			${prop('color', css(captionColor))}
 		}
 		`.replace(/\s+/g, ' ')
 	}} />

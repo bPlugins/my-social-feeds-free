@@ -229,26 +229,20 @@
 	},
 	"editorScript": [
 		"file:./index.js",
-		"ttp-script",
-		"jquery",
-		"justified",
-		"peekbox"
+		"msfbp-editor-data",
+		"msfbp-peekbox"
 	],
 	"editorStyle": [
-		"file:./index.css",
-		"justified"
+		"file:./index.css"
 	],
 	"style": [
 		"file:./view.css",
-		"peekbox",
-		"justified"
+		"msfbp-peekbox"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"ttp-script",
-		"peekbox",
-		"jquery",
-		"justified"
+		"msfbp-view-data",
+		"msfbp-peekbox"
 	]
 }

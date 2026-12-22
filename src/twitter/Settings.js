@@ -5,23 +5,22 @@ import { PanelBody, TabPanel, TextControl, SelectControl, __experimentalUnitCont
 import { produce } from 'immer';
 
 // Settings Components
-import { Label, ColorsControl, Typography, ShadowControl, Notice } from '../../../bpl-tools/Components';
+import { Label, ColorsControl, Typography, ShadowControl } from '../../../bpl-tools/Components';
 import { BorderControl } from '../../../bpl-tools/Components/Deprecated';
 
-// import { AboutPro, BControlPro, BtnGroupPro, SelectControlPro } from '../../Components/Pro';
-import { BtnGroupPro, SelectControlPro } from '../../../bpl-tools/ProControls';
 import { tabController } from '../../../bpl-tools/utils/functions';
 import { emUnit, perUnit, pxUnit, vhUnit } from '../../../bpl-tools/utils/options';
 
-import { generalStyleTabs, yesNoOptions, themes, types, twitterIcons } from './utils/options';
+import { generalStyleTabs, yesNoOptions, themes, types } from './utils/options';
 import { withSelect } from '@wordpress/data';
 import InsertFeeds from '../utils/InsertFeeds';
-import { ProMiniCard } from './Components/ProPromo';
+import MoreInPro from '../utils/MoreInPro';
 
-const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, premiumProps, setAboutProOpen, clientId }) => {
+const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, clientId }) => {
 	const { userName, type, config, alignment, border, shadow, button } = attributes;
 	const { theme, width, height, scrolling } = config;
-	const { tweetText, icon, typo, colors, padding, hasTagText, iconsType } = button;
+	const { tweetText, icon, typo, colors, padding } = button;
+	const isFreeType = types.some(t => t.value === type); // A block saved by Pro may hold a type the free plugin does not offer
 
 	const clickToCopyToolTipRef = useRef(null);
 	const clickToCopyRef = useRef(null);
@@ -46,8 +45,8 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 				type && <>
 
 					{currentPostType == "easy-twitter-feeds" && <div className='etfFrontShortcode' >
-						<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'easy-twitter')} onClick={clickToCopy} ref={clickToCopyRef} />
-						<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'easy-twitter')}</span>
+						<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'my-social-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
+						<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'my-social-feeds')}</span>
 					</div>}
 				</>
 
@@ -62,17 +61,15 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 						type && <>
 							<PanelBody className='bPlPanelBody' title={__('Twitter Feed', 'my-social-feeds')}>
 
-								<SelectControlPro className='mt20' label="Type" labelPosition='left' value={type} onChange={val => setAttributes({ type: val })} options={types} proValues={[]}
-									{...premiumProps} setIsProModalOpen={setAboutProOpen} />
+								<SelectControl className='mt20' label={__('Type', 'my-social-feeds')} labelPosition='left' value={isFreeType ? type : ''} onChange={val => setAttributes({ type: val })} options={isFreeType ? types : [{ label: __('Choose a feed type', 'my-social-feeds'), value: '' }, ...types]} />
 
 								{['timeline', 'follow', 'tweet'].includes(type) && <>
 									<Label className='mb5'>{__('Username:', 'my-social-feeds')}</Label>
 									<TextControl value={userName} onChange={val => setAttributes({ userName: val })} />
 								</>}
-								<ProMiniCard />
 							</PanelBody>
 
-							{['video', 'post', 'timeline'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Config', 'my-social-feeds')} initialOpen={false}>
+							{'timeline' === type && <PanelBody className='bPlPanelBody' title={__('Config', 'my-social-feeds')} initialOpen={false}>
 								<UnitControl label={__('Width:', 'my-social-feeds')} labelPosition='left' value={width} onChange={val => updateObj('config', 'width', val)} units={[pxUnit(610), emUnit(35), perUnit(100)]} />
 
 								<UnitControl className='mt20' label={__('Height:', 'my-social-feeds')} labelPosition='left' value={height} onChange={val => updateObj('config', 'height', val)} units={[pxUnit(500), emUnit(30), vhUnit(80)]} />
@@ -80,22 +77,13 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 								<SelectControl className='mt20' label={__('Scrolling?', 'my-social-feeds')} labelPosition='left' value={scrolling} onChange={val => updateObj('config', 'scrolling', val)} options={yesNoOptions} />
 
 								<SelectControl className='mt20' label={__('Theme', 'my-social-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
-
-								<Notice status='premium' isIcon={true}>
-									{__('Show header, show footer and language settings are only available in the Premium version.', 'my-social-feeds')}
-								</Notice>
-
 							</PanelBody>}
 
 
-							{['tweet', 'tag'].includes(type) && <PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Tweet Button', 'my-social-feeds')}>
+							{'tweet' === type && <PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Tweet Button', 'my-social-feeds')}>
 								<Label className='mb5'>{__('Tweet Text:', 'my-social-feeds')}</Label>
 								<TextControl value={tweetText} onChange={val => updateObj('button', 'tweetText', val)} />
 
-								{['tag'].includes(type) && <>
-									<Label className='mb5'>{__('Tag Text:', 'my-social-feeds')}</Label>
-									<TextControl value={hasTagText} onChange={val => updateObj('button', 'hasTagText', val)} />
-								</>}
 							</PanelBody>}
 
 						</>
@@ -115,17 +103,8 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 							</PanelBody>
 
 
-							{type !== 'timeline' && <PanelBody className='bPlPanelBody' title={__('Button', 'my-social-feeds')}>
-								<BtnGroupPro
-									label={__('Button Icon', 'my-social-feeds')}
-									value={iconsType}
-									onChange={val => updateObj('button', 'iconsType', val)}
-									options={twitterIcons}
-									isTextIcon={true}
-									proValues={['xIcon']}
-									{...premiumProps}
-								/>
-								<UnitControl className='mt20' label={__('Icon Width:', 'my-social-feeds')} labelPosition='left' value={icon.width} onChange={val => updateObj('button', 'icon', val, 'width')} units={[pxUnit(28)]} />
+							{['follow', 'tweet'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Button', 'my-social-feeds')}>
+								<UnitControl label={__('Icon Width:', 'my-social-feeds')} labelPosition='left' value={icon.width} onChange={val => updateObj('button', 'icon', val, 'width')} units={[pxUnit(28)]} />
 
 								<UnitControl className='mt20' label={__('Icon Height:', 'my-social-feeds')} labelPosition='left' value={icon.height} onChange={val => updateObj('button', 'icon', val, 'height')} units={[pxUnit(20)]} />
 
@@ -136,16 +115,13 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 								<br />
 
 								<BoxControl label={__('Padding:', 'my-social-feeds')} value={padding} onChange={val => updateObj('button', 'padding', val)} resetValues={{ top: "6px", right: "10px", bottom: "6px", left: "10px" }} />
-
-								<Notice status='premium' isIcon={true}>
-									{__('Gallery item popup settings are only available in the Premium version.', 'my-social-feeds')}
-								</Notice>
-
 							</PanelBody>}
 						</>
 					}
 				</>}
 			</>}</TabPanel>
+
+			<MoreInPro />
 		</InspectorControls>
 
 		<BlockControls>

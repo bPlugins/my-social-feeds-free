@@ -2,16 +2,17 @@ import { __ } from '@wordpress/i18n';
 
 import Profile from './components/Profile';
 import getTimeFromString from '../../utils/getTimeFromString';
-import { btnTiktok, contentPreloader } from '../../utils/icons';
+import { contentPreloader } from '../../utils/icons';
 import Default from './components/layout/Default';
-import Authorization from '../../../Components/Authorization';
 import { bindLightbox } from '../../../utils/lightbox';
+import { ajaxUrl, nonce } from '../../../utils/data';
 
 const Feeds = (props) => {
 
-	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes } = props;
+	// Authorization (the account picker) comes from the editor only, so the page's script does not load the editor's components.
+	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes, Authorization } = props;
 
-	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, pLayoutStyle, feedLayoutStyle, shareBtn, isBio, isBtn, loadMoreBtn, loadMoreBtnColors, viewLoadBtnIcon, clearCache, videoCacheT, profileCacheT } = attributes;
+	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, shareBtn, isBio, isBtn, loadMoreBtn, clearCache, videoCacheT, profileCacheT } = attributes;
 
 	const [videos, setVideos] = useState([]);
 	const [userInfo, setUserInfo] = useState({});
@@ -44,7 +45,7 @@ const Feeds = (props) => {
 			}
 
 			try {
-				const res = await fetch(`${accountInformation.ajaxUrl}?action=ttp_get_accounts&nonce=${accountInformation.nonce}`);
+				const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
 				const json = await res.json();
 				const list = json?.data || [];
 				if (list.length) setFallbackAccountId(list[0].account_id);
@@ -71,7 +72,7 @@ const Feeds = (props) => {
 		const newCursor = cursor ? `&cursor=${cursor}` : '';
 
 		fetch(
-			`${accountInformation.ajaxUrl}?action=ttp_tiktok_videos&nonce=${accountInformation.nonce} &account_id=${effectiveAccountId} &device=${device}&max_count=${count}${newCursor}&key=${elId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`
+			`${ajaxUrl()}?action=msfbp_tiktok_videos&nonce=${nonce('video')}&account_id=${effectiveAccountId}&device=${device}&max_count=${count}${newCursor}&key=${elId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`
 		)
 			.then(res => res.json())
 			.then(res => {
@@ -135,7 +136,7 @@ const Feeds = (props) => {
 	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
 
 	if (!selectedAccountId && !fallbackAccountId) {
-		if (isBackend) {
+		if (isBackend && Authorization) {
 			return <Authorization {...authorizationMeinProps} />
 		}
 		return <span></span>;
@@ -148,7 +149,7 @@ const Feeds = (props) => {
 
 			{/* PROFILE */}
 			{isProfile && (
-				<Profile pLayoutStyle={pLayoutStyle} isProfileImg={isProfileImg} userInfo={userInfo} isDisplayName={isDisplayName} isShareBtn={isShareBtn} shareBtn={shareBtn} isFollowing={isFollowing} isFollowers={isFollowers} isTotalLike={isTotalLike} isBio={isBio} />
+				<Profile isProfileImg={isProfileImg} userInfo={userInfo} isDisplayName={isDisplayName} isShareBtn={isShareBtn} shareBtn={shareBtn} isFollowing={isFollowing} isFollowers={isFollowers} isTotalLike={isTotalLike} isBio={isBio} />
 			)}
 
 			{/* VIDEOS */}
@@ -160,7 +161,7 @@ const Feeds = (props) => {
 						</div>
 					)}
 
-					<div className={`ttpfeedItemArea ${feedLayoutStyle} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+					<div className={`ttpfeedItemArea default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
 						<Default {...dataProps} />
 					</div>
 
@@ -168,13 +169,6 @@ const Feeds = (props) => {
 						<div className="contentPreloader">{contentPreloader}</div>
 					) : (
 						<div className="ttpHasMore">
-							{isBtn?.viewOn && (
-								<a target="_blank" rel="noreferrer" href={userInfo?.profile_deep_link}>
-									{btnTiktok(loadMoreBtnColors?.color, viewLoadBtnIcon?.size)}
-									View on TikTok
-								</a>
-							)}
-
 							{info.hasMore && isBtn?.loadMore && (
 								<button onClick={handleLoadMore}>{loadMoreBtn}</button>
 							)}

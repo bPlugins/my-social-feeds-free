@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
 
-class MSFBPCustomPost{
+class MSFBP_Custom_Post{
 	public $post_type = 'msfbp';
 
 	public function __construct(){
@@ -39,15 +39,16 @@ class MSFBPCustomPost{
 			'show_in_rest'			=> true,							
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
-			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
+			// WordPress recolours a menu icon only when it is a base64 SVG data URI.
+			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- the menu icon SVG above.		
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'msfbp' ],
 			'supports'				=> [ 'title', 'editor' ],
 			'template'				=> [ ['msfbp/my-social-feeds'] ],
-			'template_lock'			=> 'all',
+			// A feed post holds the one feed block its shortcode shows: blocks in it can be moved, not added or removed.
+			'template_lock'			=> 'insert',
 		]); // Register Post Type
 	}
 
@@ -94,17 +95,21 @@ class MSFBPCustomPost{
 
 	function manageLPBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'ShortCode', 'my-social-feeds' );
+		$defaults['date'] = __( 'Date', 'my-social-feeds' );
 		return $defaults;
 	}
 
 	function manageBSBPostsCustomColumns( $column_name, $post_ID ) {
-		if ( $column_name == 'shortcode' ) {
-			echo "<div class='bsbFrontShortcode' id='bsbFrontShortcode-$post_ID'>
-				<input value='[msfbp-social-feeds id=$post_ID]' onclick='bsbHandleShortcode( $post_ID )'>
-				<span class='tooltip'>Copy To Clipboard</span>
-			</div>";
+		if ( 'shortcode' === $column_name ) {
+			$post_ID = absint( $post_ID );
+			printf(
+				'<div class="bsbFrontShortcode" id="%1$s"><input value="%2$s" onclick="%3$s" readonly><span class="tooltip">%4$s</span></div>',
+				esc_attr( 'bsbFrontShortcode-' . $post_ID ),
+				esc_attr( '[msfbp-social-feeds id=' . $post_ID . ']' ),
+				esc_attr( 'bsbHandleShortcode(' . $post_ID . ')' ),
+				esc_html__( 'Copy To Clipboard', 'my-social-feeds' )
+			);
 		}
 	}
 
@@ -119,8 +124,9 @@ class MSFBPCustomPost{
 		$screen = get_current_screen();
 		if ( $screen && $screen->post_type === 'msfbp' ) {
 			wp_enqueue_style( 'msfbp-shortcode', MSFBP_DIR_URL . 'assets/css/shortcode.css', [], MSFBP_VERSION );
-			wp_enqueue_script( 'msfbp-shortcode', MSFBP_DIR_URL . 'assets/js/shortcode.js', [], MSFBP_VERSION, true );
+			wp_enqueue_script( 'msfbp-shortcode', MSFBP_DIR_URL . 'assets/js/shortcode.js', [ 'wp-i18n' ], MSFBP_VERSION, true );
+			wp_set_script_translations( 'msfbp-shortcode', 'my-social-feeds', MSFBP_DIR_PATH . 'languages' );
 		} 
 	}
 }
-new MSFBPCustomPost();
+new MSFBP_Custom_Post();

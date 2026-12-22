@@ -1,8 +1,7 @@
 <?php
 if ( ! defined('ABSPATH') ) exit;
 
-if ( ! class_exists('TTPTiktokAPI') ) {
-    class TTPTiktokAPI {
+class MSFBP_TikTok_API {
 
     protected $user_info_endpoint  = 'https://open.tiktokapis.com/v2/user/info/';
     protected $video_list_endpoint = 'https://open.tiktokapis.com/v2/video/list/';
@@ -13,29 +12,54 @@ if ( ! class_exists('TTPTiktokAPI') ) {
     const MAX_COUNT   = 20;
     const ERROR_CACHE = 300; // 5 minutes
 
-    public function __construct() {
+    // Connected accounts. Versions before 1.0.10 kept them in ttp_tiktok_accounts, the option name of Feeds for TikTok:
+    // they are copied once (msfbp_run_migrations) and read from there until then. The old option is left as it is.
+    const ACCOUNTS        = 'msfbp_tiktok_accounts';
+    const MIGRATED        = 'msfbp_tiktok_accounts_migrated';
+    const LEGACY_ACCOUNTS = 'ttp_tiktok_accounts';
+    const LEGACY_MIGRATED = 'ttp_tiktok_accounts_migrated';
 
-        $this->migrate_old_single_account();
+    public function __construct() {
 
         $this->user_info_fields  = 'open_id,avatar_url,display_name,bio_description,profile_deep_link,is_verified,follower_count,following_count,likes_count,video_count';
         $this->video_list_fields = 'id,cover_image_url,create_time,share_url,video_description,like_count,comment_count,share_count,view_count';
 
+        add_action('init', [$this, 'migrate_old_single_account'], 5);
         add_action('admin_init', [$this, 'handle_oauth_callback']);
         add_action('init', [$this, 'refresh_tokens']);
 
         // AJAX
-        add_action('wp_ajax_ttp_get_accounts', [$this, 'get_accounts']);
-        add_action('wp_ajax_ttp_tiktok_videos', [$this, 'get_videos']);
-        add_action('wp_ajax_nopriv_ttp_tiktok_videos', [$this, 'get_videos']);
+        add_action('wp_ajax_msfbp_tiktok_accounts', [$this, 'get_accounts']);
+        add_action('wp_ajax_msfbp_tiktok_videos', [$this, 'get_videos']);
+        add_action('wp_ajax_nopriv_msfbp_tiktok_videos', [$this, 'get_videos']);
 
-        add_action('wp_ajax_ttp_tiktok_clear', [$this, 'clear_cache']);
-        add_action('wp_ajax_ttp_remove_account', [$this, 'remove_account']);
+        add_action('wp_ajax_msfbp_tiktok_clear', [$this, 'clear_cache']);
+        add_action('wp_ajax_msfbp_tiktok_remove_account', [$this, 'remove_account']);
+    }
+
+    private static function accounts() {
+        $accounts = get_option(self::ACCOUNTS);
+        if ( false === $accounts ) {
+            $accounts = get_option(self::LEGACY_ACCOUNTS, []);
+        }
+        return is_array($accounts) ? $accounts : [];
+    }
+
+    // The ID of the first connected account, or ''.
+    public static function first_account_id() {
+        $accounts = self::accounts();
+        $first    = reset( $accounts );
+        return is_array( $first ) ? sanitize_text_field( (string) ( $first['account_id'] ?? '' ) ) : '';
+    }
+
+    private static function save_accounts( $accounts ) {
+        update_option(self::ACCOUNTS, $accounts);
     }
     
-    private function migrate_old_single_account() {
+    // Versions with a single account kept it in two transients. They are read once; Feeds for TikTok may still use them, so they stay.
+    public function migrate_old_single_account() {
 
-        // ✅ one-time
-        if ( get_option('ttp_tiktok_accounts_migrated') ) {
+        if ( get_option(self::MIGRATED) || get_option(self::LEGACY_MIGRATED) ) {
             return;
         }
 
@@ -44,7 +68,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
         $old_token = get_transient('ttp_tiktok_access_token');
 
         if ( ! $old_data || ! $old_token ) {
-            update_option('ttp_tiktok_accounts_migrated', true);
+            update_option(self::MIGRATED, true);
             return;
         }
 
@@ -55,12 +79,11 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
         // open_id না থাকলে migrate না
         if ( empty($old_data['open_id']) ) {
-            update_option('ttp_tiktok_accounts_migrated', true);
+            update_option(self::MIGRATED, true);
             return;
         }
 
-        $accounts = get_option('ttp_tiktok_accounts', []);
-        if ( ! is_array($accounts) ) $accounts = [];
+        $accounts = self::accounts();
 
         $open_id = sanitize_text_field($old_data['open_id']);
 
@@ -75,15 +98,8 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             'created_at'     => time(),
         ];
 
-        update_option('ttp_tiktok_accounts', $accounts);
-
-        // Clean old transients
-        delete_transient('ttp_tiktok_authorized_data');
-        delete_transient('ttp_tiktok_access_token');
-        delete_transient('ttp_tiktok_user_info');
-        delete_transient('ttp_tiktok_videos');
-
-        update_option('ttp_tiktok_accounts_migrated', true);
+        self::save_accounts($accounts);
+        update_option(self::MIGRATED, true);
     }
 
     /* =====================================================
@@ -93,7 +109,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
         // ✅ Correct nonce check (missing OR invalid)
         $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
-        if ( empty($nonce) || ! wp_verify_nonce($nonce, 'ttp_data_get_nonce') ) {
+        if ( empty($nonce) || ! wp_verify_nonce($nonce, 'msfbp_tiktok_connect') ) {
             return;
         }
 
@@ -104,8 +120,8 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
         if ( ! isset($_GET['data']) ) return;
 
-        // sanitize_text_field strips json chars; don't use it here
-        $raw = wp_unslash($_GET['data']);
+        // JSON from the sign-in service: each field is sanitized below, after decoding.
+        $raw = wp_unslash($_GET['data']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, sanitized per field below.
         $payload = json_decode($raw, true);
         $data = $payload['data'] ?? $payload;
 
@@ -115,8 +131,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
         $access  = sanitize_text_field($data['access_token']);
         $refresh = sanitize_text_field($data['refresh_token'] ?? '');
 
-        $accounts = get_option('ttp_tiktok_accounts', []);
-        if ( ! is_array($accounts) ) $accounts = [];
+        $accounts = self::accounts();
 
         // ✅ Fetch user info now (for table display_name/avatar)
         $user_response = wp_remote_get(
@@ -148,10 +163,14 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             'created_at'     => time(),
         ];
 
-        update_option('ttp_tiktok_accounts', $accounts);
+        self::save_accounts($accounts);
 
         // ✅ also mark migrated (so old transient path doesn't rerun)
-        update_option('ttp_tiktok_accounts_migrated', true);
+        update_option(self::MIGRATED, true);
+
+        // The tokens came in the address: load the page again without them, so they do not stay in the address bar or the browser history.
+        wp_safe_redirect(remove_query_arg(['data', 'nonce']));
+        exit;
     }
 
     /* =====================================================
@@ -159,8 +178,8 @@ if ( ! class_exists('TTPTiktokAPI') ) {
      * ===================================================== */
     public function refresh_tokens() {
 
-        $accounts = get_option('ttp_tiktok_accounts', []);
-        if ( ! is_array($accounts) ) return;
+        $accounts = self::accounts();
+        $changed  = false;
 
         foreach ( $accounts as $id => $acc ) {
 
@@ -170,10 +189,15 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             $refresh = $acc['refresh_token'] ?? '';
             if ( empty($refresh) ) continue;
 
+            // One try per account every 15 minutes, so a refresh that fails does not slow down every page.
+            $lock = 'msfbp_tiktok_refresh_' . md5((string) $id);
+            if ( get_transient($lock) ) continue;
+            set_transient($lock, 1, 15 * MINUTE_IN_SECONDS);
+
             $response = wp_remote_post(
                 'https://api.bplugins.com/wp-json/tiktok/v1/refresh-token',
                 [
-                    'timeout' => 45,
+                    'timeout' => 15,
                     'body'    => ['refresh_token' => $refresh],
                 ]
             );
@@ -185,14 +209,22 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
             $accounts[$id]['access_token'] = sanitize_text_field($body['access_token']);
             $accounts[$id]['expires_at']   = time() + (60 * 60 * 20);
+            if ( ! empty($body['refresh_token']) ) {
+                $accounts[$id]['refresh_token'] = sanitize_text_field($body['refresh_token']);
+            }
+            $changed = true;
+            delete_transient($lock);
         }
-        update_option('ttp_tiktok_accounts', $accounts);
+
+        if ( $changed ) {
+            self::save_accounts($accounts);
+        }
     }
 
     public function get_accounts() { 
  
         $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
-        if ( ! wp_verify_nonce($nonce, 'ttp_public_video_nonce') ) {
+        if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_video') ) {
             wp_send_json_error('Invalid security token.', 403);
         }
 
@@ -200,11 +232,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             wp_send_json_error('Unauthorized access.', 403);
         }
 
-        $accounts = get_option('ttp_tiktok_accounts', []);
-        if ( empty($accounts) ) {
-            $this->migrate_old_single_account();
-            $accounts = get_option('ttp_tiktok_accounts', []);
-        }
+        $accounts = self::accounts();
 
         // ✅ টোকেনগুলো বাদ দিয়ে ফিল্টার করুন
         $sanitized_accounts = array_map(function($acc) {
@@ -228,13 +256,12 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
         // ✅ frontend/backend both must use same nonce key
         $nonce = sanitize_text_field(wp_unslash($_GET['nonce'] ?? ''));
-        if ( ! wp_verify_nonce($nonce, 'ttp_public_video_nonce') ) {
+        if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_video') ) {
             wp_send_json_error(['message' => 'Invalid nonce']);
         }
 
-        $account_id = sanitize_text_field($_GET['account_id'] ?? '');
-        $accounts   = get_option('ttp_tiktok_accounts', []);
-        if ( ! is_array($accounts) ) $accounts = [];
+        $account_id = sanitize_text_field(wp_unslash($_GET['account_id'] ?? ''));
+        $accounts   = self::accounts();
 
         if ( empty($account_id) || ! isset($accounts[$account_id]) ) {
             wp_send_json_success(['videos' => [], 'user_info' => ['user' => []]]);
@@ -248,10 +275,10 @@ if ( ! class_exists('TTPTiktokAPI') ) {
         // Fixed cache times, as in Feeds for TikTok: the request's profileCacheTime/videoCacheTime come from visitors and are not used.
         $profileCacheTime = 5 * HOUR_IN_SECONDS;
         $videoCacheTime   = HOUR_IN_SECONDS;
-        $max_count        = min( max( absint( $_GET['max_count'] ?? 12 ), 1 ), self::MAX_COUNT );
+        $max_count        = min( max( absint( wp_unslash( $_GET['max_count'] ?? 12 ) ), 1 ), self::MAX_COUNT );
 
         /* ---------- USER INFO ---------- */
-        $user_info = get_transient("ttp_tiktok_user_{$account_id}");
+        $user_info = get_transient("msfbp_tiktok_user_{$account_id}");
         if ( $user_info === false ) {
 
             $response = wp_remote_get(
@@ -275,15 +302,15 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             $user_info = $body['data']['user'] ?? [];
 
             // An error from TikTok is kept only for a few minutes.
-            set_transient("ttp_tiktok_user_{$account_id}", $user_info, $this->is_ok($body) ? $profileCacheTime : self::ERROR_CACHE);
+            set_transient("msfbp_tiktok_user_{$account_id}", $user_info, $this->is_ok($body) ? $profileCacheTime : self::ERROR_CACHE);
         }
 
         /* ---------- VIDEOS ---------- */
         // TikTok's cursor is a number.
         $cursor = ! empty($_GET['cursor']) ? preg_replace('/\D/', '', sanitize_text_field(wp_unslash($_GET['cursor']))) : '';
         // One cache per video count, so desktop and mobile each get their own number of videos.
-        $videos_key  = "ttp_tiktok_videos_{$account_id}_{$max_count}";
-        $cursors_key = "ttp_tiktok_cursors_{$account_id}";
+        $videos_key  = "msfbp_tiktok_videos_{$account_id}_{$max_count}";
+        $cursors_key = "msfbp_tiktok_cursors_{$account_id}";
 
         // Only a cursor that this site got from TikTok is used, and each page is cached, so a visitor cannot make TikTok calls with made-up cursors.
         if ( $cursor ) {
@@ -347,12 +374,12 @@ if ( ! class_exists('TTPTiktokAPI') ) {
     public function clear_cache() {
 
         $nonce = sanitize_text_field(wp_unslash($_GET['nonce'] ?? ''));
-        if (!wp_verify_nonce($nonce, 'ttp_fetch_data_nonce') || !current_user_can('manage_options')) {
+        if (!wp_verify_nonce($nonce, 'msfbp_tiktok_data') || !current_user_can('manage_options')) {
                 wp_send_json_error('invalid access');
         }
 
-        $action     = sanitize_text_field($_GET['action_type'] ?? 'clear_cache');
-        $account_id = sanitize_text_field($_GET['account_id'] ?? '');
+        $action     = sanitize_key(wp_unslash($_GET['action_type'] ?? 'clear_cache'));
+        $account_id = sanitize_text_field(wp_unslash($_GET['account_id'] ?? ''));
 
         if ( $action === 'clear_cache' ) {
             if ( empty($account_id) ) {
@@ -371,7 +398,7 @@ if ( ! class_exists('TTPTiktokAPI') ) {
 
          // 1. Check Nonce (Note: usually POST for destructive actions)
         $nonce = sanitize_text_field(wp_unslash($_POST['nonce'] ?? $_GET['nonce'] ?? ''));
-        if ( ! wp_verify_nonce($nonce, 'ttp_fetch_data_nonce') ) {
+        if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_data') ) {
             wp_send_json_error('Invalid security token.', 403);
         }
 
@@ -380,13 +407,12 @@ if ( ! class_exists('TTPTiktokAPI') ) {
             wp_send_json_error('Unauthorized access.', 403);
         }
 
-        $account_id = sanitize_text_field($_POST['account_id'] ?? '');
-        $accounts   = get_option('ttp_tiktok_accounts', []);
-        if ( ! is_array($accounts) ) $accounts = [];
+        $account_id = sanitize_text_field(wp_unslash($_POST['account_id'] ?? ''));
+        $accounts   = self::accounts();
 
         if ( $account_id && isset($accounts[$account_id]) ) {
             unset($accounts[$account_id]);
-            update_option('ttp_tiktok_accounts', $accounts);
+            self::save_accounts($accounts);
 
             $this->delete_account_cache($account_id);
         }
@@ -399,13 +425,13 @@ if ( ! class_exists('TTPTiktokAPI') ) {
     }
 
     private function delete_account_cache( $account_id ) {
-        delete_transient("ttp_tiktok_user_{$account_id}");
-        delete_transient("ttp_tiktok_videos_{$account_id}");
-        delete_transient("ttp_tiktok_cursors_{$account_id}");
+        delete_transient("msfbp_tiktok_user_{$account_id}");
+        delete_transient("msfbp_tiktok_videos_{$account_id}");
+        delete_transient("msfbp_tiktok_cursors_{$account_id}");
         for ( $count = 1; $count <= self::MAX_COUNT; $count++ ) {
-            delete_transient("ttp_tiktok_videos_{$account_id}_{$count}");
+            delete_transient("msfbp_tiktok_videos_{$account_id}_{$count}");
         }
     }
-    }
-new TTPTiktokAPI();
 }
+new MSFBP_TikTok_API();
+

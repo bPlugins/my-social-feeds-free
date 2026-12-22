@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import InstagramSettings from './pages/InstagramSettings';
 import TikTokSettings from './pages/TikTokSettings';
 import { instagram, tiktok } from '../../utils/icons';
+import { ajaxUrl, nonce } from '../../utils/data';
 
 
 const AuthorizationSettings = () => {
@@ -21,7 +22,7 @@ const AuthorizationSettings = () => {
         try {
             setLoading(true);
             const res = await fetch(
-                `${msfAuthorization?.ajaxUrl}?action=msfbp-get-instagram-access-token&nonce=${msfAuthorization?.nonce}`
+                `${ajaxUrl()}?action=msfbp-get-instagram-access-token&nonce=${nonce('authorization')}`
             );
             const data = await res.json();
             setTokens(data?.data || []);
@@ -35,7 +36,7 @@ const AuthorizationSettings = () => {
     const fetchAccounts = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${accountInformation.ajaxUrl}?action=ttp_get_accounts&nonce=${accountInformation.nonce}`);
+            const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
             const json = await res.json();
             setAccounts(json.data || []);
         } catch {

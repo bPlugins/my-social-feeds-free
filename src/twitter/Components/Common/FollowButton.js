@@ -1,8 +1,7 @@
-import { XIcon, twitterIcon } from "../../utils/icons";
+import { twitterIcon } from "../../utils/icons";
 
 const FollowButton = ({ attributes }) => {
-    const { userName, button } = attributes;
-    const { iconsType } = button
+    const { userName } = attributes;
 
     const handleTwitterFollow = () => {
         const twitterUrl = `https://twitter.com/intent/follow?region=follow_link&screen_name=${userName}`;
@@ -10,7 +9,7 @@ const FollowButton = ({ attributes }) => {
     };
 
     return <a onClick={handleTwitterFollow} rel='noreferrer' className="etfButton">
-        {iconsType == "tIcon" ? twitterIcon() : XIcon()}
+        {twitterIcon()}
         <span> Follow @{userName}</span>
     </a>
 }

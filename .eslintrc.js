@@ -17,19 +17,7 @@ module.exports = {
 	globals: {
 		wp: 'readonly',
 		jQuery: 'readonly',
-		Peekbox: 'readonly',
-		Swiper: 'readonly',
-		ttpLayer: 'readonly',
-		ttpAdminData: 'readonly',
-		ttpFrontData: 'readonly',
-		accountInformation: 'readonly',
-		ttpPatters: 'readonly',
-		ifbLocal: 'readonly',
-		bPinterestData: 'readonly',
-		MiniMasonry: 'readonly',
-		justifiedGallery: 'readonly',
-		msfAuthorization: 'readonly',
-		msfbppipecheck: 'readonly'
+		Peekbox: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

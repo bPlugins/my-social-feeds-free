@@ -5,8 +5,10 @@ import { withSelect } from "@wordpress/data";
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import Feeds from '../Common/Feeds';
+import Authorization from '../../../Components/Authorization';
 import { tabController } from '../../utils/functions';
 import ClipBoard from '../../../ClipBoard';
+import { ajaxUrl, nonce } from '../../../utils/data';
 
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
@@ -18,7 +20,7 @@ const Edit = (props) => {
 	useEffect(() => {
 		const fetchAccounts = async () => {
 			try {
-				const res = await fetch(`${accountInformation.ajaxUrl}?action=ttp_get_accounts&nonce=${accountInformation.nonce}`);
+				const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
 				const json = await res.json();
 				const list = json?.data || [];
 
@@ -56,7 +58,7 @@ const Edit = (props) => {
 				{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 				<Style attributes={attributes} elId={id} />
 
-				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} react={{ useState, useEffect, useRef }} />
+				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} react={{ useState, useEffect, useRef }} Authorization={Authorization} />
 			</div>
 		</>
 	);

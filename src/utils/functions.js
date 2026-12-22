@@ -22,6 +22,3 @@ export const shortToken = (token) => {
     return token.substring(0, 10) + "..." + token.substring(token.length - 6);
 }
 
-export const adminUrl = () => {
-    return window.location.origin + '/wp-admin/edit.php?post_type=msfbp&page=my-social-feeds#/pricing';
-}

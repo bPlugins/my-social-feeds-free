@@ -20,10 +20,7 @@ export const imgHoverEffects = [
 export const captionStyles = [
 	{ label: __('Overlay Top', 'my-social-feeds'), value: 'overlayTop' },
 	{ label: __('Overlay Center', 'my-social-feeds'), value: 'overlayCenter' },
-	{ label: __('Overlay Bottom', 'my-social-feeds'), value: 'overlayBottom' }
-];
-
-export const captionStylesPro = [
+	{ label: __('Overlay Bottom', 'my-social-feeds'), value: 'overlayBottom' },
 	{ label: __('Bottom', 'my-social-feeds'), value: 'bottom' }
 ];
 

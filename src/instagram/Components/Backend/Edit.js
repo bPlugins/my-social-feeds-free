@@ -10,6 +10,7 @@ import Loading from '../Loading';
 import useAllAccounts from '../../hooks/useAllAccounts';
 import Authorization from '../../../Components/Authorization';
 import ClipBoard from '../../../ClipBoard';
+import { ajaxUrl, nonce } from '../../../utils/data';
 
 const Edit = props => {
 
@@ -24,7 +25,7 @@ const Edit = props => {
 	const fetchTokens = async () => {
 		try {
 			const res = await fetch(
-				`${msfAuthorization?.ajaxUrl}?action=msfbp-get-instagram-access-token&nonce=${msfAuthorization?.nonce}`
+				`${ajaxUrl()}?action=msfbp-get-instagram-access-token&nonce=${nonce('authorization')}`
 			);
 			const data = await res.json();
 			setTokens(data?.data || []);

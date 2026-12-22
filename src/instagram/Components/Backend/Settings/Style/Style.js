@@ -1,17 +1,17 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { produce } from 'immer';
-import { Label, Background, ColorControl, ColorsControl, Typography, Notice } from '../../../../../../../bpl-tools/Components';
+import { Label, Background, ColorControl, ColorsControl, Typography } from '../../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
-import { captionStyles, captionStylesPro, imgHoverEffects } from '../../../../utils/options';
+import { captionStyles, imgHoverEffects } from '../../../../utils/options';
 
-const Style = ({ attributes, setAttributes, updateObj, setProModalOpen }) => {
+const Style = ({ attributes, setAttributes, updateObj }) => {
 
     const { isProfile, profileInfo, isCaption, isLoadMore, background, padding, border, followBtnColors, followBtnHovColors, loadMoreBtnColors, loadMoreBtnHovColors, loadMoreBtnTypo, imgHoverEffect, captionStyle, captionBG, captionTypo, captionColor } = attributes;
 
-    const { photoSize, popupPhotoSize, userNameColor } = profileInfo || {};
+    const { photoSize, userNameColor } = profileInfo || {};
 
     return <>
         <PanelBody className='bPlPanelBody' title={__('Feed', 'my-social-feeds')}>
@@ -23,13 +23,10 @@ const Style = ({ attributes, setAttributes, updateObj, setProModalOpen }) => {
         </PanelBody>
 
         {isProfile && <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
-            <UnitControl label={__('Photo Size:', 'my-social-feeds')} labelPosition='left' value={photoSize} onChange={val => updateObj('profileInfo', 'photoSize', val)} units={[pxUnit(55), emUnit(3.5)]} Component={ToggleControl} setIsProModalOpen={setProModalOpen} />
+            <UnitControl label={__('Photo Size:', 'my-social-feeds')} labelPosition='left' value={photoSize} onChange={val => updateObj('profileInfo', 'photoSize', val)} units={[pxUnit(55), emUnit(3.5)]} />
 
-            <UnitControl className='mt15' label={__('Photo Size in Popup:', 'my-social-feeds')} labelPosition='left' value={popupPhotoSize} onChange={val => updateObj('profileInfo', 'popupPhotoSize', val)} units={[pxUnit(55), emUnit(3.5)]} Component={UnitControl} setIsProModalOpen={setProModalOpen} />
 
             <ColorControl label={__('Username Color:', 'my-social-feeds')} value={userNameColor} onChange={val => updateObj('profileInfo', 'userNameColor', val)} defaultColor='#4527a4' />
-
-            <Notice status='premium' isIcon={true}>{__('Name color, biography color settings are available in the Premium version.', 'my-social-feeds')}</Notice>
 
         </PanelBody>}
 
@@ -62,7 +59,7 @@ const Style = ({ attributes, setAttributes, updateObj, setProModalOpen }) => {
                 <SelectControl value={captionStyle} onChange={val => setAttributes({
                     captionStyle: val,
                     captionBG: 'overlayTop' === val ? { type: 'gradient', gradient: 'linear-gradient(0deg, #0000 30%, #000000d9)' } : 'overlayBottom' === val ? { type: 'gradient', gradient: 'linear-gradient(180deg, #0000 30%, #000000d9)' } : { type: 'solid', color: '#0006' }
-                })} options={[...captionStyles, ...captionStylesPro]} />
+                })} options={captionStyles} />
             </PanelRow>
 
             <Background label={__('Background:', 'my-social-feeds')} value={captionBG} onChange={val => setAttributes({ captionBG: val })} defaults={{ color: '#0006' }} isImage={false} />

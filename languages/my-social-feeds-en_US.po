@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Feeds Embedder Plugin for WP 1.0.8\n"
+"Project-Id-Version: My Social Feeds – Social Feeds Embedder Plugin for WP 1.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:41:47+00:00\n"
+"POT-Creation-Date: 2026-12-22T05:17:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Description of the plugin
 #: my-social-feeds.php
-msgid "Embed social feeds"
+msgid "Embed Instagram, TikTok, Pinterest and Twitter feeds with Gutenberg blocks."
 msgstr ""
 
 #. Author of the plugin
@@ -34,387 +34,1591 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/BFCMNotice.php:262
+#: includes/legacy/PinterestShortcode.php:46
+msgid "This Pinterest board could not be loaded. Check the user name and the board name."
+msgstr ""
+
+#: includes/legacy/PinterestShortcode.php:47
+msgid "This Pinterest board has no pins yet."
+msgstr ""
+
+#: includes/legacy/PinterestShortcode.php:48
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Close"
+msgstr ""
+
+#: includes/legacy/PinterestShortcode.php:49
+msgid "Previous image"
+msgstr ""
+
+#: includes/legacy/PinterestShortcode.php:50
+msgid "Next image"
+msgstr ""
+
+#: includes/legacy/PinterestShortcode.php:51
+msgid "Image viewer"
+msgstr ""
+
+#. translators: %s: X (Twitter) user name.
+#: includes/legacy/TwitterShortcodes.php:105
 #, php-format
-msgid "My Social Feeds' Biggest Black Friday Sale is Live – Save %s!"
+msgid "Follow @%s"
 msgstr ""
 
-#: includes/BFCMNotice.php:267
-#: my-social-feeds/includes/BFCMNotice.php:274
-msgid "The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to My Social Feeds Pro at an exclusive price. Unlock multi-platform social aggregation, Instagram & TikTok popups, masonry layouts, and everything you need to display your social media feeds!"
+#: includes/legacy/TwitterShortcodes.php:114
+msgid "You must enter your Twitter handle in the username attribute of the shortcode."
 msgstr ""
 
-#: includes/BFCMNotice.php:270
-#: my-social-feeds/includes/BFCMNotice.php:277
-msgid "Instagram & TikTok Feeds"
-msgstr ""
-
-#: includes/BFCMNotice.php:271
-#: my-social-feeds/includes/BFCMNotice.php:278
-msgid "Multi-Account Aggregation"
-msgstr ""
-
-#: includes/BFCMNotice.php:272
-#: my-social-feeds/includes/BFCMNotice.php:279
-msgid "Carousel & Masonry Layouts"
-msgstr ""
-
-#: includes/BFCMNotice.php:273
-#: my-social-feeds/includes/BFCMNotice.php:280
-msgid "Popup Lightbox Support"
-msgstr ""
-
-#: includes/BFCMNotice.php:280
-#: my-social-feeds/includes/BFCMNotice.php:287
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:44
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:46
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:62
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:64
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/Deal.php:68
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/Deal.php:69
-msgid "Black Friday"
-msgstr ""
-
-#: includes/menu/admin-menu.php:49
-#: includes/menu/admin-menu.php:50
-#: my-social-feeds.php:186
-#: my-social-feeds/includes/menu/admin-menu.php:49
-#: my-social-feeds/includes/menu/admin-menu.php:50
-#: my-social-feeds/my-social-feeds.php:185
+#: includes/menu/admin-menu.php:41
+#: includes/menu/admin-menu.php:42
+#: my-social-feeds.php:144
 msgid "Settings"
 msgstr ""
 
-#: includes/menu/admin-menu.php:60
-#: includes/menu/admin-menu.php:61
-#: my-social-feeds/includes/menu/admin-menu.php:60
-#: my-social-feeds/includes/menu/admin-menu.php:61
+#: includes/menu/admin-menu.php:52
+#: includes/menu/admin-menu.php:53
 msgid "Help & Demos"
 msgstr ""
 
 #: includes/post/shortcode.php:21
 #: includes/post/shortcode.php:22
 #: includes/post/shortcode.php:23
-#: my-social-feeds/includes/post/shortcode.php:21
-#: my-social-feeds/includes/post/shortcode.php:22
-#: my-social-feeds/includes/post/shortcode.php:23
 msgid "My Social Feeds"
 msgstr ""
 
 #: includes/post/shortcode.php:24
-#: my-social-feeds/includes/post/shortcode.php:24
 msgid "All Social Feeds"
 msgstr ""
 
 #: includes/post/shortcode.php:25
-#: my-social-feeds/includes/post/shortcode.php:25
 msgid "Add New"
 msgstr ""
 
 #: includes/post/shortcode.php:26
-#: my-social-feeds/includes/post/shortcode.php:26
 msgid " &#8627; Add New"
 msgstr ""
 
 #: includes/post/shortcode.php:27
-#: my-social-feeds/includes/post/shortcode.php:27
 msgid "Edit"
 msgstr ""
 
 #: includes/post/shortcode.php:28
-#: my-social-feeds/includes/post/shortcode.php:28
 msgid "New"
 msgstr ""
 
 #: includes/post/shortcode.php:29
-#: my-social-feeds/includes/post/shortcode.php:29
 msgid "View"
 msgstr ""
 
 #: includes/post/shortcode.php:30
-#: my-social-feeds/includes/post/shortcode.php:30
 msgid "Publish List Social Feeds"
 msgstr ""
 
 #: includes/post/shortcode.php:31
-#: my-social-feeds/includes/post/shortcode.php:31
 msgid "Update Social Feed"
 msgstr ""
 
 #: includes/post/shortcode.php:32
-#: my-social-feeds/includes/post/shortcode.php:32
 msgid "List Social Feeds trashed"
 msgstr ""
 
 #: includes/post/shortcode.php:33
-#: my-social-feeds/includes/post/shortcode.php:33
 msgid "Search"
 msgstr ""
 
 #: includes/post/shortcode.php:34
-#: my-social-feeds/includes/post/shortcode.php:34
 msgid "Sorry, we couldn't find the that you are looking for."
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: my-social-feeds.php:196
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
+#: includes/post/shortcode.php:98
+msgid "ShortCode"
 msgstr ""
 
-#: my-social-feeds/includes/BFCMNotice.php:271
-msgid "My Social Feeds' Biggest Black Friday Sale is Live – Up to 45% OFF!"
+#: includes/post/shortcode.php:99
+msgid "Date"
 msgstr ""
 
-#: my-social-feeds/my-social-feeds.php:195
-msgid "Black Friday: Save 45%!"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock Instagram popups, TikTok profile layouts, Pinterest masonry and justified layouts and your own cache times."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Instagram posts in a popup"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Open a photo or video with its caption"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Instagram name and bio"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show them in the profile area"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Clean Instagram captions"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Remove the hashtags from captions"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Three TikTok profile layouts"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Default, Card or Compact"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "TikTok cache time"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Choose how long the profile and videos are kept"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "More Pinterest layouts"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Masonry, Carousel and Justified"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Authorization Success"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Back"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "No account has been added yet. Please add one by clicking the "
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Type"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Actions"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Single Post/Video"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Timeline/Feed"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Delete"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Confirm Delete"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Are you sure you want to delete this item? This action cannot be undone."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Cancel"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "OK"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Instagram Settings"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Loading..."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Token saved successfully!"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "TikTok Accounts"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Add TikTok Account"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Accounts"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Connected"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Not connected"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "Click to configure your"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: my-social-feeds/build/admin-dashboard.js:2
-msgid "account."
-msgstr ""
-
-#: my-social-feeds/public/js/admin.js:7
-#: public/js/admin.js:7
-msgid "Copied Successfully!"
-msgstr ""
-
-#: my-social-feeds/public/js/admin.js:9
-#: public/js/admin.js:9
+#: includes/post/shortcode.php:111
+#: assets/js/shortcode.js:11
+#: build/twitter/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
+#. translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player".
+#: my-social-feeds.php:182
+#, php-format
+msgid "My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed."
+msgstr ""
+
+#: assets/js/shortcode.js:9
+#: build/twitter/index.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#. translators: %d: Number of plugins.
+#: build/admin-dashboard.js:17
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:20
+#: build/twitter/index.js:1
+msgid "Get Pro"
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/admin-dashboard.js:20
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Authorization Success"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Back"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "No account has been added yet. Please add one by clicking the "
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/twitter/index.js:1
+msgid "Type"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Actions"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Single Post/Video"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Timeline/Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Delete"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Confirm Delete"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Are you sure you want to delete this item? This action cannot be undone."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Cancel"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "OK"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/instagram/index.js:1
+msgid "Instagram Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Loading..."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Label here..."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "This name is only for your reference. It helps you identify the token later."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Access token..."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Paste your Instagram access token here. This token is required to fetch feeds."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Learn how to get it."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Token saved successfully!"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "The token could not be saved. Please try again."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Save"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Access Token"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "The token could not be deleted. Please try again."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Cache cleared. Feeds load again from Instagram."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "The cache could not be cleared. Please try again."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Clear feed cache"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok Accounts"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Add TikTok Account"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Accounts"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Connected"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Not connected"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Click to configure your"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "account."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Get Pro for every feature, future updates and priority support, with a 14-day money-back guarantee."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "16:9 - Landscape"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "4:3 - Horizontal"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "1:1 - Square"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "3:4 - Vertical"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "9:16 - Potrait"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Horizontal"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Profile Wrapper"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Overly"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Transform"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Overly Color"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Name"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "About"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Count"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Colors"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Hover Colors"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/twitter/index.js:1
+msgid "Padding:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Minutes"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Hours"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Days"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Months"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Years"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Rotate In"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Rotate Out"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Shine"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Overlay Top"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Overlay Center"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Overlay Bottom"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Elements"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Select Social Feeds"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Account Information"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "User Name"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "top"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Enter Your User Name"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Board Name"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Enter Your BoardName"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Profile"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Pins"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Follower count"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Pin count"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Follower Button"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Ratio"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Columns:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Column Gap:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Row Gap:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Lightbox"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Info Bar"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Slide show"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+msgid "Thumbs"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "More options in My Social Feeds Pro"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Gallery"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Use the arrow keys to move between items. Press Escape to close."
+msgstr ""
+
+#. translators: Lightbox position, for screen readers. Keep {current} (this item's number) and {total} (number of items) as they are.
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Item {current} of {total}"
+msgstr ""
+
+#. translators: Lightbox counter. Keep {current} (this item's number) and {total} (number of items) as they are.
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "{current} / {total}"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Previous"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Next"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Zoom in"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Zoom out"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Actual size"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Rotate left"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Rotate right"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Flip horizontally"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Flip vertically"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Full screen"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Exit full screen"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Download"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Play slideshow"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Pause slideshow"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Thumbnails"
+msgstr ""
+
+#. translators: Lightbox thumbnail button. Keep {n} (the item's number) as it is.
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Show item {n}"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Loading"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Video"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Embedded page"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "This image could not be loaded."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "This item could not be shown."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "The content for this item was not found on the page."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "This page cannot be shown here."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "Select UserName"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "User Name And Board Name Required"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "Please connect a Pinterest account to display the pins."
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Connect New Account"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "🔒 Secure connection via Pinterest"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Choose Connected Account"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Enter Your UserName"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Fetch"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Would you please rate us?"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "We are new and we need your help to grow!🙏"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Choose Account:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Select an account or create multiple accounts from Instagram Settings."
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Create an account"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Cache Time:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Layout Settings"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Item Visible:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Gallery Item"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Open the post on Instagram"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Show Profile"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/twitter/index.js:1
+msgid "Follow Button"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Show Follow Button"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Follow Button In Footer"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Follow Button Text"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Caption"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Show Caption"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Load More Button"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Show Load More"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Load More Text"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Feed"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/twitter/index.js:1
+msgid "Border:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Photo Size:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Username Color:"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Hover Effect:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Caption Style:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Connect Your Instagram Account"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "To continue, please connect your Instagram account.We only access basic profile and media data."
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "🔒 Secure authorization via Instagram"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Select Account"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Card"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Compact"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Choose Account"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Clear Cache"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Profile Image"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Display Name"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Share button"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Following"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Followers"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Total Like"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Biography"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Content/Videos"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Videos"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Load More"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Feed Per Page"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Video Overly"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Show Like "
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Show Comment "
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Show View "
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Video Image Aspect Ratio"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Alignment"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Background Color"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Share Button"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Info Count"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Count Color"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Text Color"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Icon Color"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Icon size"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Likes"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "TikTok video"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Open video"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Authorization Required"
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Please connect a TikTok account to display the feed."
+msgstr ""
+
+#: build/tiktok-player/index.js:1
+#: build/tiktok-player/view.js:1
+msgid "Videos Not Found"
+msgstr ""
+
+#. translators: %d: Button number.
+#: build/twitter/index.js:1
+msgid "Timeline"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Tweet Button"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Post Feed"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Embed any specific tweet/post"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Video Feed"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Show video from any tweet"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Hashtag Feed"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Quick tweet with a hashtag"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Dark"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Light"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Yes"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "No"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "English (default)"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Arabic"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Bengali"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Chinese (Traditional)"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Czech"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Danish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Dutch"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Filipino"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Finnish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "French"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "German"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Greek"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Hebrew"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Hindi"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Hungarian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Indonesian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Italian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Japanese"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Korean"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Malay"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Norwegian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Persian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Polish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Portuguese"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Romanian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Russian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Spanish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Swedish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Thai"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Turkish"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Ukrainian"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Urdu"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Vietnamese"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Copy Shortcode"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Twitter Feed"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Choose a feed type"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Username:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Config"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Width:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Height:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Scrolling?"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Theme"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Tweet Text:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Twitter"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Shadow:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Icon Width:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Icon Height:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Colors:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Twitter in left"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Twitter in center"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Twitter in right"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "This feed type comes with My Social Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:"
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Choose a Feed type to get started."
+msgstr ""
+
+#: build/twitter/index.js:1
+msgid "Choose a Feed Type"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
+msgctxt "block title"
+msgid "B Pinterest Feed"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
+msgctxt "block description"
+msgid "Embed Pinterest Pins In Your Webiste"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
 #: build/block.json
-#: my-social-feeds/build/block.json
+msgctxt "block keyword"
+msgid "pinterest"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
+#: build/instagram/block.json
+#: build/tiktok-player/block.json
+msgctxt "block keyword"
+msgid "feed"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
+msgctxt "block keyword"
+msgid "social"
+msgstr ""
+
+#: build/b-pinterest-feed/block.json
+msgctxt "block keyword"
+msgid "media"
+msgstr ""
+
+#: build/block.json
 msgctxt "block title"
 msgid "my social feeds"
 msgstr ""
 
 #: build/block.json
-#: my-social-feeds/build/block.json
 msgctxt "block description"
 msgid "Display your social media feeds in a beautiful way."
 msgstr ""
 
 #: build/block.json
-#: my-social-feeds/build/block.json
 msgctxt "block keyword"
 msgid "my social feeds"
 msgstr ""
 
 #: build/block.json
-#: my-social-feeds/build/block.json
+#: build/instagram/block.json
 msgctxt "block keyword"
 msgid "instagram"
 msgstr ""
 
 #: build/block.json
-#: my-social-feeds/build/block.json
+#: build/tiktok-player/block.json
 msgctxt "block keyword"
 msgid "tiktok"
 msgstr ""
 
 #: build/block.json
-#: my-social-feeds/build/block.json
-msgctxt "block keyword"
-msgid "pinterest"
-msgstr ""
-
-#: build/block.json
-#: my-social-feeds/build/block.json
 msgctxt "block keyword"
 msgid "twitter"
+msgstr ""
+
+#: build/instagram/block.json
+msgctxt "block title"
+msgid "Instagram Feed"
+msgstr ""
+
+#: build/instagram/block.json
+msgctxt "block description"
+msgid "Display Instagram feed in you page."
+msgstr ""
+
+#: build/instagram/block.json
+msgctxt "block keyword"
+msgid "instagram feed"
+msgstr ""
+
+#: build/tiktok-player/block.json
+msgctxt "block title"
+msgid "B TikTok Feed"
+msgstr ""
+
+#: build/tiktok-player/block.json
+msgctxt "block description"
+msgid "Embed Tiktok feed in your website"
+msgstr ""
+
+#: build/tiktok-player/block.json
+msgctxt "block keyword"
+msgid "tiktok gallery"
+msgstr ""
+
+#: build/twitter/block.json
+msgctxt "block title"
+msgid "Twitter Feed"
+msgstr ""
+
+#: build/twitter/block.json
+msgctxt "block description"
+msgid "A Easy twitter Feeds plugin"
+msgstr ""
+
+#: build/twitter/block.json
+msgctxt "block keyword"
+msgid "key1"
+msgstr ""
+
+#: build/twitter/block.json
+msgctxt "block keyword"
+msgid "key2"
+msgstr ""
+
+#: build/twitter/block.json
+msgctxt "block keyword"
+msgid "key3"
 msgstr ""

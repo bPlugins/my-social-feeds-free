@@ -1,20 +1,21 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
-import { Notice } from '../../../../../../../bpl-tools/Components';
 
 const Elements = ({ attributes, setAttributes, }) => {
 
-    const { isProfile, isFollowBtn, isFollowBtnInFooter, isLoadMore, isCaption, profileInfo, loadMore } = attributes;
+    const { isLink, isLinkNewTab, isProfile, isFollowBtn, isFollowBtnInFooter, isLoadMore, isCaption, profileInfo, loadMore } = attributes;
     const { followBtnText } = profileInfo || {};
 
 
     return <>
-        <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')}>
-            <ToggleControl label={__('Show Profile', 'my-social-feeds')} checked={isProfile} onChange={val => setAttributes({ isProfile: val })} />
+        <PanelBody className='bPlPanelBody' title={__('Gallery Item', 'my-social-feeds')}>
+            <ToggleControl label={__('Open the post on Instagram', 'my-social-feeds')} checked={isLink} onChange={val => setAttributes({ isLink: val })} />
 
-            {isProfile && <>
-                <Notice status='premium' isIcon={true}>{__('Show Name, Enter Name, Show Biography, and Enter Biography settings are available in the Premium version.', 'my-social-feeds')}</Notice>
-            </>}
+            {isLink && <ToggleControl className='mt10' label={__('Open in a new tab', 'my-social-feeds')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />}
+        </PanelBody>
+
+        <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
+            <ToggleControl label={__('Show Profile', 'my-social-feeds')} checked={isProfile} onChange={val => setAttributes({ isProfile: val })} />
         </PanelBody>
 
 
@@ -31,10 +32,6 @@ const Elements = ({ attributes, setAttributes, }) => {
 
         <PanelBody className='bPlPanelBody' title={__('Caption', 'my-social-feeds')} initialOpen={false}>
             <ToggleControl label={__('Show Caption', 'my-social-feeds')} checked={isCaption} onChange={val => setAttributes({ isCaption: val })} />
-
-            {isCaption && <>
-                <Notice status='premium' isIcon={true}>{__('Remove caption hashtag, caption length settings are available in the Premium version.', 'my-social-feeds')}</Notice>
-            </>}
         </PanelBody>
 
 

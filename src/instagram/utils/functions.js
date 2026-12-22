@@ -70,7 +70,3 @@ export const addHashtagLinks = (caption = '') => {
 
 	return linkedText;
 }
-
-export const remHashtag = (caption = '') => {
-	return caption.replace(/#[\w]+/g, '').trim().replace(/\s\s+/g, ' ');
-}

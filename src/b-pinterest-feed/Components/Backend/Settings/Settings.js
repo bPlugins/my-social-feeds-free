@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { __ } from "@wordpress/i18n";
 import { InspectorControls } from "@wordpress/block-editor";
 import { TabPanel } from "@wordpress/components";
 
@@ -9,12 +7,9 @@ import { tabController } from "../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 import Style from './Style/Style';
 import General from './General/General';
-import { AboutProModal } from '../../../../../../bpl-tools/ProControls';
-import { adminUrl } from '../../../../twitter/utils/functions';
+import MoreInPro from '../../../../utils/MoreInPro';
 
 const Settings = ({ attributes, setAttributes, fetchPins, updateObject, clientId, allNames }) => {
-
-  const [proModalOpen, setProModalOpen] = useState(false);
 
   const getData = () => {
     fetchPins();
@@ -28,28 +23,21 @@ const Settings = ({ attributes, setAttributes, fetchPins, updateObject, clientId
             <>
               {"general" === tab.name && (
                 <>
-                  <General allNames={allNames} attributes={attributes} clientId={clientId} updateObject={updateObject} getData={getData} setAttributes={setAttributes} setProModalOpen={setProModalOpen} />
+                  <General allNames={allNames} attributes={attributes} clientId={clientId} updateObject={updateObject} getData={getData} setAttributes={setAttributes} />
                 </>
               )}
 
               {"style" === tab.name && (
                 <>
-                  <Style attributes={attributes} updateObject={updateObject} setProModalOpen={setProModalOpen} />
+                  <Style attributes={attributes} updateObject={updateObject} />
                 </>
               )}
             </>
           )}
         </TabPanel>
-      </InspectorControls>
 
-      <AboutProModal isProModalOpen={proModalOpen} setIsProModalOpen={setProModalOpen} link={adminUrl()}>
-        <li>{__('Show/Hide Pins.', 'my-social-feeds')}</li>
-        <li>{__('There are four types of layout: Default, Masonry, Slider, and Justified.', 'my-social-feeds')}</li>
-        <li>{__('Change image ratio.', 'my-social-feeds')}</li>
-        <li>{__('Popup options for show/hide: Zoom In, Zoom Out, Toggle 1:1, etc.', 'my-social-feeds')}</li>
-        <li>{__('Set image overlay, transform, and overlay color.', 'my-social-feeds')}</li>
-        <li>{__('Set typography for Name, About, Count, and button.', 'my-social-feeds')}</li>
-      </AboutProModal>
+        <MoreInPro />
+      </InspectorControls>
     </>
   );
 };

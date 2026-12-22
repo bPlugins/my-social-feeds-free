@@ -3,9 +3,9 @@ import { registerBlockType } from '@wordpress/blocks';
 import './editor.scss';
 import metadata from './block.json';
 import Edit from './Components/Backend/Edit';
-import { playCount } from './utils/icons';
+import { tiktok } from './utils/icons';
 
 registerBlockType(metadata, {
-	icon: playCount,
+	icon: tiktok,
 	edit: Edit
 });

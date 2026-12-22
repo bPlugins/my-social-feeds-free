@@ -4,11 +4,11 @@ import options from '../../../../utils/options';
 import { PanelBody, TextControl, SelectControl, RangeControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
 const { emUnit, pxUnit } = options;
 
-import { ColorControl, ColorsControl, Notice, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, ColorsControl, Typography } from '../../../../../../../bpl-tools/Components';
 
 const Style = ({ attributes, setAttributes }) => {
 
-    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, profilebgCTop, profilebgCbottom, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, pLayoutStyle, countNumColor, borderColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
+    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, countNumColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
 
     return <>
         {isProfile && <>
@@ -16,23 +16,7 @@ const Style = ({ attributes, setAttributes }) => {
 
                 {/* profile Alignment  */}
                 <SelectControl className='mt15 mb15' labelPosition='side' label={__('Alignment', 'my-social-feeds')} value={profileAlignment}
-                    onChange={(val) => {
-
-                        if ('compact' === pLayoutStyle) {
-                            if ('flex-start' === val) {
-                                setAttributes({ profileAlignment: "left" })
-                            }
-                            else if ('flex-end' === val) {
-                                setAttributes({ profileAlignment: "right" })
-                            }
-                            else (
-                                setAttributes({ profileAlignment: "center" })
-                            )
-                        }
-                        else {
-                            setAttributes({ profileAlignment: val });
-                        }
-                    }} options={options.alignSelect}
+                    onChange={(val) => setAttributes({ profileAlignment: val })} options={options.alignSelect}
                     __nextHasNoMarginBottom
                 />
 
@@ -54,16 +38,7 @@ const Style = ({ attributes, setAttributes }) => {
                     defaultColor={{ color: '#fff' }} />
 
                 <BoxControl label={__('Padding', 'my-social-feeds')} values={profilePadding} onChange={val => setAttributes({ profilePadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
-
-                <Notice status='premium' isIcon={true}>{__('There are three types of layouts (default, card, and compact) available in the Premium version.', 'my-social-feeds')}</Notice>
             </PanelBody>
-
-            {'compact' === pLayoutStyle && <PanelBody className='bPlPanelBody' title={__('Compact Profile', 'my-social-feeds')} initialOpen={false}>
-                {/* profile img and button  */}
-                <ColorControl label={__('Top Background Color:', 'my-social-feeds')} value={profilebgCTop} onChange={val => setAttributes({ profilebgCTop: val })} defaultColor='#333' />
-                {/* profileInfo Bottom  */}
-                <ColorControl label={__('Bottom Background Color:', 'my-social-feeds')} value={profilebgCbottom} onChange={val => setAttributes({ profilebgCbottom: val })} defaultColor='#fff' />
-            </PanelBody>}
 
             {isDisplayName &&
                 <PanelBody className='bPlPanelBody' title={__('Name', 'my-social-feeds')} initialOpen={false}>
@@ -94,13 +69,8 @@ const Style = ({ attributes, setAttributes }) => {
                     <ColorControl label={__('Text Color', 'my-social-feeds')} value={TextColor} onChange={val => setAttributes({ TextColor: val })} defaultColor='#ffffffbf' />
 
                     <Typography className='mt20' label={__('Typography:', 'my-social-feeds')} value={InfoTypo} onChange={val => setAttributes({ InfoTypo: val })} produce={produce} />
-
-                    {['card', 'compact'].includes(pLayoutStyle) &&
-                        <ColorControl label={__('Border Color', 'my-social-feeds')} value={borderColor} onChange={val => setAttributes({ borderColor: val })} defaultColor='#000' />
-                    }
                 </PanelBody>}
 
-            {['default', 'card'].includes(pLayoutStyle) && <>
                 {isBio &&
                     <PanelBody className='bPlPanelBody' title={__('Biography', 'my-social-feeds')} initialOpen={false}>
                         <ColorControl label={__('Color', 'my-social-feeds')} value={bioColor} onChange={val => setAttributes({ bioColor: val })} defaultColor='#fff' />
@@ -108,7 +78,6 @@ const Style = ({ attributes, setAttributes }) => {
                         <Typography className='mt20' label={__('Typography', 'my-social-feeds')} value={bioTypo} onChange={val => setAttributes({ bioTypo: val })} defaults={{ fontSize: 17 }} produce={produce} />
                     </PanelBody>
                 }
-            </>}
         </>}
 
         {isVideos && <PanelBody className='bPlPanelBody sharePanelBody' title={__('Gallery', 'my-social-feeds')} initialOpen={false}>
@@ -145,8 +114,6 @@ const Style = ({ attributes, setAttributes }) => {
                 <ColorsControl className='' label={__('Hover Colors', 'my-social-feeds')} value={loadMoreBtnHoverColors} onChange={val => setAttributes({ loadMoreBtnHoverColors: val })} defaults={{ color: '#000', bg: '#fff' }} />
 
                 <BoxControl label={__('Padding', 'my-social-feeds')} values={viewLoadBtnPadding} onChange={val => setAttributes({ viewLoadBtnPadding: val })} resetValues={{ top: "6px", right: "12px", bottom: "6px", left: "12px" }} units={[pxUnit(3), emUnit(2)]} />
-
-                <Notice status='premium' isIcon={true}>{__('Icon size are available in the Pro version.', 'my-social-feeds')}</Notice>
             </PanelBody>
         </>}
     </>

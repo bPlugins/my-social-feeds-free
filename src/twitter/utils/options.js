@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { XIcon, twitterIcon } from './icons';
 
 
 export const types = [
@@ -8,7 +7,7 @@ export const types = [
 	{ label: __('Tweet Button', 'my-social-feeds'), value: 'tweet' },
 ];
 
-// Premium-only feed types — advertised to free users to encourage upgrade.
+// Feed types that only My Social Feeds Pro renders: lets the editor explain a block saved with one of them.
 export const proFeeds = [
 	{ label: __('Post Feed', 'my-social-feeds'), desc: __('Embed any specific tweet/post', 'my-social-feeds'), value: 'post' },
 	{ label: __('Video Feed', 'my-social-feeds'), desc: __('Show video from any tweet', 'my-social-feeds'), value: 'video' },
@@ -17,10 +16,6 @@ export const proFeeds = [
 export const themes = [
 	{ label: __('Dark', 'my-social-feeds'), value: 'dark' },
 	{ label: __('Light', 'my-social-feeds'), value: 'light' }
-];
-export const twitterIcons = [
-	{ label: __('Twitter Icon', 'my-social-feeds'), value: 'tIcon', icon: twitterIcon() },
-	{ label: __('X Icon', 'my-social-feeds'), value: 'xIcon', icon: XIcon() }
 ];
 export const yesNoOptions = [
 	{ label: __('Yes', 'my-social-feeds'), value: 'yes' },

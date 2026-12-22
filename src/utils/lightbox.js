@@ -4,6 +4,21 @@ import { __ } from '@wordpress/i18n';
 // Own attribute and class, so other plugins' Peekbox galleries and styles never mix with ours.
 export const LIGHTBOX_ATTR = 'data-msfbp-lightbox';
 
+// Iframes in a popup's inline content keep their URL here and load only while that item is shown:
+// a feed renders every popup up front, and loading all their players at once is slow and gets rate limited.
+const LAZY_FRAME = 'iframe[data-msfbp-src]';
+const itemFrames = (item) => {
+	const id = /^#([A-Za-z_][\w:.-]*)$/.exec(item?.src || '')?.[1];
+	const el = id ? document.getElementById(id) : null;
+	return el ? [...el.querySelectorAll(LAZY_FRAME)] : [];
+};
+const showFrames = (item) => itemFrames(item).forEach(frame => {
+	if (frame.getAttribute('src') !== frame.dataset.msfbpSrc) {
+		frame.setAttribute('src', frame.dataset.msfbpSrc);
+	}
+});
+const hideFrames = (item) => itemFrames(item).forEach(frame => frame.removeAttribute('src')); // Unloads the player, so it stops playing
+
 // Binds the links of one gallery; returns the function that removes the binding.
 export const bindLightbox = (group, options = {}) => {
 	const Peekbox = window.Peekbox;
@@ -14,6 +29,13 @@ export const bindLightbox = (group, options = {}) => {
 	return Peekbox.bind(`[${LIGHTBOX_ATTR}="${CSS.escape(String(group))}"]`, {
 		groupAttr: LIGHTBOX_ATTR,
 		className: 'msfbp-peekbox',
+		on: {
+			change: (viewer, item, previous) => {
+				hideFrames(previous);
+				showFrames(item);
+			},
+			close: (viewer) => viewer.items.forEach(hideFrames),
+		},
 		// Every word the lightbox shows. Peekbox fills in {current}, {total} and {n}; keep them as they are.
 		labels: {
 			dialog: __('Gallery', 'my-social-feeds'),

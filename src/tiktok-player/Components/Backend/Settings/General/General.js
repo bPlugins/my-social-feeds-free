@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow, ToggleControl, SelectControl, RangeControl, Button, __experimentalUnitControl as UnitControl, Spinner } from '@wordpress/components';
-import { HelpPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { HelpPanel, Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
-import { PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
 import InsertFeeds from '../../../../../../src/utils/InsertFeeds';
 
 import options from '../../../../utils/options';
-import { adminUrl } from '../../../../../utils/functions';
 const { emUnit, perUnit, pxUnit } = options;
 
 const General = ({ attributes, setAttributes, videosLists, handleCacheClear, clientId, accounts, loading }) => {
-    const { isProfile, isVideos, feedLayoutStyle, videoCoverImage, isLike, isComment, isView, isProfileImg, isBtn, columns, columnGap, rowGap, videosInfo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, selectedAccountId } = attributes;
+    const { isProfile, isVideos, videoCoverImage, isLike, isComment, isView, isProfileImg, isBtn, columns, columnGap, rowGap, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, selectedAccountId } = attributes;
 
     const [feedDevice, setFeedDevice] = useState('desktop');
     const [device, setDevice] = useState('desktop');
@@ -70,19 +68,6 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
             <ToggleControl className={`mt20`} label={__('Videos', 'my-social-feeds')} checked={isVideos} onChange={(val) => setAttributes({ isVideos: val })} />
 
             <ToggleControl label={__('Load More', 'my-social-feeds')} className='mt20' checked={isBtn?.loadMore} onChange={(val) => { setAttributes({ isBtn: { ...isBtn, loadMore: val } }); }} />
-
-            <ToggleControl className={`mt20`} label={__('Title', 'my-social-feeds')} checked={videosInfo?.title} onChange={(val) => setAttributes({ videosInfo: { ...videosInfo, title: val } })} />
-
-            <ToggleControl className={`mt20`} label={__('Comment', 'my-social-feeds')} checked={videosInfo?.comment} onChange={(val) => setAttributes({ videosInfo: { ...videosInfo, comment: val } })} />
-
-            <ToggleControl className={`mt20`} label={__('Like', 'my-social-feeds')} checked={videosInfo?.like} onChange={(val) => setAttributes({ videosInfo: { ...videosInfo, like: val } })} />
-
-            <ToggleControl className={`mt20`} label={__('Date', 'my-social-feeds')} checked={videosInfo?.date} onChange={(val) => setAttributes({ videosInfo: { ...videosInfo, date: val } })} />
-
-            <ToggleControl className={`mt20`} label={__('Line', 'my-social-feeds')} checked={videosInfo?.line} onChange={(val) => setAttributes({ videosInfo: { ...videosInfo, line: val } })} />
-
-            <Notice status='premium' isIcon={true}>{__('View on TikTok button, Show details popup settings are available in the Premium version.', 'b-slider')}</Notice>
-
         </PanelBody>
 
         {isVideos && <>
@@ -95,8 +80,6 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
 
                 <RangeControl value={videosLists[feedDevice]} onChange={val => setAttributes({ videosLists: { ...videosLists, [feedDevice]: val } })} min={1} max={20} step={1} />
 
-                {/* Check Slider Layout  */}
-                {feedLayoutStyle !== "slider" && <>
                     {/* column Gap  */}
                     <UnitControl className='mt20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
 
@@ -112,9 +95,6 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                     </PanelRow>
 
                     <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
-                </>}
-
-                <Notice status='premium' isIcon={true}>{__('Slider, Masonry Layouts and lightbox popup are available in the Premium version.', 'b-slider')}</Notice>
             </PanelBody>
 
             <PanelBody className='bPlPanelBody ttpPanelBody' title={__('Video Overly', 'my-social-feeds')} initialOpen={false}>
@@ -128,17 +108,12 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
             </PanelBody>
         </>}
 
-        {(isVideos && (feedLayoutStyle === 'default' || feedLayoutStyle === 'slider')) &&
+        {isVideos &&
             <PanelBody className='bPlPanelBody' title={__('Video Image Aspect Ratio', 'my-social-feeds')} initialOpen={false}>
                 <SelectControl className="mt15" label={__('Ratio', 'my-social-feeds')} labelPosition="side" value={videoCoverImage?.ratio} options={options?.ratioOpt} onChange={(val) => {
                     setAttributes({ videoCoverImage: { ...videoCoverImage, ratio: val } })
                 }} />
             </PanelBody>}
-
-        <PanelBody className='bPlPanelBody' title={<> {__('Cache Time', 'my-social-feeds')}<PremiumBadge />
-        </>} initialOpen={false}>
-            <PremiumPanel title={__('Cache Time', 'my-social-feeds')} description={__('Cache Time are available in the Premium version.', 'my-social-feeds')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/my-social-feeds/#demos' />
-        </PanelBody>
     </>
 }
 export default General;

@@ -2,12 +2,14 @@
 
 /**
  * Plugin Name: My Social Feeds – Social Feeds Embedder Plugin for WP
- * Description: Embed social feeds
- * Version: 1.0.9
+ * Description: Embed Instagram, TikTok, Pinterest and Twitter feeds with Gutenberg blocks.
+ * Version: 1.0.10
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: my-social-feeds
  */
 
@@ -16,202 +18,172 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-register_activation_hook(__FILE__, function () {
-
-	if (function_exists('msfbp_fs') && is_plugin_active('my-social-feeds/my-social-feeds.php')) {
-		deactivate_plugins('my-social-feeds/my-social-feeds.php');
-	}
-
-	if (is_plugin_active('b-tiktok-feed/index.php')) {
-		deactivate_plugins('b-tiktok-feed/index.php');
-	}
-
-	if (is_plugin_active('b-pinterest-feed/b-pinterest-feed.php')) {
-		deactivate_plugins('b-pinterest-feed/b-pinterest-feed.php');
-	}
-
-	if (is_plugin_active('easy-twitter-feeds/easy-twitter-feeds.php')) {
-		deactivate_plugins('easy-twitter-feeds/easy-twitter-feeds.php');
-	}
-});
-
+// My Social Feeds Pro is active (it defines msfbp_fs): it brings all of this itself.
 if (function_exists('msfbp_fs')) {
-	msfbp_fs()->set_basename(false, __FILE__);
-} else {
+	return;
+}
 
-	define('MSFBP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.9');
+define('MSFBP_VERSION', '1.0.10');
+define('MSFBP_FILE', __FILE__);
 
-	define('MSFBP_DIR_URL', plugin_dir_url(__FILE__));
-	define('MSFBP_DIR_PATH', plugin_dir_path(__FILE__));
-	define('MSFBP_PUBLIC_URL', MSFBP_DIR_URL . 'public/');
-	define('MSFBP_ADMIN_URL', MSFBP_DIR_URL . 'admin/');
-	define('MSFBP_IS_PRO', file_exists(dirname(__FILE__) . '/vendor/freemius/start.php'));
-
-	if (!function_exists('msfbp_fs')) {
-		// Create a helper function for easy SDK access.
-		function msfbp_fs()
+// When Pro is activated while this plugin is loaded, Pro finds msfbp_fs() and calls set_basename() on it: this plugin then deactivates itself.
+// Declared inside this if, not at the top level: PHP declares a top-level function before the file runs, so the
+// function_exists() check above would then always find it and stop this plugin from loading.
+if (!function_exists('msfbp_fs')) {
+	class MSFBP_Pro_Handoff
+	{
+		public function set_basename()
 		{
-			global $msfbp_fs;
-			if (!isset($msfbp_fs)) {
-				// Include Freemius SDK.
-				require_once dirname(__FILE__) . '/vendor/freemius-lite/start.php';
-
-				$msfbpConfig = array(
-					'id'                  => '16150',
-					'slug'                => 'my-social-feeds',
-					'type'                => 'plugin',
-					'public_key'          => 'pk_5a1e06dcd48a4bcb7184e0d809e08',
-					'is_premium'          => false,
-					'menu' 				=>  array(
-						'slug'           => 'edit.php?post_type=msfbp',
-						'first-path'     => 'edit.php?post_type=msfbp&page=my-social-feeds#/pricing',
-						'support'        => false,
-					) 
-				);
-				$msfbp_fs = fs_lite_dynamic_init($msfbpConfig);
+			if (!function_exists('deactivate_plugins')) {
+				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 			}
-			return $msfbp_fs;
+			deactivate_plugins(plugin_basename(MSFBP_FILE));
 		}
-
-		// // Init Freemius.
-		msfbp_fs();
-		// Signal that SDK was initiated.
-		do_action('msfbp_fs_loaded');
 	}
 
-	require_once MSFBP_DIR_PATH . 'includes/TiktokAPI.php';
-	require_once MSFBP_DIR_PATH . 'includes/Instagram.php';
-	require_once MSFBP_DIR_PATH . 'includes/Pinterest.php';
-	// Shortcodes of Easy Twitter Feeds and Feeds for Pinterest, which activating this plugin turns off.
-	require_once MSFBP_DIR_PATH . 'includes/legacy/TwitterShortcodes.php';
-	require_once MSFBP_DIR_PATH . 'includes/legacy/PinterestShortcode.php';
-
-	if (!class_exists('MSFBPPlugin')) {
-		class MSFBPPlugin
-		{
-			function __construct()
-			{
-				$this->load_classes();
-				add_action('init', [$this, 'onInit']);
-				 
-				add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_assets']);
-				add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
-				add_action('enqueue_block_assets', [$this, 'enqueue_common_block_assets']);
-				add_action('admin_footer', [$this, 'load_tiktok_script'], 10);
-				add_action('wp_footer', [$this, 'load_tiktok_script'], 10);
-				add_filter('plugin_action_links', [$this, 'plugin_action_links'], 10, 2);
-			}
-
-			//Class loaded
-			public function load_classes()
-			{
-
-				require_once MSFBP_DIR_PATH . 'includes/InstagramAccessTokenSave.php';
-				require_once MSFBP_DIR_PATH . 'includes/PinterestAccessTokenSave.php';
-				require_once MSFBP_DIR_PATH . 'includes/TwitterUserNameIdSave.php';
-				require_once MSFBP_DIR_PATH . 'includes/Deal.php';
-				require_once MSFBP_DIR_PATH . 'includes/menu/admin-menu.php';
-				require_once MSFBP_DIR_PATH . 'includes/post/shortcode.php';
-				require_once MSFBP_DIR_PATH . 'includes/BFCMNotice.php';
-				new AccessToken\MSFBP_INSTAGRAM_ACCESS_TOKEN_SAVE();
-				new NameCredentials\MSFBP_PINTEREST_FEED_CREDENTIAL();
-				new NameCredentials\MSFBP_TWITTER_CREDENTIAL();
-			}
-
-			public function load_tiktok_script()
-			{
-				// Third-party embed loaded straight from TikTok; no version query should be appended.
-				wp_enqueue_script(
-					'ttp-tiktok-embed',
-					'https://www.tiktok.com/embed.js',
-					[],
-					null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external script, versionless by design.
-					[ 'in_footer' => true, 'strategy' => 'async' ]
-				);
-			}
-
-			public function enqueue_admin_assets()
-			{
-				wp_enqueue_script('ttp-admin-script', MSFBP_PUBLIC_URL . 'js/ttp_script.js', [], MSFBP_VERSION, true);
-
-				wp_localize_script('ttp-admin-script', 'ttpAdminData', [
-					'ajaxUrl' => admin_url('admin-ajax.php'),
-					'nonce'   => wp_create_nonce('ttp_fetch_data_nonce'), // অ্যাকাউন্ট দেখার জন্য
-					'dataGet' => wp_create_nonce('ttp_data_get_nonce'),  // অ্যাকাউন্ট কানেক্ট করার জন্য
-				]);
-
-				wp_localize_script('ttp-admin-script', 'msfAuthorization', [
-					'ajaxUrl' => admin_url('admin-ajax.php'),
-					'nonce' => wp_create_nonce('msf_authorization_nonce')
-				]);
-
-				wp_localize_script('ttp-admin-script', 'accountInformation', [
-					'ajaxUrl' => admin_url('admin-ajax.php'),
-					'nonce'   => wp_create_nonce('ttp_public_video_nonce'), // শুধুমাত্র ভিডিও লোড করার পাবলিক ননস
-				]);
-			}
-
-			public function enqueue_frontend_assets()
-			{
-				wp_enqueue_script('ttp-frontend-script', MSFBP_PUBLIC_URL . 'js/ttp_script.js', [], MSFBP_VERSION, true);
-
-				wp_localize_script('ttp-frontend-script', 'accountInformation', [
-					'ajaxUrl' => admin_url('admin-ajax.php'),
-					'nonce'   => wp_create_nonce('ttp_public_video_nonce'), // শুধুমাত্র ভিডিও লোড করার পাবলিক ননস
-				]);
-			}
-
-			public function enqueue_common_block_assets()
-			{
-				wp_register_style('justified', MSFBP_PUBLIC_URL . 'css/justifiedGallery.min.css', [], MSFBP_VERSION);
-				wp_register_script('justified', MSFBP_PUBLIC_URL . 'js/justifiedGallery.min.js', ['jquery'], MSFBP_VERSION, true);
-
-				wp_localize_script('ttp-tiktok-player-editor-script', 'ttpPatters', [
-					'patternsImagePath' => MSFBP_PUBLIC_URL . 'images/patterns/',
-				]);
-			}
-
-			public function plugin_action_links($links, $file)
-			{
-
-				if (plugin_basename(__FILE__) === $file) {
-
-					$settings_url = admin_url(
-						'edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings'
-					);
-
-					$links['settings'] = sprintf(
-						'<a href="%s" target="_blank" style="%s">%s</a>',
-						esc_url($settings_url),
-						'color:#4527a4;font-weight:bold',
-						__('Settings', 'my-social-feeds')
-					);
-
-					if ( MSFBP_Deal::isActive() ) {
-						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s">%s</a>',
-							esc_url( MSFBP_Deal::url() ),
-							esc_attr( 'color: #dc2626; font-weight: 700;' ),
-							esc_html( sprintf(
-								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-								__( 'Get Pro Now and Save %s in this BFCM!', 'my-social-feeds' ),
-								MSFBP_Deal::offText()
-							) )
-						);
-					}
-				}
-				return $links;
-			}
-
-			function onInit()
-			{
-				register_block_type(__DIR__ . '/build');
-				register_block_type(__DIR__ . '/build/instagram');
-				register_block_type(__DIR__ . '/build/tiktok-player');
-				register_block_type(__DIR__ . '/build/b-pinterest-feed');
-				register_block_type(__DIR__ . '/build/twitter');
-			}
+	// The Pro plugin looks for this exact name.
+	function msfbp_fs()
+	{
+		static $msfbp_handoff = null;
+		if (null === $msfbp_handoff) {
+			$msfbp_handoff = new MSFBP_Pro_Handoff();
 		}
-		new MSFBPPlugin();
+		return $msfbp_handoff;
 	}
 }
+
+define('MSFBP_DIR_URL', plugin_dir_url(__FILE__));
+define('MSFBP_DIR_PATH', plugin_dir_path(__FILE__));
+define('MSFBP_PUBLIC_URL', MSFBP_DIR_URL . 'public/');
+
+require_once MSFBP_DIR_PATH . 'includes/LegacyData.php';
+require_once MSFBP_DIR_PATH . 'includes/TiktokAPI.php';
+require_once MSFBP_DIR_PATH . 'includes/Instagram.php';
+require_once MSFBP_DIR_PATH . 'includes/Pinterest.php';
+// Shortcodes of Easy Twitter Feeds and Feeds for Pinterest, for sites where those plugins are no longer active.
+require_once MSFBP_DIR_PATH . 'includes/legacy/TwitterShortcodes.php';
+require_once MSFBP_DIR_PATH . 'includes/legacy/PinterestShortcode.php';
+
+class MSFBP_Plugin
+{
+	// Child blocks: build folder => block name. The names are those of the separate plugins they came from.
+	const BLOCKS = [
+		'instagram'        => 'bpifb/my-social-feeds',
+		'tiktok-player'    => 'ttp/tiktok-player',
+		'b-pinterest-feed' => 'bpf/b-pinterest-feed',
+		'twitter'          => 'etf/twitter-feed',
+	];
+
+	// Blocks another active plugin had already registered, so this plugin left them to it.
+	private $skipped = [];
+
+	function __construct()
+	{
+		$this->load_classes();
+		add_action('init', [$this, 'registerScriptData'], 5);
+		add_action('init', [$this, 'onInit'], 20);
+		add_action('admin_notices', [$this, 'blockConflictNotice']);
+		add_filter('plugin_action_links', [$this, 'plugin_action_links'], 10, 2);
+	}
+
+	//Class loaded
+	public function load_classes()
+	{
+		require_once MSFBP_DIR_PATH . 'includes/InstagramAccessTokenSave.php';
+		require_once MSFBP_DIR_PATH . 'includes/PinterestAccessTokenSave.php';
+		require_once MSFBP_DIR_PATH . 'includes/menu/admin-menu.php';
+		require_once MSFBP_DIR_PATH . 'includes/post/shortcode.php';
+	}
+
+	/**
+	 * window.msfbpData for the block scripts. Blocks list the handles in block.json, so the data loads only with them:
+	 * msfbp-view-data on pages that show a feed (what visitors need), msfbp-editor-data in the editor and the dashboard.
+	 */
+	public function registerScriptData()
+	{
+		$view = [
+			'ajaxUrl' => admin_url('admin-ajax.php'),
+			'nonces'  => [
+				'video'     => wp_create_nonce('msfbp_tiktok_video'),
+				'pinterest' => wp_create_nonce('msfbp_pinterest_feed'),
+			],
+		];
+		wp_register_script('msfbp-view-data', false, [], MSFBP_VERSION, ['in_footer' => true]);
+		wp_add_inline_script('msfbp-view-data', 'window.msfbpData = Object.assign( ' . wp_json_encode($view) . ', window.msfbpData || {} );');
+
+		if (!is_admin()) {
+			return;
+		}
+
+		$editor = [
+			'ajaxUrl'    => admin_url('admin-ajax.php'),
+			'adminUrl'   => admin_url(),
+			// Admins open the dashboard's Pricing tab; other editors cannot, so they get the public page.
+			'pricingUrl' => current_user_can('manage_options')
+				? admin_url('edit.php?post_type=msfbp&page=my-social-feeds#/pricing')
+				: 'https://bplugins.com/products/my-social-feeds/pricing/',
+			'nonces'     => [
+				'video'         => wp_create_nonce('msfbp_tiktok_video'),
+				'pinterest'     => wp_create_nonce('msfbp_pinterest_feed'),
+				'tiktok'        => wp_create_nonce('msfbp_tiktok_data'),
+				'tiktokConnect' => wp_create_nonce('msfbp_tiktok_connect'),
+				'authorization' => wp_create_nonce('msfbp_authorization'),
+			],
+		];
+		wp_register_script('msfbp-editor-data', false, [], MSFBP_VERSION, ['in_footer' => false]);
+		wp_add_inline_script('msfbp-editor-data', 'window.msfbpData = ' . wp_json_encode($editor) . ';');
+	}
+
+	public function plugin_action_links($links, $file)
+	{
+		if (plugin_basename(__FILE__) === $file) {
+			$links['settings'] = sprintf(
+				'<a href="%s" style="%s">%s</a>',
+				esc_url(admin_url('edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings')),
+				esc_attr('color:#4527a4;font-weight:bold'),
+				esc_html__('Settings', 'my-social-feeds')
+			);
+		}
+		return $links;
+	}
+
+	function onInit()
+	{
+		register_block_type(__DIR__ . '/build');
+
+		// Easy Twitter Feeds, Feeds for TikTok and the older Feeds for Pinterest use the same block names: when one of them
+		// is active, its block stays in use and this plugin does not register its own (see blockConflictNotice).
+		$registry = WP_Block_Type_Registry::get_instance();
+		foreach (self::BLOCKS as $dir => $name) {
+			if ($registry->is_registered($name)) {
+				$this->skipped[] = $name;
+				continue;
+			}
+			register_block_type(__DIR__ . '/build/' . $dir);
+		}
+	}
+
+	// On the Plugins screen and this plugin's screens: which blocks another plugin provides, and how to switch.
+	public function blockConflictNotice()
+	{
+		if (empty($this->skipped) || !current_user_can('activate_plugins')) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if (!$screen || !('plugins' === $screen->id || 'msfbp' === $screen->post_type)) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html(sprintf(
+				/* translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player". */
+				__('My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed.', 'my-social-feeds'),
+				implode(', ', $this->skipped)
+			))
+		);
+	}
+}
+new MSFBP_Plugin();
+

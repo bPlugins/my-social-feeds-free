@@ -6,8 +6,10 @@ import { withSelect } from "@wordpress/data";
 import '../../editor.scss';
 import Settings from './Settings/Settings';
 import Layout from '../Common/Layout';
+import Authorization from '../../../Components/Authorization';
 import Style from '../Common/Style';
 import ClipBoard from '../../../ClipBoard';
+import { ajaxUrl, nonce } from '../../../utils/data';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
@@ -33,7 +35,7 @@ const Edit = props => {
 
 	const fetchPins = async () => {
 		setLoading(true);
-		const res = await fetch(`${bPinterestData?.ajaxUrl}?action=bPinterestAjaxRequest&userName=${userName}&boardName=${boardName}&nonce=${bPinterestData?.nonce}`);
+		const res = await fetch(`${ajaxUrl()}?${new URLSearchParams({ action: 'msfbp_pinterest_feed', userName: userName || '', boardName: boardName || '', nonce: nonce('pinterest') })}`);
 		const response = await res.json();
 
 		setPins(response.data?.data);
@@ -54,7 +56,7 @@ const Edit = props => {
 	const fetchAccountNames = async () => {
 		try {
 			const res = await fetch(
-				`${msfAuthorization?.ajaxUrl}?action=msfbp-get-pinterest-credentials&nonce=${msfAuthorization?.nonce}`
+				`${ajaxUrl()}?action=msfbp-get-pinterest-credentials&nonce=${nonce('authorization')}`
 			);
 			const data = await res.json();
 			setAllNames(data?.data || []);
@@ -74,7 +76,7 @@ const Edit = props => {
 			{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 
 			<Style attributes={attributes} eleId={id} />
-			<Layout isBackEnd={true} allNames={allNames} attributes={attributes} pins={pins} elId={id} status={status} loading={loading} setAttributes={setAttributes} fetchPins={fetchPins} />
+			<Layout isBackEnd={true} allNames={allNames} attributes={attributes} pins={pins} elId={id} status={status} loading={loading} setAttributes={setAttributes} fetchPins={fetchPins} Authorization={Authorization} />
 		</div>
 	</>;
 }

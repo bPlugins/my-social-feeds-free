@@ -1,8 +1,9 @@
+import { __ } from '@wordpress/i18n';
 
-
+// The player loads only while its popup item is shown (see LAZY_FRAME in utils/lightbox.js).
 const EmbedVideo = ({ id }) => {
     return <div className="feedPopUp feedIframe">
-        <iframe src={`https://www.tiktok.com/embed/v2/${id}?lang=en-US&referrer=localhost&embedFrom=oembed`} />
+        <iframe data-msfbp-src={`https://www.tiktok.com/embed/v2/${encodeURIComponent(id)}?lang=en-US&referrer=localhost&embedFrom=oembed`} title={__('TikTok video', 'my-social-feeds')} />
     </div>
 }
 export default EmbedVideo;

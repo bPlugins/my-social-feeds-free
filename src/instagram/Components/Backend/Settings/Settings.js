@@ -12,6 +12,7 @@ import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Elements from './Elements/Elements';
 import Style from './Style/Style';
+import MoreInPro from '../../../../utils/MoreInPro';
 
 const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, }) => {
 	const { accounts, accessToken, } = attributes;
@@ -53,6 +54,8 @@ const Settings = ({ attributes, setAttributes, setPageNumber, clientId, tokens, 
 				<Style {...globalAttr} updateObj={updateObj} />
 			</>}
 		</>}</TabPanel>
+
+		<MoreInPro />
 	</InspectorControls>
 
 	</>;

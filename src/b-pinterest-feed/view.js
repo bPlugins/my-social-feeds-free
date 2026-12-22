@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import './style.scss';
 import Layout from './Components/Common/Layout';
 import Style from './Components/Common/Style';
+import { ajaxUrl, nonce } from '../utils/data';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const blockNameEls = document.querySelectorAll('.wp-block-bpf-b-pinterest-feed');
@@ -31,7 +32,7 @@ const RenderLayout = ({ attributes, id }) => {
 	useEffect(() => {
 		setLoading(true);
 		const fetchPins = async () => {
-			const res = await fetch(`${bPinterestData?.ajaxUrl}?${new URLSearchParams({ action: 'bPinterestAjaxRequest', userName: userName || '', boardName: boardName || '', sig: boardSig, nonce: bPinterestData?.nonce || '' })}`);
+			const res = await fetch(`${ajaxUrl()}?${new URLSearchParams({ action: 'msfbp_pinterest_feed', userName: userName || '', boardName: boardName || '', sig: boardSig, nonce: nonce('pinterest') })}`);
 			const response = await res.json();
 			setPins(response.data?.data);
 			setStatus(response.data);
