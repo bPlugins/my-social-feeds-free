@@ -2,7 +2,8 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { produce } from 'immer';
-import { Label, Background, ColorControl, ColorsControl, Typography } from '../../../../../../../bpl-tools/Components';
+import { Label, Background, ColorControl, Typography } from '../../../../../../../bpl-tools/Components';
+import ColorsControl from '../../../../../utils/ColorsControl';
 import { BorderControl, SpaceControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { captionStyles, imgHoverEffects } from '../../../../utils/options';

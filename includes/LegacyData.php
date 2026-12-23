@@ -14,8 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function msfbp_remove_legacy_data() {
 	$slug = 'my-social-feeds';
 
-	delete_option( $slug . '-opt_in' );
-	delete_option( $slug . '-marketing-allowed' );
+	// Written by Freemius Lite 2.2.0 (its opt-in and marketing options were only read, never saved).
 	delete_option( $slug . '-redirect' );
 	delete_transient( $slug . '-activation-redirect' );
 

@@ -3,7 +3,7 @@ import { carouselIcon, playIcon } from '../../utils/icons';
 
 const CAPTION_LENGTH = 65;
 
-const Item = ({ attributes, feed, index }) => {
+const Item = ({ attributes, feed }) => {
 	const { isLink, isLinkNewTab, isCaption, imgHoverEffect, captionStyle } = attributes;
 	const { id, media_type, media_url, thumbnail_url = '', caption, permalink } = feed;
 
@@ -11,7 +11,7 @@ const Item = ({ attributes, feed, index }) => {
 
 	const Image = () => <img src={'VIDEO' === media_type ? thumbnail_url : media_url} alt={caption} />
 
-	const Caption = () => isCaption && <div className={`caption ${captionStyle}`}>
+	const Caption = () => isCaption && <div className={`caption msfbp-caption ${captionStyle}`}>
 		<p dangerouslySetInnerHTML={{ __html: addHashtagLinks(truncate(caption, CAPTION_LENGTH)) }} />
 	</div>
 
@@ -23,7 +23,7 @@ const Item = ({ attributes, feed, index }) => {
 		{captionStyle.includes('overlay') && <Caption />}
 	</figure>
 
-	return <div key={id} className='galleryItem' id={`galleryItem-${index}`}>
+	return <div key={id} className='galleryItem msfbp-gallery-item'>
 		<LinkCheck>
 			<Figure />
 

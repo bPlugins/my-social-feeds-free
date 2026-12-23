@@ -32,7 +32,7 @@ $primaryColor: #4527a4;
 	}
 
 	.mainLayout {
-		.profile {
+		.msfbp-pinterest-profile {
 			padding: 15px 15px;
 			text-align: center;
 
@@ -49,7 +49,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			.name {
+			.msfbp-name {
 
 				a {
 					text-decoration: none;
@@ -63,7 +63,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			.about {
+			.msfbp-about {
 				p {}
 			}
 
@@ -104,7 +104,7 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		.layout {
+		.msfbp-layout {
 
 			.single-pin {
 				a {
@@ -145,7 +145,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.default {
+			&.msfbp-default {
 				display: grid;
 				position: relative;
 
@@ -178,16 +178,16 @@ $primaryColor: #4527a4;
 *
 *column set
 */
-@for $i from 1 through 12 {
-	.wp-block-bpf-b-pinterest-feed .layout.columns-#{$i} {
+@for $i from 1 through 6 {
+	.wp-block-bpf-b-pinterest-feed .msfbp-layout.columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 		columns: $i;
 	}
 }
 
 @media (max-width: 768px) {
-	@for $i from 1 through 12 {
-		.wp-block-bpf-b-pinterest-feed .layout.columns-tablet-#{$i} {
+	@for $i from 1 through 6 {
+		.wp-block-bpf-b-pinterest-feed .msfbp-layout.columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}
@@ -195,8 +195,8 @@ $primaryColor: #4527a4;
 }
 
 @media (max-width: 576px) {
-	@for $i from 1 through 12 {
-		.wp-block-bpf-b-pinterest-feed .layout.columns-mobile-#{$i} {
+	@for $i from 1 through 6 {
+		.wp-block-bpf-b-pinterest-feed .msfbp-layout.columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 			columns: $i;
 		}

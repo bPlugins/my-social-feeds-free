@@ -4,7 +4,8 @@ import options from '../../../../utils/options';
 import { PanelBody, TextControl, SelectControl, RangeControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
 const { emUnit, pxUnit } = options;
 
-import { ColorControl, ColorsControl, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, Typography } from '../../../../../../../bpl-tools/Components';
+import ColorsControl from '../../../../../utils/ColorsControl';
 
 const Style = ({ attributes, setAttributes }) => {
 

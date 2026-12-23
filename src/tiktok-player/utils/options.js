@@ -20,14 +20,6 @@ const options = {
 		{ label: __('Right', 'my-social-feeds'), value: 'flex-end' },
 	],
 
-	profileStyle: [
-		{ label: __('Default', 'my-social-feeds'), value: 'default' },
-		{ label: __('Card', 'my-social-feeds'), value: 'card' },
-		{ label: __('Compact', 'my-social-feeds'), value: 'compact' },
-	],
-
-
-
 	layouts: [
 		{ label: __('Vertical', 'my-social-feeds'), value: 'vertical', icon: verticalLine },
 		{ label: __('Horizontal', 'my-social-feeds'), value: 'horizontal', icon: horizontalLine }

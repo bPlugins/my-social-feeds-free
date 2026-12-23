@@ -23,7 +23,7 @@ const Style = ({ attributes, elId }) => {
 		${getTypoCSS(`${mainEl} .ttptiktok .ttpHasMore button, ${mainEl} .ttptiktok .ttpHasMore a`, btnTypo)?.styles}
 
 
-		${mainEl} .ttptiktok .ttpfeedItemArea{
+		${mainEl} .ttptiktok .msfbp-tiktok-items{
 			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 			${getColorsCSS(layoutColors)};
 		}
@@ -69,11 +69,11 @@ const Style = ({ attributes, elId }) => {
 		}
 
 
-		${mainEl} .ttptiktok .ttpfeedItemArea .feedMainArea .feedInfoArea {
+		${mainEl} .ttptiktok .msfbp-tiktok-items .feedMainArea .feedInfoArea {
 			${prop('background', css(overlyColor))}
 		}
 
-		${mainEl} .ttptiktok .feedMainArea .feedItem .square {
+		${mainEl} .ttptiktok .feedMainArea .msfbp-feed-item .square {
 			${prop('padding-top', ratio && `${ratio}%`)}
 		}
 

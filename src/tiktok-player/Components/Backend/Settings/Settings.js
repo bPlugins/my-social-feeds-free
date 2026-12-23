@@ -1,24 +1,22 @@
-import { useState, useEffect } from '@wordpress/element';
+import { useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 
 
 
 import { tabController } from '../../../utils/functions';
-import { comment, heart, playCount } from '../../../utils/icons';
 
 
 
 import options from '../../../utils/options';
-import getTimeFromString from '../../../utils/getTimeFromString';
 import General from './General/General';
 import Style from './Style/Style';
 import MoreInPro from '../../../../utils/MoreInPro';
 import { ajaxUrl, nonce } from '../../../../utils/data';
 const { generalStyleTabs } = options;
 
-const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
-	const { videosLists, overlyIconColor, overlyIcon, clearCache, profileCacheT, videoCacheT, selectedAccountId } = attributes;
+const Settings = ({ attributes, setAttributes, clientId, accounts }) => {
+	const { videosLists, clearCache, selectedAccountId } = attributes;
 
 	const [loading, setLoading] = useState(false);
 
@@ -30,18 +28,12 @@ const Settings = ({ attributes, elId, setAttributes, clientId, accounts }) => {
 		}
 
 		setLoading(true);
-		const response = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_clear&nonce=${nonce('tiktok')}&action_type=clear_cache&key=${elId}&account_id=${selectedAccountId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`);
+		const response = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_clear&nonce=${nonce('tiktok')}&action_type=clear_cache&account_id=${selectedAccountId}`);
 
 		await response.json();
 		setLoading(false);
 		setAttributes({ clearCache: !clearCache });
 	};
-
-	useEffect(() => {
-		playCount(overlyIconColor, overlyIcon?.size);
-		comment(overlyIconColor, overlyIcon?.size);
-		heart(overlyIconColor, overlyIcon?.size);
-	}, [overlyIconColor, overlyIcon]);
 
 	const requireAtt = { attributes, setAttributes, clientId }
 

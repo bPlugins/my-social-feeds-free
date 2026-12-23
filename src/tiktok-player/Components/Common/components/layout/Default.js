@@ -13,7 +13,7 @@ const Default = ({ videos, attributes, elId }) => {
 
             <Popup index={index} elId={elId} id={id} />
 
-            <div data-msfbp-lightbox={`ttp-dialog-${elId}`} data-src={`#ttp-dialog-content-${elId}${index}`} className="feedItem" role="button" tabIndex={0} aria-label={title || __('Open video', 'my-social-feeds')} onKeyDown={onTriggerKeyDown}>
+            <div data-msfbp-lightbox={`ttp-dialog-${elId}`} data-src={`#ttp-dialog-content-${elId}${index}`} className="feedItem msfbp-feed-item" role="button" tabIndex={0} aria-label={title || __('Open video', 'my-social-feeds')} onKeyDown={onTriggerKeyDown}>
                 <div className="feedItemImg square" >
                     <Image cover_image_url={cover_image_url} />
                 </div>

@@ -43,7 +43,7 @@ const ClipBoard = ({ shortcode }) => {
 
     return (
         <section className="clipBoard">
-            <div className="clipBtnWrapper">
+            <div className="msfbp-clip-wrapper">
                 <p className="clipBoard__label">Copy this shortcode and paste it into your post, page, or text widget content</p>
                 <button type="button" className={`clipBoard__btn${hasCopied ? " is-copied" : ""}`} onClick={handleCopy}>
                     <code className="clipBoard__code">{shortcode}</code>

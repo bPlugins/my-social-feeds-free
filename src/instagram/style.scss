@@ -1,29 +1,29 @@
 $primaryColor: #4527a4;
 $secondaryColor: #8344c5;
 
-@for $i from 1 through 12 {
-	.ifbGallery.columns-#{$i} {
+@for $i from 1 through 6 {
+	.msfbp-instagram-gallery.columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 	}
 }
 
 @media (max-width: 768px) {
-	@for $i from 1 through 12 {
-		.ifbGallery.columns-tablet-#{$i} {
+	@for $i from 1 through 6 {
+		.msfbp-instagram-gallery.columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 	}
 }
 
 @media (max-width: 576px) {
-	@for $i from 1 through 12 {
-		.ifbGallery.columns-mobile-#{$i} {
+	@for $i from 1 through 6 {
+		.msfbp-instagram-gallery.columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 	}
 }
 
-@keyframes ifbShine {
+@keyframes msfbp-shine {
 	100% {
 		left: 125%;
 	}
@@ -36,7 +36,7 @@ $secondaryColor: #8344c5;
 	}
 
 	.ifbInstagramFeed {
-		.ifbGallery {
+		.msfbp-instagram-gallery {
 			display: grid;
 		}
 
@@ -66,7 +66,7 @@ $secondaryColor: #8344c5;
 			transition: all 0.3s ease;
 		}
 
-		.loadMoreBtn {
+		.msfbp-load-more {
 			color: #fff;
 			background: $primaryColor;
 			display: inline-block;
@@ -76,7 +76,7 @@ $secondaryColor: #8344c5;
 			transition: all 0.3s ease;
 			cursor: pointer;
 
-			&.hidden {
+			&.msfbp-hidden {
 				display: none;
 			}
 
@@ -87,7 +87,7 @@ $secondaryColor: #8344c5;
 			}
 		}
 
-		.galleryItem {
+		.msfbp-gallery-item {
 			height: 100%;
 			position: relative;
 			overflow: hidden;
@@ -100,7 +100,7 @@ $secondaryColor: #8344c5;
 				line-height: 50%;
 			}
 
-			.caption {
+			.msfbp-caption {
 				p {
 					width: max-content;
 					max-width: 100%;
@@ -135,10 +135,10 @@ $secondaryColor: #8344c5;
 					}
 
 					&.shine::before {
-						animation: ifbShine .75s;
+						animation: msfbp-shine .75s;
 					}
 
-					.caption {
+					.msfbp-caption {
 						opacity: 1;
 					}
 				}
@@ -187,7 +187,7 @@ $secondaryColor: #8344c5;
 				}
 			}
 
-			.caption {
+			.msfbp-caption {
 				position: absolute;
 				top: 0;
 				left: 0;
@@ -234,7 +234,7 @@ $secondaryColor: #8344c5;
 	}
 }
 
-.ifbProfile {
+.msfbp-instagram-profile {
 	display: flex;
 	align-items: center;
 	gap: 20px;
@@ -265,33 +265,6 @@ $secondaryColor: #8344c5;
 		margin: 0;
 	}
 
-	.follow {
-		font-size: 14px;
-		font-weight: 600;
-		line-height: 120%;
-		display: flex;
-		align-items: center;
-		gap: 15px;
-		margin: 10px 0 0 0 !important;
-
-		* {
-			margin: 0 !important;
-		}
-	}
-
-	.name {
-		font-size: 14px;
-		font-weight: 700;
-		line-height: 120%;
-		margin: 15px 0 0 0 !important;
-	}
-
-	.biography {
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 120%;
-		margin: 8px 0 0 0 !important;
-	}
 }
 
 .ifbLoading {
@@ -309,7 +282,7 @@ $secondaryColor: #8344c5;
 		position: relative;
 
 		// Animation
-		animation: galleryAnimate 2.8s linear infinite forwards;
+		animation: msfbp-gallery-animate 2.8s linear infinite forwards;
 		background: #f6f7f8;
 		background: linear-gradient(to right, #eee 2%, #ddd 18%, #eee 33%);
 		background-size: 1820px;
@@ -394,7 +367,7 @@ $secondaryColor: #8344c5;
 	}
 }
 
-@keyframes galleryAnimate {
+@keyframes msfbp-gallery-animate {
 	0% {
 		background-position: -910px 0;
 	}

@@ -12,7 +12,7 @@ const Profile = ({ attributes, user }) => {
 	const link = `https://www.instagram.com/${username}`;
 	const fallback = profileImg && !isOldDefault(profileImg) ? profileImg : PLACEHOLDER;
 
-	return isProfile && <div className='ifbProfile'>
+	return isProfile && <div className='ifbProfile msfbp-instagram-profile'>
 		<a className='profileImg' href={link} target='_blank' rel='noreferrer'>
 			<img src={profile_picture_url || fallback} alt={username} />
 		</a>

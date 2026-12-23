@@ -14,7 +14,7 @@
 ( function () {
 	'use strict';
 
-	var l10n = window.bpfeedL10n || {};
+	var l10n = window.msfbpPinterestL10n || {};
 	var API_BASE = 'https://api.pinterest.com/v3/pidgets/boards/';
 	var IMAGE_HOST = /^https:\/\/i\.pinimg\.com\//;
 

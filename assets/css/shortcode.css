@@ -1,10 +1,10 @@
-.bsbFrontShortcode {
+.msfbp-shortcode-copy {
     position: relative;
     display: inline-block;
     margin: 0 auto;
 }
 
-.bsbFrontShortcode input {
+.msfbp-shortcode-copy input {
     cursor: pointer;
     text-align: center;
     border: none;
@@ -15,7 +15,7 @@
     border-radius: 3px;
 }
 
-.bsbFrontShortcode .tooltip {
+.msfbp-shortcode-copy .msfbp-shortcode-tooltip {
     visibility: hidden;
     width: 140px;
     background-color: #555;
@@ -32,7 +32,7 @@
     transition: opacity 0.3s;
 }
 
-.bsbFrontShortcode .tooltip::after {
+.msfbp-shortcode-copy .msfbp-shortcode-tooltip::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -43,7 +43,7 @@
     border-color: #555 transparent transparent transparent;
 }
 
-.bsbFrontShortcode:hover .tooltip {
+.msfbp-shortcode-copy:hover .msfbp-shortcode-tooltip {
     visibility: visible;
     opacity: 1;
 }

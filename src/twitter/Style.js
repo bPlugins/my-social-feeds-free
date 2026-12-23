@@ -1,5 +1,5 @@
-import { getBorderCSS, getColorsCSS, getMultiShadowCSS, getTypoCSS, getBoxCSS } from '../../../bpl-tools/utils/getCSS';
-import { css, cssId, prop } from '../utils/css';
+import { getBorderCSS, getColorsCSS, getMultiShadowCSS, getTypoCSS } from '../../../bpl-tools/utils/getCSS';
+import { box, css, cssId, prop } from '../utils/css';
 
 const Style = ({ attributes, id }) => {
 	const { alignment, button, border, shadow } = attributes;
@@ -21,7 +21,7 @@ const Style = ({ attributes, id }) => {
 		}
 		${blockSl} .etfButton{
 		    ${getColorsCSS(colors)}
-			padding: ${getBoxCSS(padding)};
+			${prop('padding', box(padding))}
 			
 		}
 		${blockSl} .etfButton svg{

@@ -284,7 +284,7 @@ class MSFBP_TikTok_API {
             $response = wp_remote_get(
                 add_query_arg(['fields' => $this->user_info_fields], $this->user_info_endpoint),
                 [
-                    'timeout' => 20,
+                    'timeout' => 10,
                     'headers' => [
                         'Authorization' => "Bearer {$token}",
                         'Content-Type'  => 'application/json',
@@ -293,6 +293,8 @@ class MSFBP_TikTok_API {
             );
 
             if ( is_wp_error($response) ) {
+                // Cached briefly, so an unreachable TikTok is not called on every page view.
+                set_transient("msfbp_tiktok_user_{$account_id}", [], self::ERROR_CACHE);
                 wp_send_json_error(['message' => $response->get_error_message()]);
             }
 
@@ -333,7 +335,7 @@ class MSFBP_TikTok_API {
             $response = wp_remote_post(
                 add_query_arg(['fields' => $this->video_list_fields], $this->video_list_endpoint),
                 [
-                    'timeout' => 20,
+                    'timeout' => 10,
                     'headers' => [
                         'Authorization' => "Bearer {$token}",
                         'Content-Type'  => 'application/json',
@@ -343,6 +345,7 @@ class MSFBP_TikTok_API {
             );
 
             if ( is_wp_error($response) ) {
+                set_transient($videos_key, [], self::ERROR_CACHE);
                 wp_send_json_error(['message' => $response->get_error_message()]);
             }
 

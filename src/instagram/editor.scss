@@ -33,14 +33,6 @@ $secondaryColor: #8344c5;
 		}
 	}
 
-	.ifbConnect {
-		text-align: center;
-	}
-
-	.ifbConnectBtn {
-		background: #dd2a7b;
-	}
-
 	.ifbCacheTimeRow {
 		.components-number-control {
 			width: 30%;
@@ -94,13 +86,13 @@ $secondaryColor: #8344c5;
 	display: inline-block;
 
 	// Animation
-	animation: userAnimate 2.8s linear infinite forwards;
+	animation: msfbp-user-animate 2.8s linear infinite forwards;
 	background: #f6f7f8;
 	background: linear-gradient(to right, #eee 2%, #ddd 18%, #eee 33%);
 	background-size: 280px;
 }
 
-@keyframes userAnimate {
+@keyframes msfbp-user-animate {
 	0% {
 		background-position: -280px 0;
 	}
@@ -109,5 +101,4 @@ $secondaryColor: #8344c5;
 		background-position: 280px 0;
 	}
 }
-
 

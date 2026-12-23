@@ -3,12 +3,15 @@ import { sanitizeCSSValue } from '../../../bpl-tools/utils/common';
 // For the blocks' <style>: saved attributes are never changed, a value that is not plain CSS is only left out.
 export const css = (value, fallback = '') => sanitizeCSSValue(value) || fallback;
 
-// A box (padding) saved as an object of sides or as a string, each side checked
+// A box (padding) saved as a string or as top/right/bottom/left sides; a missing or invalid side is 0
 export const box = value => {
 	if ('string' === typeof value) return css(value);
-	if (!value || 'object' !== typeof value) return '';
+	if (!value || 'object' !== typeof value || Array.isArray(value)) return '';
 
-	return Object.values(value).map(side => css(side)).filter(Boolean).join(' ');
+	const sides = ['top', 'right', 'bottom', 'left'];
+	if (sides.every(side => !value[side])) return '';
+
+	return sides.map(side => css(value[side], '0')).join(' ');
 };
 
 // An element id for a selector: letters, digits, - and _ only

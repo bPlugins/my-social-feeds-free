@@ -86,11 +86,14 @@ class MSFBP_Custom_Post{
     }
 	
     public function displayContent( $post ){
-        $blocks = parse_blocks( $post->post_content );
-        if ( empty( $blocks ) ) {
-            return '';
+        // Only a feed block is printed, whatever else the post holds.
+        $feedBlocks = [ 'msfbp/my-social-feeds', 'bpifb/my-social-feeds', 'ttp/tiktok-player', 'bpf/b-pinterest-feed', 'etf/twitter-feed' ];
+        foreach ( parse_blocks( $post->post_content ) as $block ) {
+            if ( in_array( $block['blockName'] ?? '', $feedBlocks, true ) ) {
+                return render_block( $block );
+            }
         }
-        return render_block( $blocks[0] );
+        return '';
     }
 
 	function manageLPBPostsColumns( $defaults ) {
@@ -104,10 +107,8 @@ class MSFBP_Custom_Post{
 		if ( 'shortcode' === $column_name ) {
 			$post_ID = absint( $post_ID );
 			printf(
-				'<div class="bsbFrontShortcode" id="%1$s"><input value="%2$s" onclick="%3$s" readonly><span class="tooltip">%4$s</span></div>',
-				esc_attr( 'bsbFrontShortcode-' . $post_ID ),
+				'<div class="msfbp-shortcode-copy"><input value="%1$s" readonly><span class="msfbp-shortcode-tooltip">%2$s</span></div>',
 				esc_attr( '[msfbp-social-feeds id=' . $post_ID . ']' ),
-				esc_attr( 'bsbHandleShortcode(' . $post_ID . ')' ),
 				esc_html__( 'Copy To Clipboard', 'my-social-feeds' )
 			);
 		}

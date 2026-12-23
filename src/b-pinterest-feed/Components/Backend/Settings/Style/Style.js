@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { __ } from "@wordpress/i18n";
 import { PanelBody, PanelRow, ToggleControl, __experimentalBoxControl as BoxControl } from "@wordpress/components";
-import { Background, ColorControl, ColorsControl, Label, Typography } from '../../../../../../../bpl-tools/Components';
+import { Background, ColorControl, Label, Typography } from '../../../../../../../bpl-tools/Components';
+import ColorsControl from '../../../../../utils/ColorsControl';
 import { BDevice, BorderControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { produce } from 'immer';
 

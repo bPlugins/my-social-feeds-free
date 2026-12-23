@@ -5,7 +5,8 @@ import { PanelBody, TabPanel, TextControl, SelectControl, __experimentalUnitCont
 import { produce } from 'immer';
 
 // Settings Components
-import { Label, ColorsControl, Typography, ShadowControl } from '../../../bpl-tools/Components';
+import { Label, Typography, ShadowControl } from '../../../bpl-tools/Components';
+import ColorsControl from '../utils/ColorsControl';
 import { BorderControl } from '../../../bpl-tools/Components/Deprecated';
 
 import { tabController } from '../../../bpl-tools/utils/functions';
@@ -46,7 +47,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 
 					{currentPostType == "easy-twitter-feeds" && <div className='etfFrontShortcode' >
 						<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'my-social-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
-						<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'my-social-feeds')}</span>
+						<span className='msfbp-tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'my-social-feeds')}</span>
 					</div>}
 				</>
 
@@ -125,7 +126,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		</InspectorControls>
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Twitter Alignment')} alignmentControls={[
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Twitter Alignment', 'my-social-feeds')} alignmentControls={[
 				{ title: __('Twitter in left', 'my-social-feeds'), align: 'left', icon: 'align-left' },
 				{ title: __('Twitter in center', 'my-social-feeds'), align: 'center', icon: 'align-center' },
 				{ title: __('Twitter in right', 'my-social-feeds'), align: 'right', icon: 'align-right' }

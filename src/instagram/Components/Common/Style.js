@@ -6,14 +6,14 @@ const Style = ({ attributes, clientId }) => {
 	const { photoSize = '55px', userNameColor = '#4527a4' } = profileInfo || {};
 
 	const feedSl = `#ifbInstagramFeed-${cssId(clientId)} .ifbInstagramFeed`;
-	const galleryItemSl = `${feedSl} .galleryItem`;
-	const profileSl = `${feedSl} .ifbProfile`;
+	const galleryItemSl = `${feedSl} .msfbp-gallery-item`;
+	const profileSl = `${feedSl} .msfbp-instagram-profile`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS(`${galleryItemSl} .caption p`, captionTypo)?.styles}
+		${getTypoCSS(`${galleryItemSl} .msfbp-caption p`, captionTypo)?.styles}
 
-		${getTypoCSS(`${feedSl} .loadMoreBtn`, loadMoreBtnTypo)?.styles}
+		${getTypoCSS(`${feedSl} .msfbp-load-more`, loadMoreBtnTypo)?.styles}
 
 		${feedSl}{
 			${getBackgroundCSS(background)}
@@ -40,20 +40,20 @@ const Style = ({ attributes, clientId }) => {
 			${getColorsCSS(followBtnHovColors || { color: '#fff', bg: '#8344c5' })}
 		}
 
-		${feedSl} .loadMoreBtn{
+		${feedSl} .msfbp-load-more{
 			${getColorsCSS(loadMoreBtnColors || { color: '#fff', bg: '#4527a4' })}
 		}
-		${feedSl} .loadMoreBtn:hover{
+		${feedSl} .msfbp-load-more:hover{
 			${getColorsCSS(loadMoreBtnHovColors || { color: '#fff', bg: '#8344c5' })}
 		}
 
-		${feedSl} .ifbGallery{
+		${feedSl} .msfbp-instagram-gallery{
 			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 		}
-		${galleryItemSl} figure .caption{
+		${galleryItemSl} figure .msfbp-caption{
 			${getBackgroundCSS(captionBG)}
 		}
-		${galleryItemSl} .caption p{
+		${galleryItemSl} .msfbp-caption p{
 			${prop('color', css(captionColor))}
 		}
 		`.replace(/\s+/g, ' ')

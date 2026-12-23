@@ -269,15 +269,6 @@
             }
         }
 
-        .ttpSecure {
-            margin-top: 30px;
-            padding-top: 18px;
-
-            font-size: 14px;
-            color: #64748b;
-            border-top: 1px solid rgba(100, 116, 139, 0.18);
-        }
-
         /* ===============================
      Mobile responsive
      =============================== */
@@ -307,23 +298,7 @@
     }
 }
 
-.msfHelpLine {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    a {
-        font-size: 14px;
-        text-decoration: none;
-        padding: 3px 11px;
-        margin-bottom: 5px;
-        border-radius: 5px;
-        background: #226df5;
-        color: #fff;
-    }
-}
-
-.clipBtnWrapper {
+.msfbp-clip-wrapper {
     max-width: 620px;
     margin: 0 auto 15px;
     text-align: center;

@@ -41,7 +41,7 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 		wp_register_script( self::HANDLE, $url . 'js/feed.js', [], MSFBP_VERSION, true );
 		wp_localize_script(
 			self::HANDLE,
-			'bpfeedL10n',
+			'msfbpPinterestL10n',
 			[
 				'loadError' => __( 'This Pinterest board could not be loaded. Check the user name and the board name.', 'my-social-feeds' ),
 				'empty'     => __( 'This Pinterest board has no pins yet.', 'my-social-feeds' ),

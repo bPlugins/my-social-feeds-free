@@ -1,7 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
 import Profile from './components/Profile';
-import getTimeFromString from '../../utils/getTimeFromString';
 import { contentPreloader } from '../../utils/icons';
 import Default from './components/layout/Default';
 import { bindLightbox } from '../../../utils/lightbox';
@@ -12,7 +11,7 @@ const Feeds = (props) => {
 	// Authorization (the account picker) comes from the editor only, so the page's script does not load the editor's components.
 	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes, Authorization } = props;
 
-	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, shareBtn, isBio, isBtn, loadMoreBtn, clearCache, videoCacheT, profileCacheT } = attributes;
+	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, shareBtn, isBio, isBtn, loadMoreBtn, clearCache } = attributes;
 
 	const [videos, setVideos] = useState([]);
 	const [userInfo, setUserInfo] = useState({});
@@ -72,7 +71,7 @@ const Feeds = (props) => {
 		const newCursor = cursor ? `&cursor=${cursor}` : '';
 
 		fetch(
-			`${ajaxUrl()}?action=msfbp_tiktok_videos&nonce=${nonce('video')}&account_id=${effectiveAccountId}&device=${device}&max_count=${count}${newCursor}&key=${elId}&profileCacheTime=${getTimeFromString(profileCacheT)}&videoCacheTime=${getTimeFromString(videoCacheT)}`
+			`${ajaxUrl()}?action=msfbp_tiktok_videos&nonce=${nonce('video')}&account_id=${effectiveAccountId}&device=${device}&max_count=${count}${newCursor}`
 		)
 			.then(res => res.json())
 			.then(res => {
@@ -161,7 +160,7 @@ const Feeds = (props) => {
 						</div>
 					)}
 
-					<div className={`ttpfeedItemArea default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+					<div className={`ttpfeedItemArea msfbp-tiktok-items default msfbp-default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
 						<Default {...dataProps} />
 					</div>
 

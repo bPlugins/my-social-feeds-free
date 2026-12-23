@@ -475,7 +475,7 @@ $bg-light: #f3f4f6;
         padding: 20px;
         border-radius: 6px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        animation: igModalFadeIn 0.2s ease-out;
+        animation: msfbp-modal-fade-in 0.2s ease-out;
 
         h3 {
             margin: 0 0 8px;
@@ -527,7 +527,7 @@ $bg-light: #f3f4f6;
 }
 
 /* Animation */
-@keyframes igModalFadeIn {
+@keyframes msfbp-modal-fade-in {
     from {
         opacity: 0;
         transform: translateY(10px);
@@ -681,7 +681,7 @@ $bg-light: #f3f4f6;
     align-items: center;
     justify-content: center;
     z-index: 9999;
-    animation: fadeIn 0.2s ease-out;
+    animation: msfbp-fade-in 0.2s ease-out;
 }
 
 .ig-modal {
@@ -691,7 +691,7 @@ $bg-light: #f3f4f6;
     border-radius: 8px;
     padding: 22px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    animation: scaleIn 0.2s ease-out;
+    animation: msfbp-scale-in 0.2s ease-out;
 
     h3 {
         margin: 0 0 10px;
@@ -751,7 +751,7 @@ $bg-light: #f3f4f6;
    ANIMATIONS
    =============================== */
 
-@keyframes fadeIn {
+@keyframes msfbp-fade-in {
     from {
         opacity: 0;
     }
@@ -761,7 +761,7 @@ $bg-light: #f3f4f6;
     }
 }
 
-@keyframes scaleIn {
+@keyframes msfbp-scale-in {
     from {
         transform: scale(0.95);
         opacity: 0;

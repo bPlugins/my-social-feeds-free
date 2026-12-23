@@ -52,7 +52,7 @@ const Edit = (props) => {
 
 	return (
 		<>
-			<Settings attributes={attributes} elId={id} setAttributes={setAttributes} clientId={clientId} accounts={accounts} />
+			<Settings attributes={attributes} setAttributes={setAttributes} clientId={clientId} accounts={accounts} />
 
 			<div {...useBlockProps()} id={id}>
 				{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}

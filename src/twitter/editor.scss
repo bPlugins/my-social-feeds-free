@@ -1,20 +1,5 @@
 $primaryColor: #4527a4;
 
-.etfInspectorInfo {
-	padding: 6px;
-
-	a {
-		text-decoration: none;
-		font-weight: bold;
-	}
-
-
-}
-
-small {
-	font-size: 9px;
-}
-
 .wp-block-etf-twitter-feed {
 	.etfTwitterFeed {
 		.twitter_iframe {
@@ -30,7 +15,6 @@ small {
 				z-index: 9999;
 			}
 		}
-
 
 	}
 }
@@ -51,9 +35,7 @@ small {
 		border-radius: 3px;
 	}
 
-
-
-	.tooltip {
+	.msfbp-tooltip {
 		visibility: hidden;
 		width: 140px;
 		background-color: $primaryColor;
@@ -81,7 +63,7 @@ small {
 		}
 	}
 
-	&:hover .tooltip {
+	&:hover .msfbp-tooltip {
 		visibility: visible;
 		opacity: 1;
 	}

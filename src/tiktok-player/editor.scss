@@ -1,19 +1,14 @@
 $primaryColor: #4527a4;
 
-span {
-    text-transform: capitalize;
-    font-size: 14px;
-    font-weight: 400;
-}
-
-
-label {
-    text-transform: capitalize;
-    font-size: 14px;
-    font-weight: 400;
-}
-
+// Only inside this block's own sidebar tabs.
 .ttpTabPanel {
+    span,
+    label {
+        text-transform: capitalize;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
     .sharePanelBody {
         .components-toggle-control {
             margin-top: 15px;
@@ -66,31 +61,6 @@ label {
                     color: $primaryColor;
                 }
             }
-        }
-    }
-}
-
-
-.ttpProFeature {
-    h3 {
-        font-size: 16px;
-        font-weight: 500;
-    }
-
-    a {
-        text-decoration: none;
-        font-size: 16px;
-        font-weight: 400;
-        color: #fff;
-        background-color: #4527a4;
-        padding: 7px 10px;
-        border-radius: 3px;
-        display: inline-block;
-        margin-top: 5px;
-        line-height: normal;
-
-        &:hover {
-            color: #fff;
         }
     }
 }

@@ -51,7 +51,7 @@ https://www.youtube.com/watch?v=9zLjvdAV60A
 ### Pinterest Pins
 - Show/Hide Profile, Pins, Image, Name, About, Follower Count, Pin Count, Follow Button.
 - Aspect ratio selection: 16:9, 4:3, 1:1, 3:4, 9:16.
-- Adjustable columns, column gap and row gap for each device.
+- Columns for each device, column gap and row gap.
 - Lightbox buttons: Info Bar, Zoom In, Zoom Out, Slide Show, Thumbs, Close (show/hide).
 - Profile background; image overlay, overlay color, transform and border.
 - Name, About, Count and Button typography and colors; button border.
@@ -82,7 +82,7 @@ https://www.youtube.com/watch?v=9zLjvdAV60A
 
 ### Twitter (Pro)
 - Post, Video and Hashtag feed types.
-- Timeline header, footer and language.
+- Twitter block: timeline header, footer and language.
 - X icon for the buttons.
 
 == How to Use ==
@@ -153,6 +153,8 @@ https://wordpress.org/support/plugin/my-social-feeds/
 = 1.0.10 - 22 December, 2026 =
 * Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.
 * Security: The Instagram cache request checks a nonce, Instagram tokens are sent in the request body instead of the address, and TikTok tokens no longer stay in the address bar after connecting an account.
+* Security: The feed shortcode prints only the feed block of a feed post, whatever else the post holds.
+* Security: The Twitter button padding and the TikTok icon colour are checked like the other style values, and the colour controls in the editor show only valid colours.
 * Changed: The free version has no Pro features: Pro-only layouts and options were removed from the blocks, and old [pinterest id] feeds saved as masonry, carousel or justified show as a grid. Saved settings are kept.
 * Changed: The block settings show one "More options in My Social Feeds Pro" link instead of Pro panels.
 * Changed: My Social Feeds no longer deactivates Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest. While one of them is active, its block is used and a notice explains how to switch.
@@ -162,6 +164,10 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Fixed: TikTok loads a video's player only when it is opened, old TikTok blocks without a chosen account show the first account to visitors, opening the editor no longer clears the TikTok cache, and a failing token renewal is retried every 15 minutes instead of on every page.
 * Fixed: Broken documentation, review and demo links, and the TikTok block icon.
 * Fixed: Pages with a TikTok or Pinterest feed no longer load the block editor's components and their CSS, and the blocks' CSS no longer styles anything outside them.
+* Fixed: A failed Instagram or TikTok request is cached for a few minutes, so an unreachable service is not called on every page view.
+* Fixed: The blocks' editor CSS no longer changes the editor itself or other blocks.
+* Changed: The feeds' HTML has new msfbp- class names. The old class names are still printed in this version, so custom CSS keeps working; switch it to the new names, as the old ones will be removed in a later version.
+* Changed: All texts, including the shared controls, use the my-social-feeds text domain, so the whole plugin can be translated.
 * Added: A "Clear feed cache" button on the Instagram accounts page.
 * Changed: Requires PHP 7.4. Tested up to WordPress 7.2.
 
@@ -174,7 +180,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Update: Swiper 14.5.0, React Router 7.18.8, react-responsive-masonry 2.9.1, immer 11.2.15, Justified Gallery 3.8.1, Freemius Lite 2.3.2 and bpl-tools 3.1.2.
 * Fixed: The Settings link on the Plugins page and the Instagram "Create an account" link open the account settings page.
 * Fixed: The TikTok accounts page no longer stays on "Loading..." when the request fails, and saving or deleting an Instagram token shows an error when it fails.
-* Fixed: The row and column gaps of the Pinterest masonry layout.
+* Fixed: The row and column gaps of the Pinterest masonry layout (masonry is a Pro layout since 1.0.10).
 * Removed: Unused files, libraries and debug output.
 * Added: Build-from-source instructions in this readme.
 

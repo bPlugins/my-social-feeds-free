@@ -234,7 +234,7 @@ export const productInfo = {
                     "title": "Twitter: timeline, Follow button and Tweet button"
                 },
                 {
-                    "title": "Twitter: button size, typography, colors and padding"
+                    "title": "Twitter: button icon size, typography, colors and padding"
                 }
             ]
         },
@@ -298,7 +298,7 @@ export const productInfo = {
                     "title": "Twitter: timeline, Follow button and Tweet button"
                 },
                 {
-                    "title": "Twitter: button size, typography, colors and padding"
+                    "title": "Twitter: button icon size, typography, colors and padding"
                 },
                 {
                     "title": "Instagram: posts in a popup, with its own profile photo size"
@@ -331,7 +331,7 @@ export const productInfo = {
                     "title": "Twitter: post, video and hashtag feed types"
                 },
                 {
-                    "title": "Twitter: timeline header, footer and language"
+                    "title": "Twitter block: timeline header, footer and language"
                 },
                 {
                     "title": "Twitter: X icon for the buttons"
@@ -472,6 +472,8 @@ export const welcomeInfo = (adminUrl) => ({
             list: [
                 'Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.',
                 'Security: The Instagram cache request checks a nonce, Instagram tokens are sent in the request body instead of the address, and TikTok tokens no longer stay in the address bar after connecting an account.',
+                'Security: The feed shortcode prints only the feed block of a feed post, whatever else the post holds.',
+                'Security: The Twitter button padding and the TikTok icon colour are checked like the other style values, and the colour controls in the editor show only valid colours.',
                 'Changed: The free version has no Pro features: Pro-only layouts and options were removed from the blocks, and old [pinterest id] feeds saved as masonry, carousel or justified show as a grid. Saved settings are kept.',
                 'Changed: The block settings show one "More options in My Social Feeds Pro" link instead of Pro panels.',
                 'Changed: My Social Feeds no longer deactivates Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest. While one of them is active, its block is used and a notice explains how to switch.',
@@ -481,6 +483,10 @@ export const welcomeInfo = (adminUrl) => ({
                 'Fixed: TikTok loads a video\'s player only when it is opened, old TikTok blocks without a chosen account show the first account to visitors, opening the editor no longer clears the TikTok cache, and a failing token renewal is retried every 15 minutes instead of on every page.',
                 'Fixed: Broken documentation, review and demo links, and the TikTok block icon.',
                 'Fixed: Pages with a TikTok or Pinterest feed no longer load the block editor\'s components and their CSS, and the blocks\' CSS no longer styles anything outside them.',
+                'Fixed: A failed Instagram or TikTok request is cached for a few minutes, so an unreachable service is not called on every page view.',
+                'Fixed: The blocks\' editor CSS no longer changes the editor itself or other blocks.',
+                'Changed: The feeds\' HTML has new msfbp- class names. The old class names are still printed in this version, so custom CSS keeps working; switch it to the new names, as the old ones will be removed in a later version.',
+                'Changed: All texts, including the shared controls, use the my-social-feeds text domain, so the whole plugin can be translated.',
                 'Added: A "Clear feed cache" button on the Instagram accounts page.',
                 'Changed: Requires PHP 7.4. Tested up to WordPress 7.2.'
             ]

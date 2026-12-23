@@ -182,9 +182,10 @@ class MSFBP_Instagram{
 		// Check if transient data exists
 		$transientData = get_transient( $key );
 	
-		if ( !empty( $transientData ) && empty( $transientData['error'] ) ) {
+		// A cached error counts as a hit too, so a broken account is not retried on every request.
+		if ( is_array( $transientData ) && ! empty( $transientData ) ) {
 			$response = [
-				'success' => true,
+				'success' => empty( $transientData['error'] ),
 				'data'    => $transientData,
 			];
 		} else {
@@ -202,13 +203,13 @@ class MSFBP_Instagram{
 
 				// Retrieve user data
 				$userURL = $this->getUserURL( $access_token, $user_id, $connectType );
-				$userRes = wp_remote_get( $userURL );
+				$userRes = wp_remote_get( $userURL, [ 'timeout' => 10 ] );
 				$user = json_decode( wp_remote_retrieve_body( $userRes ), true );
 				$user['connectType'] = $connectType;
 				
 				// Retrieve media data
 				$userDataURL = $this->getMediaURL( $access_token, $user_id, $connectType );
-				$userDataRes = wp_remote_get( $userDataURL );
+				$userDataRes = wp_remote_get( $userDataURL, [ 'timeout' => 10 ] );
 				$userData = json_decode( wp_remote_retrieve_body( $userDataRes ), true );
 
 				// Fetch comment count and like count for each media item
@@ -234,8 +235,9 @@ class MSFBP_Instagram{
 						'media' => $userData['data'] ?? [],
 						'page' => $userData['paging']['cursors'] ?? []
 					];
-				}else if( ! empty( $user['error'] ) ){
-					$error = $user['error']['message'] ?? 'Unknown error';
+				}else{
+					// Also when the request itself failed (no answer), so the error is cached.
+					$error = $user['error']['message'] ?? 'Could not load the Instagram account.';
 				}
 			}
 
@@ -243,8 +245,8 @@ class MSFBP_Instagram{
 				return !empty($value);
 			});
 	
-			// Store the Instagram Data in the transient
-			set_transient( $key, $instagramData, $cacheTime );
+			// An error is kept for 10 minutes, so a broken account is retried at most that often.
+			set_transient( $key, $instagramData, $error ? 10 * MINUTE_IN_SECONDS : $cacheTime );
 	
 			$response = [
 				'success' => $error ? false : true,

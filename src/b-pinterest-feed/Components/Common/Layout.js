@@ -72,7 +72,7 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
   return <div className='mainLayout'>
     {isProfile && <Profile attributes={attributes} pins={pins} />}
 
-    {isPins && <div className={`layout default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+    {isPins && <div className={`layout msfbp-layout default msfbp-default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
       <Default pins={pins} elId={elId} />
     </div>}
   </div>

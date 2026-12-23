@@ -16,8 +16,7 @@
   "textdomain": "my-social-feeds",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "blockType": {
       "type": "string",
