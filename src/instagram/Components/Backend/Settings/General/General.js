@@ -36,17 +36,6 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
 
         <PanelBody className='bPlPanelBody' title={__('Instagram Settings', 'my-social-feeds')}>
 
-            {/* {!allAccLoading && allAccounts?.length ? <div className='ifbAccounts'>
-                {allAccounts?.map((account, index) => {
-                    const { user_id, connectType = 'personal' } = account;
-
-                    return <div className='ifbProfileNameWrap' key={index}>
-                        {user_id && <CheckboxControl checked={hasIdInAccounts(accounts, user_id)} onChange={(val) => setAttributes({ accounts: val ? [...accounts, { user_id, connectType }] : accounts.filter(a => a.user_id !== user_id) })} />}
-
-                        <ProfileName account={account} />
-                    </div>
-                })}
-            </div> : null} */}
             {/* <div className='msfHelpLine'>
 
                 <Label className='mb5'>{__('Access Token:', 'my-social-feeds')}</Label>
@@ -56,10 +45,10 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
 
             <SelectControl label={__('Choose Account:', 'my-social-feeds')} options={[{ label: "Select Account", value: '' }, ...tokens]} value={accessToken[0]} onChange={val => setAttributes({ accessToken: [val] })} />
 
-            <p className="ig-help-text">{__('Select an account or create multiple accounts from Instagram Settings.', 'my-social-feeds')} <a href={redirect} target="_blank" rel="noreferrer" > {__('Create an account', 'my-social-feeds')} </a> </p>
+            <p className="msfbp-ig-help-text">{__('Select an account or create multiple accounts from Instagram Settings.', 'my-social-feeds')} <a href={redirect} target="_blank" rel="noreferrer" > {__('Create an account', 'my-social-feeds')} </a> </p>
 
 
-            <PanelRow className='ifbCacheTimeRow mt20'>
+            <PanelRow className='msfbp-cache-time-row mt20'>
                 <Label className=''>{__('Cache Time:', 'my-social-feeds')}</Label>
                 <NumberControl value={cacheTime} onChange={val => { setAttributes({ cacheTime: parseInt(val) }); remLocal(`ifbData-${cId}`); }} />
                 <SelectControl value={cacheTimePeriod} onChange={val => { setAttributes({ cacheTimePeriod: val }); remLocal(`ifbData-${cId}`); }} options={timePeriods} />

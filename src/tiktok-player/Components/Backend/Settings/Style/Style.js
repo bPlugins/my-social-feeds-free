@@ -50,9 +50,9 @@ const Style = ({ attributes, setAttributes }) => {
                 </PanelBody>}
 
             {isShareBtn &&
-                <PanelBody className='bPlPanelBody sharePanelBody' title={__('Share Button', 'my-social-feeds')} initialOpen={false}>
+                <PanelBody className='bPlPanelBody msfbp-share-panel-body' title={__('Share Button', 'my-social-feeds')} initialOpen={false}>
 
-                    <TextControl label={__('Text', 'my-social-feeds')} className='mt15 shareBtn' value={shareBtn} onChange={(val) => setAttributes({ shareBtn: val })} />
+                    <TextControl label={__('Text', 'my-social-feeds')} className='mt15 msfbp-share-btn' value={shareBtn} onChange={(val) => setAttributes({ shareBtn: val })} />
 
                     <Typography className='mt20 mb20' label={__('Typography:', 'my-social-feeds')} value={shareBtnTypo} onChange={val => setAttributes({ shareBtnTypo: val })} defaults={{ fontSize: 12 }} produce={produce} />
 
@@ -81,7 +81,7 @@ const Style = ({ attributes, setAttributes }) => {
                 }
         </>}
 
-        {isVideos && <PanelBody className='bPlPanelBody sharePanelBody' title={__('Gallery', 'my-social-feeds')} initialOpen={false}>
+        {isVideos && <PanelBody className='bPlPanelBody msfbp-share-panel-body' title={__('Gallery', 'my-social-feeds')} initialOpen={false}>
             <ColorsControl label={__('Colors', 'my-social-feeds')} value={layoutColors} onChange={(val) => {
                 setAttributes({ layoutColors: val })
             }} />
@@ -89,8 +89,8 @@ const Style = ({ attributes, setAttributes }) => {
 
         {/* profile Condition End */}
         {isVideos && <>
-            <PanelBody className='bPlPanelBody sharePanelBody' title={__('Load More', 'my-social-feeds')} initialOpen={false}>
-                <TextControl label={__('Text', 'my-social-feeds')} className='mt15 shareBtn' value={loadMoreBtn} onChange={(val) => setAttributes({ loadMoreBtn: val })} />
+            <PanelBody className='bPlPanelBody msfbp-share-panel-body' title={__('Load More', 'my-social-feeds')} initialOpen={false}>
+                <TextControl label={__('Text', 'my-social-feeds')} className='mt15 msfbp-share-btn' value={loadMoreBtn} onChange={(val) => setAttributes({ loadMoreBtn: val })} />
             </PanelBody>
 
             <PanelBody className='bPlPanelBody' title={__('Overly', 'my-social-feeds')} initialOpen={false}>

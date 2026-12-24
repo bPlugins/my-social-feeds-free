@@ -4,12 +4,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
     $msfbp_class_name  = isset( $attributes['className'] ) ? $attributes['className'] : '';
     $msfbp_align       = isset( $attributes['align'] ) ? $attributes['align'] : '';
-    $msfbp_id          = wp_unique_id( 'ttpTiktok-' );
+    $msfbp_id          = wp_unique_id( 'msfbp-tiktok-' );
     $msfbp_block_class = trim( 'wp-block-ttp-tiktok-player ' . $msfbp_class_name . ( $msfbp_align ? ' align' . $msfbp_align : '' ) );
 
+    // The page gets only the attributes the front end reads; Pro-only settings saved in the block stay in the post.
+    $msfbp_attributes = array_intersect_key( $attributes, array_flip( [
+		'align', 'selectedAccountId', 'videosLists', 'isProfile', 'isVideos', 'isBtn', 'profilebgColor',
+		'profileAlignment', 'profilePadding', 'displayNameColor', 'nameTypo', 'btnPadding', 'shareBtnTypo',
+		'sharebtnColors', 'sharebtnHoverColors', 'countNumColor', 'TextColor', 'InfoTypo', 'videoCoverImage',
+		'bioColor', 'bioTypo', 'isLike', 'isComment', 'isView', 'isProfileImg', 'isDisplayName', 'shareBtn',
+		'isShareBtn', 'isFollowing', 'isFollowers', 'isTotalLike', 'isBio', 'layoutColors', 'loadMoreBtnColors',
+		'loadMoreBtn', 'loadMoreBtnHoverColors', 'overlyColor', 'overlyIconColor', 'overlyIcon', 'btnTypo',
+		'viewLoadBtnPadding', 'columns', 'columnGap', 'rowGap',
+    ] ) );
     // Blocks saved before accounts could be chosen have no selectedAccountId: they show the first connected account.
     // Visitors cannot ask for the account list (admins only), so it is set here.
-    $msfbp_attributes = $attributes;
     if ( empty( $msfbp_attributes['selectedAccountId'] ) && class_exists( 'MSFBP_TikTok_API' ) ) {
         $msfbp_attributes['selectedAccountId'] = MSFBP_TikTok_API::first_account_id();
     }

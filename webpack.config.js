@@ -4,6 +4,8 @@ const TerserPlugin = require('terser-webpack-plugin');
 const path = require('path');
 const EditorCss = require('./bin/editor-css');
 
+const SHARED = ['immer', '@dnd-kit/core', '@dnd-kit/sortable', '@dnd-kit/utilities', '@dnd-kit/modifiers', 'react-ace', 'ace-builds', 'select-pure'];
+
 // bpl-tools' translatable strings get this plugin's text domain (see bin/babel-text-domain.js).
 const rules = defaultConfig.module.rules.map(rule => {
 	const use = Array.isArray(rule.use) ? rule.use : [];
@@ -24,8 +26,9 @@ const plugins = defaultConfig.plugins.filter(p => {
 
 module.exports = {
 	...defaultConfig,
-	// One immer for the plugin and bpl-tools: this plugin's version, whatever bpl-tools' node_modules holds.
-	resolve: { ...defaultConfig.resolve, alias: { ...defaultConfig.resolve?.alias, immer: path.resolve(__dirname, 'node_modules/immer') } },
+	// The packages bpl-tools imports come from this plugin's node_modules, at the versions package-lock.json pins,
+	// whatever bpl-tools' own node_modules holds: the build is the same on every machine.
+	resolve: { ...defaultConfig.resolve, alias: { ...defaultConfig.resolve?.alias, ...Object.fromEntries(SHARED.map(pkg => [pkg, path.resolve(__dirname, 'node_modules', pkg)])) } },
 	module: { ...defaultConfig.module, rules },
 	entry: {
 		...defaultConfig.entry(),

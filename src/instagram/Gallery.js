@@ -3,7 +3,7 @@ import Item from './Components/Gallery/Item';
 const Gallery = ({ attributes, user, feeds, pageNumber }) => {
 	const { columns } = attributes;
 
-	return <div className={`ifbGallery msfbp-instagram-gallery columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+	return <div className={`msfbp-instagram-gallery msfbp-columns-${columns.desktop} msfbp-columns-tablet-${columns.tablet} msfbp-columns-mobile-${columns.mobile}`}>
 		<Items attributes={attributes} user={user} feeds={feeds} pageNumber={pageNumber} />
 	</div>;
 }

@@ -108,7 +108,7 @@ const Feeds = (props) => {
 
 	}, [effectiveAccountId, clearCache, videosLists]);
 
-	useEffect(() => bindLightbox(`ttp-dialog-${elId}`), [elId]);
+	useEffect(() => bindLightbox(`msfbp-tiktok-dialog-${elId}`), [elId]);
 
 	const handleLoadMore = () => {
 		fetchData(info.cursor);
@@ -144,7 +144,7 @@ const Feeds = (props) => {
 	const dataProps = { attributes, elId, userInfo, videos };
 
 	return (
-		<div className="ttptiktok">
+		<div className="msfbp-tiktok">
 
 			{/* PROFILE */}
 			{isProfile && (
@@ -155,19 +155,19 @@ const Feeds = (props) => {
 			{isVideos && (
 				<>
 					{videos.length === 0 && !loading && (
-						<div className="ttpEmptyVideo">
+						<div className="msfbp-empty-video">
 							<h3>{__('Videos Not Found', 'my-social-feeds')}</h3>
 						</div>
 					)}
 
-					<div className={`ttpfeedItemArea msfbp-tiktok-items default msfbp-default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+					<div className={`msfbp-tiktok-items msfbp-default msfbp-columns-${columns.desktop} msfbp-columns-tablet-${columns.tablet} msfbp-columns-mobile-${columns.mobile}`}>
 						<Default {...dataProps} />
 					</div>
 
 					{loading ? (
-						<div className="contentPreloader">{contentPreloader}</div>
+						<div className="msfbp-content-preloader">{contentPreloader}</div>
 					) : (
-						<div className="ttpHasMore">
+						<div className="msfbp-has-more">
 							{info.hasMore && isBtn?.loadMore && (
 								<button onClick={handleLoadMore}>{loadMoreBtn}</button>
 							)}

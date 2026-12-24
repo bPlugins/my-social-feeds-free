@@ -3,15 +3,15 @@
 import { __ } from '@wordpress/i18n';
 import { tiktokVerifyIcon } from '../../../utils/icons';
 const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, isFollowing, isFollowers, isTotalLike, isBio }) => {
-    return <div className="userProfileInfo ProfileCard">
-        <div className="profileInfo">
+    return <div className="msfbp-user-profile-info msfbp-profile-card">
+        <div className="msfbp-profile-info">
             {isProfileImg &&
-                <div className="profileImg">
+                <div className="msfbp-profile-img">
                     <img src={userInfo.avatar_url} alt="" />
                 </div>
             }
 
-            <div className="displayNameShare">
+            <div className="msfbp-display-name-share">
                 {isDisplayName &&
                     <a href={userInfo.profile_deep_link}>{userInfo.display_name}
                         {userInfo.is_verified && <>
@@ -21,11 +21,11 @@ const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, 
                     </a>
                 }
                 {isShareBtn &&
-                    <a className="ttpShareBtn" href={userInfo.profile_deep_link}>{shareBtn}</a>
+                    <a className="msfbp-tiktok-share-btn" href={userInfo.profile_deep_link}>{shareBtn}</a>
                 }
             </div>
         </div>
-        <div className="social_count">
+        <div className="msfbp-social-count">
             <ul>
                 {isFollowing &&
                     <li><span>{userInfo.following_count}</span>{__('Following', 'my-social-feeds')}</li>
@@ -40,7 +40,7 @@ const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, 
             </ul>
         </div>
         {isBio &&
-            <div className="user_bio">
+            <div className="msfbp-user-bio">
                 <p>
                     {userInfo.bio_description}
                 </p>

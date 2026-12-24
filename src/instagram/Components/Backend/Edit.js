@@ -65,7 +65,7 @@ const Edit = props => {
 	return <>
 		<Settings tokens={updatedData} attributes={attributes} setAttributes={setAttributes} clientId={clientId} setPageNumber={setPageNumber} />
 
-		<div {...blockProps} id={`ifbInstagramFeed-${clientId}`}>
+		<div {...blockProps} id={`msfbp-instagram-${clientId}`}>
 			{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 			<Style attributes={attributes} clientId={clientId} />
 

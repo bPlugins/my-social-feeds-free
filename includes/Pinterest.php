@@ -44,22 +44,28 @@ class MSFBP_Pinterest {
         }
 
         // Visitors may only have Pinterest asked about a board that a page of this site shows: render.php signs it.
-        $sig = isset( $_GET['sig'] ) ? sanitize_text_field( wp_unslash( $_GET['sig'] ) ) : '';
-        if ( ! $editor && ! hash_equals( self::boardSig( $userName, $boardName ), $sig ) ) {
+        $sig    = isset( $_GET['sig'] ) ? sanitize_text_field( wp_unslash( $_GET['sig'] ) ) : '';
+        $signed = hash_equals( self::boardSig( $userName, $boardName ), $sig );
+        if ( ! $editor && ! $signed ) {
             $good = get_transient( $last );
             is_array( $good ) ? wp_send_json( $good ) : wp_send_json_error( 403 );
         }
 
         $result = $this->get_pinterest_data( $url );
 
+        // Only a signed board is cached; an editor preview of any other board is fetched but leaves nothing behind.
         if ( $result['success'] ) {
-            set_transient( $last, $result, WEEK_IN_SECONDS );
+            if ( $signed ) {
+                set_transient( $last, $result, WEEK_IN_SECONDS );
+            }
         } else {
             // When Pinterest fails, the last good pins are shown instead of an error.
             $good   = get_transient( $last );
             $result = is_array( $good ) ? $good : $result;
         }
-        set_transient( $key, $result, ! empty( $result['success'] ) ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+        if ( $signed ) {
+            set_transient( $key, $result, ! empty( $result['success'] ) ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+        }
 
         wp_send_json( $result );
     }

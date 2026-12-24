@@ -45,7 +45,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 			{
 				type && <>
 
-					{currentPostType == "easy-twitter-feeds" && <div className='etfFrontShortcode' >
+					{currentPostType == "easy-twitter-feeds" && <div className='msfbp-twitter-shortcode' >
 						<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'my-social-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
 						<span className='msfbp-tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'my-social-feeds')}</span>
 					</div>}
@@ -81,7 +81,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 							</PanelBody>}
 
 
-							{'tweet' === type && <PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Tweet Button', 'my-social-feeds')}>
+							{'tweet' === type && <PanelBody className='bPlPanelBody msfbp-add-remove-items msfbp-edit-item' title={__('Tweet Button', 'my-social-feeds')}>
 								<Label className='mb5'>{__('Tweet Text:', 'my-social-feeds')}</Label>
 								<TextControl value={tweetText} onChange={val => updateObj('button', 'tweetText', val)} />
 

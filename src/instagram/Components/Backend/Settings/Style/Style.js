@@ -42,7 +42,8 @@ const Style = ({ attributes, setAttributes, updateObj }) => {
 
             <ColorsControl label={__('Hover Colors', 'my-social-feeds')} value={loadMoreBtnHovColors} onChange={val => setAttributes({ loadMoreBtnHovColors: val })} defaults={{ color: '#fff', bg: '#8344c5' }} />
 
-            <Typography label={__('Typography:', 'my-social-feeds')} value={loadMoreBtnTypo} onChange={val => setAttributes({ loadMoreBtnTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 15, mobile: 14 } }} produce={produce} />
+            {/* The empty default {} reaches the editor as [] through PHP; a key set on an array is lost, so the control gets an object. */}
+            <Typography label={__('Typography:', 'my-social-feeds')} value={Array.isArray(loadMoreBtnTypo) ? {} : loadMoreBtnTypo} onChange={val => setAttributes({ loadMoreBtnTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 15, mobile: 14 } }} produce={produce} />
         </PanelBody>}
 
         <PanelBody className='bPlPanelBody' title={__('Image', 'my-social-feeds')} initialOpen={false}>

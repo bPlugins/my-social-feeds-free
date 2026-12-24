@@ -20,37 +20,37 @@ const Edit = ({ clientId, currentPostId, CPTType }) => {
 
             {CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 
-            <div className='msfb-my-social-feeds'>
+            <div className='msfbp-my-social-feeds'>
 
                 <h2>Select Your Social Feed Block</h2>
                 <h3> Choose from the following social feed blocks to get started </h3>
 
-                <div className='items-list'>
-                    <div className='item instagram-feed' onClick={() => {
+                <div className='msfbp-items-list'>
+                    <div className='msfbp-item msfbp-choose-instagram' onClick={() => {
                         insertBlockType("bpifb/my-social-feeds");
                     }}>
                         <h3>{__('Instagram Feed', 'my-social-feeds')}</h3>
                         <p>{__('Display your Instagram posts and profile', 'my-social-feeds')}</p>
-                        <div className='icon'>{instagram("#e72c84")}</div>
+                        <div className='msfbp-icon'>{instagram("#e72c84")}</div>
                     </div>
-                    <div className='item tiktok-feed' onClick={() => { insertBlockType("ttp/tiktok-player"); }}>
+                    <div className='msfbp-item msfbp-choose-tiktok' onClick={() => { insertBlockType("ttp/tiktok-player"); }}>
                         <h3>{__('TikTok Player', 'my-social-feeds')}</h3>
                         <p>{__('Display your TikTok videos and profile', 'my-social-feeds')}</p>
-                        <div className='icon'>{tiktok("#e72c84")}</div>
+                        <div className='msfbp-icon'>{tiktok("#e72c84")}</div>
                     </div>
-                    <div className='item pinterest-feed' onClick={() => {
+                    <div className='msfbp-item msfbp-choose-pinterest' onClick={() => {
                         insertBlockType("bpf/b-pinterest-feed");
                     }}>
                         <h3>{__('Pinterest Feed', 'my-social-feeds')}</h3>
                         <p>{__('Display Pinterest pins and profile', 'my-social-feeds')}</p>
-                        <div className='icon'>{pinterest("#e72c84")}</div>
+                        <div className='msfbp-icon'>{pinterest("#e72c84")}</div>
                     </div>
-                    <div className='item twitter-feed' onClick={() => {
+                    <div className='msfbp-item msfbp-choose-twitter' onClick={() => {
                         insertBlockType("etf/twitter-feed");
                     }}>
                         <h3>{__('Twitter', 'my-social-feeds')}</h3>
                         <p>{__('Display a Twitter timeline, Follow button or Tweet button', 'my-social-feeds')}</p>
-                        <div className='icon'>{twitter("#e72c84")}</div>
+                        <div className='msfbp-icon'>{twitter("#e72c84")}</div>
                     </div>
                 </div>
             </div>

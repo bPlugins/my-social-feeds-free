@@ -39,14 +39,14 @@ const TikTokSettings = ({ onBack, fetchAccounts, loading, setLoading, accounts }
 
 
     return (
-        <div className="settingsPage ig-settings-wrapper">
+        <div className="msfbp-settings-page msfbp-ig-settings-wrapper">
             <BackBtn onBack={onBack} />
 
-            <div className="ig-settings-card">
-                <div className="ig-settings-header">
+            <div className="msfbp-ig-settings-card">
+                <div className="msfbp-ig-settings-header">
                     <h2>{__('TikTok Accounts', 'my-social-feeds')}</h2>
 
-                    {loading ? <span className="ig-badge">{__('Loading...', 'my-social-feeds')}</span> : <button className="ig-btn-tiktok" onClick={connect}> <span className="ig-btn-icon">{tiktok('#fff')}</span> {__('Add TikTok Account', 'my-social-feeds')}</button>}
+                    {loading ? <span className="msfbp-ig-badge">{__('Loading...', 'my-social-feeds')}</span> : <button className="msfbp-ig-btn-tiktok" onClick={connect}> <span className="msfbp-ig-btn-icon">{tiktok('#fff')}</span> {__('Add TikTok Account', 'my-social-feeds')}</button>}
 
                     {/* <button className="ig-btn-tiktok" onClick={connect}> <span className="ig-btn-icon">{tiktok('#fff')}</span>Add TikTok Account</button> */}
                 </div>

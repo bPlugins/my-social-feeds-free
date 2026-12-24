@@ -7,11 +7,11 @@ const Style = ({ attributes, id }) => {
 	const align = ['left', 'center', 'right', 'justify'].includes(alignment) ? alignment : '';
 
 	const mainSl = `#${cssId(id)}`;
-	const blockSl = `${mainSl} .etfTwitterFeed`;
+	const blockSl = `${mainSl} .msfbp-twitter-feed`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS(`${blockSl} .etfButton`, typo)?.styles}
+		${getTypoCSS(`${blockSl} .msfbp-twitter-button`, typo)?.styles}
 
 		${mainSl}{
 			${prop('text-align', align)}
@@ -19,16 +19,16 @@ const Style = ({ attributes, id }) => {
 		${blockSl}{
 			${prop('text-align', align)}
 		}
-		${blockSl} .etfButton{
+		${blockSl} .msfbp-twitter-button{
 		    ${getColorsCSS(colors)}
 			${prop('padding', box(padding))}
 			
 		}
-		${blockSl} .etfButton svg{
+		${blockSl} .msfbp-twitter-button svg{
 			width: ${css(icon?.width, '20px')};
 			height: ${css(icon?.height, '20px')};
 		}
-		${blockSl} iframe, ${blockSl} .etfButton{
+		${blockSl} iframe, ${blockSl} .msfbp-twitter-button{
 			${getBorderCSS(border)}
 			box-shadow: ${getMultiShadowCSS(shadow)};
 		}

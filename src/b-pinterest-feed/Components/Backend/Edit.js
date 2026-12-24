@@ -47,7 +47,7 @@ const Edit = props => {
 		fetchPins();
 	}, []);
 
-	const id = `b-pinterest-feed-${clientId}`;
+	const id = `msfbp-pinterest-${clientId}`;
 
 	// if(status === 40){
 	// 	return <div>Board name not found</div>;

@@ -9,10 +9,10 @@ const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeB
     const { userName, boardName } = accountInfo || {};
 
     return (
-        <div className="ttpUnAuthor">
+        <div className="msfbp-un-author">
             <h2>{authorizationProps.title}</h2>
             <p>{authorizationProps.description}</p>
-            <div className="bpChooseToken">
+            <div className="msfbp-choose-token">
                 {
                     blockType !== "pinterest" && <>
                         <Label className="mb"> {authorizationProps.selectControlLabel} </Label>
@@ -23,17 +23,17 @@ const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeB
 
             {blockType === "pinterest" && (
                 <>
-                    <div className='bpChooseToken bpInputRow'>
+                    <div className='msfbp-choose-token msfbp-input-row'>
                         <Label className="mb">{__('User Name', 'my-social-feeds')}</Label>
-                        <TextControl className="bpTextControl" value={blockType === "pinterest" ? userName : ''} placeholder={__('Enter Your UserName', 'my-social-feeds')} onChange={(value) => onChangeAccount(value)} />
+                        <TextControl className="msfbp-text-control" value={blockType === "pinterest" ? userName : ''} placeholder={__('Enter Your UserName', 'my-social-feeds')} onChange={(value) => onChangeAccount(value)} />
                     </div>
 
-                    <div className="bpChooseToken bpInputRow">
+                    <div className="msfbp-choose-token msfbp-input-row">
                         <Label className="mb">{__('Board Name', 'my-social-feeds')}</Label>
-                        <TextControl className="bpTextControl" value={boardName} placeholder={__('Enter Your BoardName', 'my-social-feeds')} onChange={(val) => onChangeBoardName(val)} />
+                        <TextControl className="msfbp-text-control" value={boardName} placeholder={__('Enter Your BoardName', 'my-social-feeds')} onChange={(val) => onChangeBoardName(val)} />
                     </div>
 
-                    <Button className="bpFetchBtn" onClick={getData}>
+                    <Button className="msfbp-fetch-btn" onClick={getData}>
                         {__('Fetch', 'my-social-feeds')}
                     </Button>
                 </>

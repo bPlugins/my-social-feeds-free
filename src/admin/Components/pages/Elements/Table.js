@@ -22,10 +22,10 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
     };
 
     return (
-        <div className="ig-table-wrapper">
+        <div className="msfbp-ig-table-wrapper">
 
             {tokens.length === 0 ? (
-                <div className="ig-empty-state">
+                <div className="msfbp-ig-empty-state">
                     <p>
                         {__("No account has been added yet. Please add one by clicking the ", "my-social-feeds")}
                         {blockType === "tiktok" ? <b>button.</b> : <b>+ icon.</b>}
@@ -34,14 +34,14 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
                 </div>
 
             ) : (
-                <table className="ig-token-table">
+                <table className="msfbp-ig-token-table">
                     <thead>
                         <tr>
                             <th>{blockType === "tiktok" ? "Name" : "#"}</th>
                             <th>{blockType === "tiktok" ? "Account Id" : "Label"}</th>
                             {blockType === "twitter" && <th>{__('Type', 'my-social-feeds')}</th>}
                             <th>{ValueName}</th>
-                            <th className="ig-actions-col">{__('Actions', 'my-social-feeds')}</th>
+                            <th className="msfbp-ig-actions-col">{__('Actions', 'my-social-feeds')}</th>
                         </tr>
                     </thead>
 
@@ -54,18 +54,18 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
                                 <tr key={index}>
                                     <td>{blockType === "tiktok" ? token?.display_name : index + 1}</td>
 
-                                    <td className="ig-token-cell"> <span title={shortLabel}>{shortLabel}</span> </td>
+                                    <td className="msfbp-ig-token-cell"> <span title={shortLabel}>{shortLabel}</span> </td>
 
                                     {blockType === "twitter" && (
-                                        <td className="ig-token-cell">
-                                            {token?.isPostId ? <div className="msf_username_status"> {__('Single Post/Video', 'my-social-feeds')}
-                                            </div> : <div className="msf_postId_status"> {__('Timeline/Feed', 'my-social-feeds')} </div>}
+                                        <td className="msfbp-ig-token-cell">
+                                            {token?.isPostId ? <div className="msfbp-username-status"> {__('Single Post/Video', 'my-social-feeds')}
+                                            </div> : <div className="msfbp-post-id-status"> {__('Timeline/Feed', 'my-social-feeds')} </div>}
                                         </td>
                                     )}
-                                    <td className="ig-token-cell"> <span title={tokenshort}> {tokenshort} </span> </td>
-                                    <td className="ig-actions-col">
+                                    <td className="msfbp-ig-token-cell"> <span title={tokenshort}> {tokenshort} </span> </td>
+                                    <td className="msfbp-ig-actions-col">
                                         <button onClick={() => openModal(blockType === 'tiktok' ? token?.account_id : index)}
-                                            className="ig-btn-delete" > 🗑 {__('Delete', 'my-social-feeds')} </button></td>
+                                            className="msfbp-ig-btn-delete" > 🗑 {__('Delete', 'my-social-feeds')} </button></td>
                                 </tr>
                             )
                         })}
@@ -75,14 +75,14 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
 
             {/* Modal */}
             {showModal && (
-                <div className="ig-modal-overlay">
-                    <div className="ig-modal">
+                <div className="msfbp-ig-modal-overlay">
+                    <div className="msfbp-ig-modal">
                         <h3>{__('Confirm Delete', 'my-social-feeds')}</h3>
                         <p> {__('Are you sure you want to delete this item? This action cannot be undone.', 'my-social-feeds')}
                         </p>
-                        <div className="ig-modal-actions">
-                            <button onClick={closeModal} className="ig-btn-cancel">{__('Cancel', 'my-social-feeds')}</button>
-                            <button onClick={confirmDelete} className="ig-btn-confirm">{__('OK', 'my-social-feeds')}</button>
+                        <div className="msfbp-ig-modal-actions">
+                            <button onClick={closeModal} className="msfbp-ig-btn-cancel">{__('Cancel', 'my-social-feeds')}</button>
+                            <button onClick={confirmDelete} className="msfbp-ig-btn-confirm">{__('OK', 'my-social-feeds')}</button>
                         </div>
                     </div>
                 </div>

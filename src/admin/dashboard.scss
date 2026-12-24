@@ -9,24 +9,24 @@
     --bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
-.configureMain {
+.msfbp-configure-main {
     padding: 40px;
     background: #fafafa;
 
-    .header_title {
+    .msfbp-header-title {
         font-size: 24px;
         font-weight: 600;
         color: #333;
         margin-bottom: 20px;
     }
 
-    .tabSmartGrid {
+    .msfbp-tab-smart-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 25px;
     }
 
-    .smartCard {
+    .msfbp-smart-card {
         background: rgba(255, 255, 255, 0.85);
         backdrop-filter: blur(12px);
         border-radius: 18px;
@@ -39,7 +39,7 @@
         position: relative;
         overflow: hidden;
 
-        .cardTopRight {
+        .msfbp-card-top-right {
             position: absolute;
             top: 12px;
             right: 12px;
@@ -50,7 +50,7 @@
 
 
         /* Count badge */
-        .accountCountBadge {
+        .msfbp-account-count-badge {
             min-width: 26px;
             height: 26px;
             padding: 0 8px;
@@ -68,7 +68,7 @@
         }
 
         /* Status chip */
-        .statusChip {
+        .msfbp-status-chip {
             height: 26px;
             padding: 0 10px;
             border-radius: 999px;
@@ -82,20 +82,20 @@
         }
 
         /* Connected style */
-        .statusChip.connected {
+        .msfbp-status-chip.msfbp-connected {
             background: rgba(34, 197, 94, 0.12);
             border-color: rgba(34, 197, 94, 0.3);
             color: #16a34a;
         }
 
         /* Not connected style */
-        .statusChip.notConnected {
+        .msfbp-status-chip.msfbp-not-connected {
             background: rgba(148, 163, 184, 0.15);
             border-color: rgba(148, 163, 184, 0.35);
             color: #475569;
         }
 
-        .cardIcon {
+        .msfbp-card-icon {
             width: 60px;
             height: 60px;
             margin: 0 auto 18px;
@@ -128,7 +128,7 @@
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
             border-color: rgba(0, 102, 255, 0.4);
 
-            .cardIcon {
+            .msfbp-card-icon {
                 background: #0066ff;
 
                 svg {
@@ -143,7 +143,7 @@
 
     }
 
-    .backModernBtn {
+    .msfbp-back-modern-btn {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -161,7 +161,7 @@
         transition: 0.25s ease;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-        .icon {
+        .msfbp-icon {
             width: 26px;
             height: 26px;
             background: #f3f3f3;
@@ -178,7 +178,7 @@
             transform: translateX(-3px);
             box-shadow: 0 4px 14px rgba(0, 102, 255, 0.18);
 
-            .icon {
+            .msfbp-icon {
                 background: #e7f0ff;
                 color: #0056ff;
                 transform: scale(1.1);
@@ -190,16 +190,13 @@
 // Variables 
 $primary: #4f46e5;
 $primary-light: #6366f1;
-$danger: #b91c1c;
-$danger-bg: #fee2e2;
-$danger-bg-hover: #fecaca;
 $border: #e5e7eb;
 $text-dark: #111827;
 $text-light: #6b7280;
 $bg-light: #f3f4f6;
 
 // Wrapper
-.ig-settings-wrapper {
+.msfbp-ig-settings-wrapper {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -208,7 +205,7 @@ $bg-light: #f3f4f6;
     border-radius: 20px;
     // min-height: 100vh;
 
-    .ig-settings-card {
+    .msfbp-ig-settings-card {
         // max-width: 800px;
         // margin: 0 auto;
         background: #fff;
@@ -217,7 +214,7 @@ $bg-light: #f3f4f6;
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
         border: 1px solid $border;
 
-        .ig-settings-header {
+        .msfbp-ig-settings-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -230,7 +227,7 @@ $bg-light: #f3f4f6;
                 margin: 0;
             }
 
-            .ig-badge {
+            .msfbp-ig-badge {
                 font-size: 0.75rem;
                 padding: 4px 10px;
                 border-radius: 999px;
@@ -240,7 +237,7 @@ $bg-light: #f3f4f6;
         }
 
         // Input Row
-        .ig-input-row {
+        .msfbp-ig-input-row {
             display: flex;
             gap: 10px;
             flex-direction: column;
@@ -248,7 +245,7 @@ $bg-light: #f3f4f6;
             justify-content: center;
             margin: 0 auto;
 
-            .ig-input {
+            .msfbp-ig-input {
                 flex: 1;
                 padding: 10px 12px;
                 border-radius: 12px;
@@ -263,7 +260,7 @@ $bg-light: #f3f4f6;
                 }
             }
 
-            .ig-btn {
+            .msfbp-ig-btn {
                 border: none;
                 border-radius: 999px;
                 padding: 9px 16px;
@@ -275,7 +272,7 @@ $bg-light: #f3f4f6;
                 align-items: center;
                 margin-bottom: 20px;
 
-                &.ig-btn-primary {
+                &.msfbp-ig-btn-primary {
                     background: linear-gradient(135deg, $primary, $primary-light);
                     color: #fff;
                     box-shadow: 0 8px 18px rgba($primary, 0.3);
@@ -288,17 +285,9 @@ $bg-light: #f3f4f6;
                     justify-content: center;
                 }
 
-                &.ig-btn-danger {
-                    background: $danger-bg;
-                    color: $danger;
-
-                    &:hover {
-                        background: $danger-bg-hover;
-                    }
-                }
             }
 
-            p.ig-help-text {
+            p.msfbp-ig-help-text {
                 font-size: 13px;
                 font-weight: 400;
                 color: #000000a6;
@@ -308,7 +297,7 @@ $bg-light: #f3f4f6;
                 }
             }
 
-            .ig-success-msg {
+            .msfbp-ig-success-msg {
                 padding: 10px 12px;
                 border-radius: 8px;
                 font-size: 14px;
@@ -320,23 +309,12 @@ $bg-light: #f3f4f6;
             }
         }
 
-        .toggle-wrapper {
-            width: 500px;
-            margin: 0 auto;
-            margin-bottom: 10px;
-
-            .twitter-label {
-                font-weight: 500;
-                // font-size: 16px;
-            }
-        }
-
         // Token Table
-        .ig-table-wrapper {
+        .msfbp-ig-table-wrapper {
             margin-top: 8px;
             overflow-x: auto;
 
-            .msf_postId_status {
+            .msfbp-post-id-status {
                 // font-size: 12px;
                 // background: #e0e0e0;
                 // border-radius: 21px;
@@ -345,7 +323,7 @@ $bg-light: #f3f4f6;
 
 
 
-            .ig-token-table {
+            .msfbp-ig-token-table {
                 width: 100%;
                 border-collapse: collapse;
                 font-size: 0.9rem;
@@ -370,7 +348,7 @@ $bg-light: #f3f4f6;
                             padding: 10px 12px;
                             border-bottom: 1px solid $border;
 
-                            &.ig-token-cell {
+                            &.msfbp-ig-token-cell {
                                 span {
                                     display: inline-block;
                                     max-width: 100%;
@@ -382,7 +360,7 @@ $bg-light: #f3f4f6;
                                 }
                             }
 
-                            &.ig-actions-col {
+                            &.msfbp-ig-actions-col {
                                 width: 110px;
                                 text-align: right;
                             }
@@ -391,7 +369,7 @@ $bg-light: #f3f4f6;
                 }
             }
 
-            .ig-empty-state {
+            .msfbp-ig-empty-state {
                 padding: 24px 12px;
                 text-align: center;
                 color: $text-light;
@@ -400,7 +378,7 @@ $bg-light: #f3f4f6;
         }
     }
 
-    .ig-btn-delete {
+    .msfbp-ig-btn-delete {
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -416,7 +394,7 @@ $bg-light: #f3f4f6;
 
         transition: 0.2s ease;
 
-        .icon {
+        .msfbp-icon {
             font-size: 1rem;
             transition: transform 0.2s;
         }
@@ -425,7 +403,7 @@ $bg-light: #f3f4f6;
             background: #fecaca;
             transform: translateY(-1px);
 
-            .icon {
+            .msfbp-icon {
                 transform: rotate(-10deg);
             }
         }
@@ -436,7 +414,7 @@ $bg-light: #f3f4f6;
     }
 }
 
-.ig-add-btn {
+.msfbp-ig-add-btn {
     background: #4f46e5;
     color: white;
     width: 34px;
@@ -459,7 +437,7 @@ $bg-light: #f3f4f6;
 }
 
 
-.ig-modal-overlay {
+.msfbp-ig-modal-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
@@ -468,7 +446,7 @@ $bg-light: #f3f4f6;
     justify-content: center;
     z-index: 9999;
 
-    .ig-modal {
+    .msfbp-ig-modal {
         background: #fff;
         width: 360px;
         max-width: 90%;
@@ -491,7 +469,7 @@ $bg-light: #f3f4f6;
             color: #555;
         }
 
-        .ig-modal-actions {
+        .msfbp-ig-modal-actions {
             display: flex;
             justify-content: flex-end;
             gap: 10px;
@@ -504,7 +482,7 @@ $bg-light: #f3f4f6;
                 border: 1px solid transparent;
             }
 
-            .ig-btn-cancel {
+            .msfbp-ig-btn-cancel {
                 background: #f0f0f1;
                 border-color: #c3c4c7;
 
@@ -513,7 +491,7 @@ $bg-light: #f3f4f6;
                 }
             }
 
-            .ig-btn-confirm {
+            .msfbp-ig-btn-confirm {
                 background: #d63638;
                 border-color: #d63638;
                 color: #fff;
@@ -539,7 +517,7 @@ $bg-light: #f3f4f6;
     }
 }
 
-.ig-btn-tiktok {
+.msfbp-ig-btn-tiktok {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -574,7 +552,7 @@ $bg-light: #f3f4f6;
         box-shadow: none;
     }
 
-    .ig-btn-icon {
+    .msfbp-ig-btn-icon {
         display: flex;
         align-items: center;
 
@@ -588,7 +566,7 @@ $bg-light: #f3f4f6;
 
 // Authorization.scss
 
-.ttpAuthorization {
+.msfbp-authorization {
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -596,7 +574,7 @@ $bg-light: #f3f4f6;
     padding: 24px;
     background: #f6f8fb;
 
-    .header {
+    .msfbp-header {
         width: 100%;
         max-width: 560px;
         text-align: center;
@@ -615,12 +593,12 @@ $bg-light: #f3f4f6;
    TikTok Settings – Modal & Table
    =============================== */
 
-.ig-settings-wrapper {
-    .ig-table-wrapper {
+.msfbp-ig-settings-wrapper {
+    .msfbp-ig-table-wrapper {
         margin-top: 20px;
     }
 
-    .ig-token-table {
+    .msfbp-ig-token-table {
         width: 100%;
         border-collapse: collapse;
         background: #fff;
@@ -648,103 +626,6 @@ $bg-light: #f3f4f6;
         }
     }
 
-    .ig-btn-danger {
-        background: #dc2626;
-        color: #fff;
-        border: none;
-        padding: 6px 14px;
-        border-radius: 4px;
-        font-size: 13px;
-        cursor: pointer;
-        transition: background 0.2s ease;
-
-        &:hover {
-            background: #b91c1c;
-        }
-
-        &:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-    }
-}
-
-/* ===============================
-   CONFIRM MODAL
-   =============================== */
-
-.ig-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    animation: msfbp-fade-in 0.2s ease-out;
-}
-
-.ig-modal {
-    background: #ffffff;
-    width: 100%;
-    max-width: 420px;
-    border-radius: 8px;
-    padding: 22px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    animation: msfbp-scale-in 0.2s ease-out;
-
-    h3 {
-        margin: 0 0 10px;
-        font-size: 18px;
-        font-weight: 600;
-        color: #111827;
-    }
-
-    p {
-        font-size: 14px;
-        line-height: 1.5;
-        color: #374151;
-
-        strong {
-            color: #111827;
-        }
-    }
-}
-
-.ig-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 22px;
-
-    .ig-btn {
-        background: #e5e7eb;
-        color: #111827;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 5px;
-        font-size: 14px;
-        cursor: pointer;
-        transition: background 0.2s ease;
-
-        &:hover {
-            background: #d1d5db;
-        }
-
-        &:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-    }
-
-    .ig-btn-danger {
-        background: #dc2626;
-        color: #fff;
-
-        &:hover {
-            background: #b91c1c;
-        }
-    }
 }
 
 /* ===============================
@@ -778,14 +659,14 @@ $bg-light: #f3f4f6;
    =============================== */
 
 @media (max-width: 480px) {
-    .ig-modal {
+    .msfbp-ig-modal {
         margin: 0 15px;
     }
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
-// Error message of the Instagram settings card (same shape as .ig-success-msg).
-.ig-settings-card .ig-error-msg {
+// Error message of the Instagram settings card (same shape as .msfbp-ig-success-msg).
+.msfbp-ig-settings-card .msfbp-ig-error-msg {
 	padding: 10px 12px;
 	border-radius: 8px;
 	font-size: 14px;

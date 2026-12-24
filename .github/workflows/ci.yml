@@ -56,10 +56,10 @@ jobs:
         with:
           node-version: 22
 
+      # bpl-tools needs no install: the packages it imports come from this plugin's pinned node_modules.
       - name: Install
-        run: |
-          (cd bpl-tools && npm install --no-audit --no-fund)
-          (cd my-social-feeds && npm ci --no-audit --no-fund)
+        working-directory: my-social-feeds
+        run: npm ci --no-audit --no-fund
 
       - name: ESLint
         working-directory: my-social-feeds

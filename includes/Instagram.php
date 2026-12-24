@@ -147,11 +147,15 @@ class MSFBP_Instagram{
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		$feed = '' !== $ref ? self::decodeRef( $ref ) : null;
+		// Only a token the site itself knows (a page's reference or a dashboard token) may be cached, so a request cannot add cache entries.
+		$store = (bool) $feed;
 
 		if ( ! $feed && '' !== $token ) {
 			$editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msfbp_authorization' );
-			if ( $editor || in_array( $token, self::savedTokens(), true ) ) {
-				$feed = [ 'token' => $token, 'cache' => $editor ? self::cacheSeconds( $time, $period ) : 30 * MINUTE_IN_SECONDS ];
+			$saved  = in_array( $token, self::savedTokens(), true );
+			if ( $editor || $saved ) {
+				$feed  = [ 'token' => $token, 'cache' => $editor ? self::cacheSeconds( $time, $period ) : 30 * MINUTE_IN_SECONDS ];
+				$store = $saved;
 			}
 		}
 
@@ -165,7 +169,9 @@ class MSFBP_Instagram{
 		if ( false === $data ) {
 			list( $data, $ok ) = $this->fetchFeed( $feed['token'] );
 			// A failed request is kept only briefly, so a broken account does not call Instagram on every page view.
-			set_transient( $key, $data, $ok ? $feed['cache'] : 5 * MINUTE_IN_SECONDS );
+			if ( $store ) {
+				set_transient( $key, $data, $ok ? $feed['cache'] : 5 * MINUTE_IN_SECONDS );
+			}
 		}
 
 		wp_send_json_success( $data );

@@ -8,7 +8,7 @@ const FollowButton = ({ attributes }) => {
         window.open(twitterUrl, '_blank');
     };
 
-    return <a onClick={handleTwitterFollow} rel='noreferrer' className="etfButton">
+    return <a onClick={handleTwitterFollow} rel='noreferrer' className="msfbp-twitter-button">
         {twitterIcon()}
         <span> Follow @{userName}</span>
     </a>

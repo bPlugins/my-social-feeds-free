@@ -1,8 +1,8 @@
 /**
  * Feeds for Pinterest: loads the latest pins of a board and lays them out.
  *
- * Every feed printed by the [pinterest] shortcode is a `.bpfeed-feed` element whose
- * `data-bpfeed` attribute holds its options (see BPFEED_Shortcode::script_options()).
+ * Every feed printed by the [pinterest] shortcode is a `.msfbp-pinfeed-feed` element whose
+ * `data-msfbp-pinfeed` attribute holds its options (see BPFEED_Shortcode::script_options()).
  *
  * The pins come from Pinterest's public board widget endpoint
  * (https://api.pinterest.com/v3/pidgets/boards/<user>/<board>/pins/), requested by the
@@ -86,12 +86,12 @@
 	 */
 	function buildItem( pin, index ) {
 		var item = document.createElement( 'div' );
-		item.className = 'bpfeed-item';
+		item.className = 'msfbp-pinfeed-item';
 
 		var link = document.createElement( 'a' );
-		link.className = 'bpfeed-thumb';
+		link.className = 'msfbp-pinfeed-thumb';
 		link.href = pin.large;
-		link.setAttribute( 'data-bpfeed-index', String( index ) );
+		link.setAttribute( 'data-msfbp-pinfeed-index', String( index ) );
 
 		var img = document.createElement( 'img' );
 		img.src = pin.thumb;
@@ -115,7 +115,7 @@
 	 * @param {string}      text Message.
 	 */
 	function showMessage( feed, text ) {
-		var message = feed.querySelector( '.bpfeed-message' );
+		var message = feed.querySelector( '.msfbp-pinfeed-message' );
 		if ( message && text ) {
 			message.textContent = text;
 			message.hidden = false;
@@ -143,7 +143,7 @@
 
 			var self = this;
 			var dialog = document.createElement( 'div' );
-			dialog.className = 'bpfeed-lightbox';
+			dialog.className = 'msfbp-pinfeed-lightbox';
 			dialog.hidden = true;
 			dialog.setAttribute( 'role', 'dialog' );
 			dialog.setAttribute( 'aria-modal', 'true' );
@@ -152,7 +152,7 @@
 			var makeButton = function ( className, label, symbol, onClick ) {
 				var button = document.createElement( 'button' );
 				button.type = 'button';
-				button.className = 'bpfeed-lightbox__button ' + className;
+				button.className = 'msfbp-pinfeed-lightbox__button ' + className;
 				button.setAttribute( 'aria-label', label );
 				button.textContent = symbol;
 				button.addEventListener( 'click', function ( event ) {
@@ -164,19 +164,19 @@
 			};
 
 			this.image = document.createElement( 'img' );
-			this.image.className = 'bpfeed-lightbox__image';
+			this.image.className = 'msfbp-pinfeed-lightbox__image';
 			this.image.addEventListener( 'click', function ( event ) {
 				event.stopPropagation();
 			} );
 			dialog.appendChild( this.image );
 
-			this.closeButton = makeButton( 'bpfeed-lightbox__close', l10n.close || 'Close', '×', function () {
+			this.closeButton = makeButton( 'msfbp-pinfeed-lightbox__close', l10n.close || 'Close', '×', function () {
 				self.close();
 			} );
-			this.prevButton = makeButton( 'bpfeed-lightbox__prev', l10n.previous || 'Previous image', '‹', function () {
+			this.prevButton = makeButton( 'msfbp-pinfeed-lightbox__prev', l10n.previous || 'Previous image', '‹', function () {
 				self.show( self.index - 1 );
 			} );
-			this.nextButton = makeButton( 'bpfeed-lightbox__next', l10n.next || 'Next image', '›', function () {
+			this.nextButton = makeButton( 'msfbp-pinfeed-lightbox__next', l10n.next || 'Next image', '›', function () {
 				self.show( self.index + 1 );
 			} );
 
@@ -202,7 +202,7 @@
 			this.pins = pins;
 			this.returnFocus = document.activeElement;
 			this.element.hidden = false;
-			document.documentElement.classList.add( 'bpfeed-lightbox-open' );
+			document.documentElement.classList.add( 'msfbp-pinfeed-lightbox-open' );
 
 			var several = pins.length > 1;
 			this.prevButton.hidden = ! several;
@@ -237,7 +237,7 @@
 			}
 			this.element.hidden = true;
 			this.image.removeAttribute( 'src' );
-			document.documentElement.classList.remove( 'bpfeed-lightbox-open' );
+			document.documentElement.classList.remove( 'msfbp-pinfeed-lightbox-open' );
 			if ( this.returnFocus && typeof this.returnFocus.focus === 'function' ) {
 				this.returnFocus.focus();
 			}
@@ -288,24 +288,24 @@
 	 * @param {HTMLElement} feed Feed element.
 	 */
 	function initFeed( feed ) {
-		if ( feed.getAttribute( 'data-bpfeed-ready' ) ) {
+		if ( feed.getAttribute( 'data-msfbp-pinfeed-ready' ) ) {
 			return;
 		}
-		feed.setAttribute( 'data-bpfeed-ready', '1' );
+		feed.setAttribute( 'data-msfbp-pinfeed-ready', '1' );
 
 		var options;
 		try {
-			options = JSON.parse( feed.getAttribute( 'data-bpfeed' ) || '{}' );
+			options = JSON.parse( feed.getAttribute( 'data-msfbp-pinfeed' ) || '{}' );
 		} catch ( error ) {
 			return;
 		}
 
-		var items = feed.querySelector( '.bpfeed-items' );
+		var items = feed.querySelector( '.msfbp-pinfeed-items' );
 		if ( ! items || ! options.user || ! options.board ) {
 			return;
 		}
 
-		feed.classList.add( 'bpfeed-is-loading' );
+		feed.classList.add( 'msfbp-pinfeed-is-loading' );
 
 		window
 			.fetch( boardUrl( options.user, options.board ), { credentials: 'omit' } )
@@ -317,7 +317,7 @@
 			} )
 			.then( function ( response ) {
 				var pins = readPins( response, options.board );
-				feed.classList.remove( 'bpfeed-is-loading' );
+				feed.classList.remove( 'msfbp-pinfeed-is-loading' );
 
 				if ( ! pins.length ) {
 					showMessage( feed, l10n.empty );
@@ -332,23 +332,23 @@
 
 				if ( options.popup ) {
 					items.addEventListener( 'click', function ( event ) {
-						var link = event.target.closest( 'a.bpfeed-thumb' );
+						var link = event.target.closest( 'a.msfbp-pinfeed-thumb' );
 						if ( ! link || ! items.contains( link ) ) {
 							return;
 						}
 						event.preventDefault();
-						lightbox.open( pins, parseInt( link.getAttribute( 'data-bpfeed-index' ), 10 ) || 0 );
+						lightbox.open( pins, parseInt( link.getAttribute( 'data-msfbp-pinfeed-index' ), 10 ) || 0 );
 					} );
 				}
 			} )
 			.catch( function () {
-				feed.classList.remove( 'bpfeed-is-loading' );
+				feed.classList.remove( 'msfbp-pinfeed-is-loading' );
 				showMessage( feed, l10n.loadError );
 			} );
 	}
 
 	function initAll() {
-		document.querySelectorAll( '.bpfeed-feed[data-bpfeed]' ).forEach( initFeed );
+		document.querySelectorAll( '.msfbp-pinfeed-feed[data-msfbp-pinfeed]' ).forEach( initFeed );
 	}
 
 	if ( 'loading' === document.readyState ) {

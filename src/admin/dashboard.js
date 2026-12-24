@@ -1,4 +1,6 @@
 import { createRoot } from 'react-dom';
+// Registers the core store: the Our Plugins tab reads the installed plugins from it, and WordPress 6.5 does not load it by itself.
+import '@wordpress/core-data';
 
 import './dashboard.scss';
 import App from './Components/App';

@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const TwitterFeed = ({ attributes }) => {
 	const { type } = attributes;
 
-	return <div className={`etfTwitterFeed`}>
+	return <div className={`msfbp-twitter-feed`}>
 		{type == "timeline" && <Timeline attributes={attributes} />}
 		{type == "follow" && <FollowButton attributes={attributes} />}
 		{type == "tweet" && <TweetButton attributes={attributes} />}

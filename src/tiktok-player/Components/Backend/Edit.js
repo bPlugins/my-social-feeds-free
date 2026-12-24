@@ -48,7 +48,7 @@ const Edit = (props) => {
 		fetchAccounts();
 	}, []);
 
-	const id = `ttpTiktok-${clientId}`;
+	const id = `msfbp-tiktok-${clientId}`;
 
 	return (
 		<>

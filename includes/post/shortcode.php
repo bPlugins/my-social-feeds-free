@@ -46,9 +46,8 @@ class MSFBP_Custom_Post{
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'msfbp' ],
 			'supports'				=> [ 'title', 'editor' ],
+			// A new feed post starts with the feed block. Other blocks may be added; the shortcode shows only the feed block.
 			'template'				=> [ ['msfbp/my-social-feeds'] ],
-			// A feed post holds the one feed block its shortcode shows: blocks in it can be moved, not added or removed.
-			'template_lock'			=> 'insert',
 		]); // Register Post Type
 	}
 

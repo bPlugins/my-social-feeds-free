@@ -38,7 +38,7 @@ const Edit = props => {
 		});
 		setAttributes({ [object]: newObj });
 	}
-	const id = `etfTwitterFeed-${clientId}`
+	const id = `msfbp-twitter-${clientId}`
 
 	return <>
 		<Settings clientId={clientId} attributes={attributes} setAttributes={setAttributes} updateObj={updateObj} />
@@ -46,13 +46,13 @@ const Edit = props => {
 		<div {...useBlockProps()} id={id}>
 			<Style attributes={attributes} id={id} />
 
-			<div className={`etfTwitterFeed`}>
+			<div className={`msfbp-twitter-feed`}>
 				{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 				{proFeed ? <Placeholder icon={twitterIcon('#03A9F4')} label={proFeed.label} instructions={__('This feed type comes with My Social Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:', 'my-social-feeds')}>
 					<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
 					<a href={pricingUrl()} target='_blank' rel='noopener noreferrer'>{__('Get Pro', 'my-social-feeds')}</a>
 				</Placeholder> : type ? <>
-					{type == "timeline" && <div className="twitter_iframe">
+					{type == "timeline" && <div className="msfbp-twitter-iframe">
 						<Timeline attributes={attributes} />
 					</div>}
 					{type == "follow" && <FollowButton attributes={attributes} />}

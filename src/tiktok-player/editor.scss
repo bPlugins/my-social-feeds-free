@@ -1,7 +1,7 @@
 $primaryColor: #4527a4;
 
 // Only inside this block's own sidebar tabs.
-.ttpTabPanel {
+.msfbp-tab-panel {
     span,
     label {
         text-transform: capitalize;
@@ -9,12 +9,12 @@ $primaryColor: #4527a4;
         font-weight: 400;
     }
 
-    .sharePanelBody {
+    .msfbp-share-panel-body {
         .components-toggle-control {
             margin-top: 15px;
         }
 
-        .shareBtn {
+        .msfbp-share-btn {
             .components-base-control__field {
                 label {
                     margin-right: 20px;
@@ -24,7 +24,7 @@ $primaryColor: #4527a4;
     }
 }
 
-.ttpAuthorization {
+.msfbp-authorization {
     position: relative;
     // display: flex;
     align-items: center;
@@ -32,17 +32,17 @@ $primaryColor: #4527a4;
     column-gap: 10px;
     margin-bottom: 10px;
 
-    button.ttpAuthBtn {
+    button.msfbp-auth-btn {
         border: 1px solid $primaryColor;
         box-shadow: 1px 1px 0px 1px $primaryColor;
         color: $primaryColor;
     }
 
-    .cacheArea {
-        .ttpAuthBtn {
+    .msfbp-cache-area {
+        .msfbp-auth-btn {
             position: relative;
 
-            .wppLoading {
+            .msfbp-wpp-loading {
                 color: #4527a4 !important;
                 font-size: 21px !important;
                 font-weight: bold !important;

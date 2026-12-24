@@ -42,12 +42,12 @@ const ClipBoard = ({ shortcode }) => {
     };
 
     return (
-        <section className="clipBoard">
+        <section className="msfbp-clip-board">
             <div className="msfbp-clip-wrapper">
-                <p className="clipBoard__label">Copy this shortcode and paste it into your post, page, or text widget content</p>
-                <button type="button" className={`clipBoard__btn${hasCopied ? " is-copied" : ""}`} onClick={handleCopy}>
-                    <code className="clipBoard__code">{shortcode}</code>
-                    <span className="clipBoard__action">
+                <p className="msfbp-clip-board__label">Copy this shortcode and paste it into your post, page, or text widget content</p>
+                <button type="button" className={`msfbp-clip-board__btn${hasCopied ? " msfbp-is-copied" : ""}`} onClick={handleCopy}>
+                    <code className="msfbp-clip-board__code">{shortcode}</code>
+                    <span className="msfbp-clip-board__action">
                         {hasCopied ? (
                             <>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

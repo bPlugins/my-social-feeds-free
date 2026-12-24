@@ -1,6 +1,6 @@
 .wp-block-msfbp-my-social-feeds {
 
-    .msfb-my-social-feeds {
+    .msfbp-my-social-feeds {
         background-color: #416ff40d;
         padding: 20px;
         border-radius: 5px;
@@ -22,7 +22,7 @@
             font-size: 18px;
         }
 
-        .items-list {
+        .msfbp-items-list {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             -moz-column-gap: 10px;
@@ -30,7 +30,7 @@
             row-gap: 10px;
             padding-top: 20px;
 
-            .item {
+            .msfbp-item {
                 // border: 1px solid #ddd;
                 background-color: #146ef50d;
                 border-radius: 4px;
@@ -58,7 +58,7 @@
                     color: #0c0b0be3;
                 }
 
-                .icon {
+                .msfbp-icon {
                     position: absolute;
                     top: 30px;
                     left: 50%;
@@ -71,23 +71,23 @@
             }
 
             /* 🔥 Hover Effects */
-            .item:hover {
+            .msfbp-item:hover {
                 transform: translateY(-8px);
                 box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
                 border-color: #146ef5;
             }
 
-            .item:hover h3 {
+            .msfbp-item:hover h3 {
                 color: #146ef5;
             }
 
-            .item:hover .icon {
+            .msfbp-item:hover .msfbp-icon {
                 // transform: scale(0.7);
             }
         }
     }
 
-    .ttpUnAuthor {
+    .msfbp-un-author {
         // margin: 80px auto;
         padding: 52px 40px;
 
@@ -129,7 +129,7 @@
         /* ===============================
      Shared Field Style
      =============================== */
-        .bpField {
+        %msfbp-field {
             width: 100%;
             height: 46px;
             padding: 0 14px;
@@ -157,7 +157,7 @@
      Label + Control Row
      (✅ inputs always same width)
      =============================== */
-        .bpChooseToken {
+        .msfbp-choose-token {
             display: flex;
             align-items: center;
             gap: 16px;
@@ -187,7 +187,7 @@
 
             /* ===== SelectControl ===== */
             select.components-select-control__input {
-                @extend .bpField;
+                @extend %msfbp-field;
                 appearance: none;
                 -webkit-appearance: none;
                 -moz-appearance: none;
@@ -195,7 +195,7 @@
 
             /* ===== TextControl ===== */
             input.components-text-control__input {
-                @extend .bpField;
+                @extend %msfbp-field;
             }
 
             /* Gutenberg Backdrop cleanup (InputControl) */
@@ -212,7 +212,7 @@
         }
 
         /* optional fetch button */
-        .bpFetchBtn {
+        .msfbp-fetch-btn {
             margin: 10px 0px;
             display: block;
             align-items: center;
@@ -252,7 +252,7 @@
 
             transition: all 0.25s ease;
 
-            .icon {
+            .msfbp-icon {
                 font-size: 16px;
                 opacity: 0.95;
             }
@@ -284,7 +284,7 @@
                 font-size: 15px;
             }
 
-            .bpChooseToken {
+            .msfbp-choose-token {
                 flex-direction: column;
                 align-items: stretch;
 
@@ -303,7 +303,7 @@
     margin: 0 auto 15px;
     text-align: center;
 
-    .clipBoard__label {
+    .msfbp-clip-board__label {
         margin: 0 0 12px;
         font-size: 15px;
         font-weight: 500;
@@ -311,7 +311,7 @@
         color: #6b6880;
     }
 
-    .clipBoard__btn {
+    .msfbp-clip-board__btn {
         display: flex;
         align-items: stretch;
         justify-content: space-between;
@@ -329,7 +329,7 @@
             box-shadow: 0 8px 22px -10px rgba(69, 39, 164, 0.4);
         }
 
-        .clipBoard__code {
+        .msfbp-clip-board__code {
             flex: 1;
             display: flex;
             align-items: center;
@@ -343,7 +343,7 @@
             background: transparent;
         }
 
-        .clipBoard__action {
+        .msfbp-clip-board__action {
             display: inline-flex;
             align-items: center;
             gap: 7px;
@@ -359,15 +359,15 @@
             }
         }
 
-        &.is-copied {
+        &.msfbp-is-copied {
             border-color: #b6e6c5;
             background: #f2fcf5;
 
-            .clipBoard__code {
+            .msfbp-clip-board__code {
                 color: #1f8f4e;
             }
 
-            .clipBoard__action {
+            .msfbp-clip-board__action {
                 background: linear-gradient(135deg, #27ae60 0%, #1f8f4e 100%);
             }
         }
@@ -375,7 +375,7 @@
 }
 
 // "More options in Pro" line at the bottom of each feed block's settings sidebar
-.msfMoreInPro {
+.msfbp-more-in-pro {
     margin: 0;
     padding: 16px;
     border-top: 1px solid #e0e0e0;

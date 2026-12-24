@@ -18,12 +18,12 @@ const Feeds = ({ attributes, pageNumber, setPageNumber }) => {
 	const userData = username && usersData && hasObjProperty(usersData, username) ? usersData[username] : {};
 	const { media } = userData || {};
 
-	return <div className='ifbInstagramFeed'>
+	return <div className='msfbp-instagram-feed'>
 		{!isEmptyObject(userData) ? <>
 			<GalleryHeader user={user} attributes={attributes} />
 			<Gallery attributes={attributes} user={user} feeds={media} pageNumber={pageNumber} />
-			{isLoadMore || (isFollowBtn && isFollowBtnInFooter) ? <div className='galleyFooter'>
-				<button className={`loadMoreBtn msfbp-load-more ${media?.length > itemVisible * pageNumber ? 'visible msfbp-visible' : 'hidden msfbp-hidden'}`}
+			{isLoadMore || (isFollowBtn && isFollowBtnInFooter) ? <div className='msfbp-galley-footer'>
+				<button className={`msfbp-load-more ${media?.length > itemVisible * pageNumber ? 'msfbp-visible' : 'msfbp-hidden'}`}
 					onClick={() => setPageNumber(pageNumber + 1)}>{text}</button>
 				{isFollowBtnInFooter && <FollowBtn attributes={attributes} username={username} />}
 			</div> : null}

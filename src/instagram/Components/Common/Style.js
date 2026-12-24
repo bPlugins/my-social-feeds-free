@@ -5,7 +5,7 @@ const Style = ({ attributes, clientId }) => {
 	const { columnGap, rowGap, profileInfo, background, padding, border, followBtnColors, followBtnHovColors, loadMoreBtnColors, loadMoreBtnHovColors, loadMoreBtnTypo, captionBG, captionTypo, captionColor } = attributes;
 	const { photoSize = '55px', userNameColor = '#4527a4' } = profileInfo || {};
 
-	const feedSl = `#ifbInstagramFeed-${cssId(clientId)} .ifbInstagramFeed`;
+	const feedSl = `#msfbp-instagram-${cssId(clientId)} .msfbp-instagram-feed`;
 	const galleryItemSl = `${feedSl} .msfbp-gallery-item`;
 	const profileSl = `${feedSl} .msfbp-instagram-profile`;
 
@@ -20,23 +20,23 @@ const Style = ({ attributes, clientId }) => {
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
 		}
-		${feedSl} .galleryHeader{
+		${feedSl} .msfbp-gallery-header{
 			${prop('margin-bottom', css(rowGap))}
 		}
 
-		${profileSl} .profileImg  {
+		${profileSl} .msfbp-profile-img  {
 			width: ${css(photoSize, '55px')};
 			min-width: ${css(photoSize, '55px')};
 			height: ${css(photoSize, '55px')};
 		}
-		${profileSl} .userName {
+		${profileSl} .msfbp-user-name {
 			${prop('color', css(userNameColor))}
 		}
 
-		${feedSl} .followBtn{
+		${feedSl} .msfbp-follow-btn{
 			${getColorsCSS(followBtnColors || { color: '#fff', bg: '#4527a4' })}
 		}
-		${feedSl} .followBtn:hover{
+		${feedSl} .msfbp-follow-btn:hover{
 			${getColorsCSS(followBtnHovColors || { color: '#fff', bg: '#8344c5' })}
 		}
 

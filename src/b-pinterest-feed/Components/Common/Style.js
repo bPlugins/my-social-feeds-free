@@ -12,8 +12,8 @@ const Style = ({ attributes, eleId }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .followBtn a`, button?.typo)?.styles}
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .count-area span`, countArea?.typo)?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a`, button?.typo)?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-count-area span`, countArea?.typo)?.styles}
 			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-about p`, about?.typo)?.styles}
 			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-name a span`, name?.typo)?.styles}
 
@@ -29,28 +29,28 @@ const Style = ({ attributes, eleId }) => {
 				${prop('color', css(about?.color))}
 			}
 
-			${mainSl} .msfbp-pinterest-profile .count-area span {
+			${mainSl} .msfbp-pinterest-profile .msfbp-count-area span {
 				${prop('color', css(countArea?.color))}
 			}
 
-			${mainSl} .msfbp-pinterest-profile .followBtn a {
+			${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a {
 				${getColorsCSS(button?.colors)};
 				${prop('padding', box(button?.padding?.desktop))}
 				${getBorderCSS(button?.border)};
 			}
 
-			${mainSl} .msfbp-pinterest-profile .followBtn a:hover {
+			${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a:hover {
 				${getColorsCSS(button?.hoverColors)};
 			}
 
 			@media (max-width: 768px) {
-				${mainSl} .msfbp-pinterest-profile .followBtn a {
+				${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a {
 					${prop('padding', box(button?.padding?.tablet))}
 				}
 			}
 
 			@media (max-width: 576px) { 
-				${mainSl} .msfbp-pinterest-profile .followBtn a {
+				${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a {
 					${prop('padding', box(button?.padding?.mobile))}
 				}
 			}
@@ -59,23 +59,23 @@ const Style = ({ attributes, eleId }) => {
 				${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 			}
 
-			${mainSl} .msfbp-default .imgArea{
+			${mainSl} .msfbp-default .msfbp-img-area{
 				${prop('padding-top', ratio && `${ratio}%`)}
 			}
 			
-			${mainSl} .msfbp-layout .single-pin .imgArea::after {
+			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area::after {
 				${prop('background', css(image?.overlyColor))}
 			}
 
-			${mainSl} .msfbp-layout .single-pin .imgArea:hover::after {
+			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area:hover::after {
 				opacity: ${image?.isOverly == true ? 1 : 0};
 			}
 
-			${mainSl} .msfbp-layout .single-pin .imgArea {
+			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area {
 				${getBorderCSS(image?.border)};
 			}
 
-			${mainSl} .msfbp-layout .single-pin .imgArea:hover img {
+			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area:hover img {
 				transform: scale(${image?.isTransform == true ? 1.05 : 1});
 			}
 

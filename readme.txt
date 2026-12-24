@@ -140,7 +140,7 @@ My Social Feeds keeps the shortcodes of the separate Feeds for Pinterest plugin 
 No. A font family chosen in a block's Typography is used only if your theme or the visitor's device already has it; nothing is loaded from Google.
 
 = Can I add other blocks to a feed in My Social Feeds > Add New? =
-No. A feed post holds the one feed block its [msfbp-social-feeds id] shortcode shows. You can choose the network inside it, but other blocks cannot be added or removed.
+Yes, but the [msfbp-social-feeds id] shortcode shows only the feed block of the post. Other blocks, such as a paragraph with notes, stay in the post and are not printed by the shortcode.
 
 = I also use Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest. =
 They use the same block names as My Social Feeds. While one of them is active, its block stays in use and My Social Feeds shows a notice on the Plugins screen; deactivate the older plugin to use the block of My Social Feeds. Nothing is deactivated for you, and your saved blocks are not changed.
@@ -154,7 +154,10 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.
 * Security: The Instagram cache request checks a nonce, Instagram tokens are sent in the request body instead of the address, and TikTok tokens no longer stay in the address bar after connecting an account.
 * Security: The feed shortcode prints only the feed block of a feed post, whatever else the post holds.
+* Changed: Other blocks can be added to a feed post; the shortcode still shows only its feed.
 * Security: The Twitter button padding and the TikTok icon colour are checked like the other style values, and the colour controls in the editor show only valid colours.
+* Security: The Instagram and Pinterest previews in the editor no longer store a cache entry for an account or board the site does not use; only feeds shown on the site are cached.
+* Changed: A feed's data-attributes in the page hold only the settings the free feed uses; Pro-only settings saved in a block stay in the post.
 * Changed: The free version has no Pro features: Pro-only layouts and options were removed from the blocks, and old [pinterest id] feeds saved as masonry, carousel or justified show as a grid. Saved settings are kept.
 * Changed: The block settings show one "More options in My Social Feeds Pro" link instead of Pro panels.
 * Changed: My Social Feeds no longer deactivates Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest. While one of them is active, its block is used and a notice explains how to switch.
@@ -166,8 +169,13 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Fixed: Pages with a TikTok or Pinterest feed no longer load the block editor's components and their CSS, and the blocks' CSS no longer styles anything outside them.
 * Fixed: A failed Instagram or TikTok request is cached for a few minutes, so an unreachable service is not called on every page view.
 * Fixed: The blocks' editor CSS no longer changes the editor itself or other blocks.
-* Changed: The feeds' HTML has new msfbp- class names. The old class names are still printed in this version, so custom CSS keeps working; switch it to the new names, as the old ones will be removed in a later version.
+* Fixed: The dashboard's Our Plugins tab works on WordPress 6.5 and shows which plugins are installed.
+* Fixed: The Typography setting of the Instagram Load More button is saved; before, a change in the editor was lost.
+* Changed: The class names and ids of the feeds, the editor and the dashboard now start with msfbp- (for example .galleryItem is now .msfbp-gallery-item, .feedItem is .msfbp-feed-item and .caption is .msfbp-caption). If your theme has custom CSS for the feeds, update it to the new names. Saved blocks and their settings are not changed.
 * Changed: All texts, including the shared controls, use the my-social-feeds text domain, so the whole plugin can be translated.
+* Update: Immer 11.2.26.
+* Removed: Unused editor and dashboard styles (bpl-tools and WordPress component rules no control uses) and unused Instagram editor code.
+* Changed: The build takes every package bpl-tools imports from this plugin, at pinned versions, so it is the same on every machine.
 * Added: A "Clear feed cache" button on the Instagram accounts page.
 * Changed: Requires PHP 7.4. Tested up to WordPress 7.2.
 
@@ -219,7 +227,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 == Upgrade Notice ==
 
 = 1.0.10 =
-Security fixes and WordPress.org compliance. After updating, clear your page cache so pages load the new feed requests.
+Security fixes and WordPress.org compliance. After updating, clear your page cache so pages load the new feed requests. The feeds' class names now start with msfbp-: update custom CSS that targets the old names.
 
 = 1.0.7 =
 Upgrade to 1.0.7 for Black Friday promotions and latest UI improvements.
@@ -262,9 +270,10 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
 1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.10):
    `git clone --branch 1.0.10 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
    `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.1.2` (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b)
-2. Install bpl-tools' dependencies: `cd bpl-tools && npm install`
-3. Install this plugin's dependencies: `cd ../my-social-feeds && npm ci`
-4. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
+2. Install this plugin's dependencies: `cd my-social-feeds && npm ci`
+3. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
+
+bpl-tools needs no `npm install`: every package its files import comes from this plugin's node_modules, at the versions this plugin's package-lock.json pins (webpack.config.js maps them), so the build is the same on every machine.
 
 Tested with Node.js 22 and npm 10.
 
@@ -328,6 +337,24 @@ The dashboard's Demos, documentation, video and Our Plugins links open bplugins.
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: none in this plugin. Its dashboard uses the bundled-data components (PricingBase, FeatureCompareBase), so it requests nothing from bPlugins, Freemius or WordPress.org.
 
+= dnd kit =
+* Used for: the shared bpl-tools controls compiled into the blocks' editor scripts
+* Version: @dnd-kit/core 6.3.1, @dnd-kit/sortable 10.0.0, @dnd-kit/utilities 3.2.2, @dnd-kit/modifiers 9.0.0, @dnd-kit/accessibility 3.1.1
+* Source: https://github.com/clauderic/dnd-kit
+* License: MIT
+
+= Ace and react-ace =
+* Used for: the code editor control of bpl-tools, compiled into the blocks' editor scripts
+* Version: ace-builds 1.45.2, react-ace 15.0.0 (with fast-equals 5.4.8, diff-match-patch 1.0.5 and prop-types 15.8.1)
+* Source: https://github.com/ajaxorg/ace-builds, https://github.com/securingsincity/react-ace
+* License: BSD-3-Clause (Ace), MIT (react-ace, fast-equals, prop-types), Apache-2.0 (diff-match-patch)
+
+= select-pure =
+* Used for: the multiple-select control of bpl-tools, compiled into the blocks' editor scripts
+* Version: 0.6.3
+* Source: https://github.com/dudyn5ky1/select-pure
+* License: MIT
+
 = React Router =
 * Used for: the tabs of the admin dashboard
 * Version: 7.18.8 (react-router-dom), compiled into build/admin-dashboard.js
@@ -336,6 +363,6 @@ The dashboard's Demos, documentation, video and Our Plugins links open bplugins.
 
 = Immer =
 * Used for: updating block settings in the editor
-* Version: 11.2.15, compiled into the blocks' editor scripts
+* Version: 11.2.26, compiled into the blocks' editor scripts
 * Source: https://github.com/immerjs/immer
 * License: MIT

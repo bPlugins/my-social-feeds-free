@@ -2,14 +2,14 @@ $primaryColor: #4527a4;
 $secondaryColor: #8344c5;
 
 @for $i from 1 through 6 {
-	.msfbp-instagram-gallery.columns-#{$i} {
+	.msfbp-instagram-gallery.msfbp-columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 	}
 }
 
 @media (max-width: 768px) {
 	@for $i from 1 through 6 {
-		.msfbp-instagram-gallery.columns-tablet-#{$i} {
+		.msfbp-instagram-gallery.msfbp-columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 	}
@@ -17,7 +17,7 @@ $secondaryColor: #8344c5;
 
 @media (max-width: 576px) {
 	@for $i from 1 through 6 {
-		.msfbp-instagram-gallery.columns-mobile-#{$i} {
+		.msfbp-instagram-gallery.msfbp-columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 	}
@@ -35,22 +35,22 @@ $secondaryColor: #8344c5;
 		box-sizing: border-box;
 	}
 
-	.ifbInstagramFeed {
+	.msfbp-instagram-feed {
 		.msfbp-instagram-gallery {
 			display: grid;
 		}
 
-		.galleryHeader {
+		.msfbp-gallery-header {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 
-			.followBtn {
+			.msfbp-follow-btn {
 				margin-left: auto;
 			}
 		}
 
-		.galleyFooter {
+		.msfbp-galley-footer {
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -58,7 +58,7 @@ $secondaryColor: #8344c5;
 			margin-top: 20px;
 		}
 
-		.followBtn {
+		.msfbp-follow-btn {
 			text-decoration: none;
 			display: inline-block;
 			padding: 10px 20px;
@@ -92,7 +92,7 @@ $secondaryColor: #8344c5;
 			position: relative;
 			overflow: hidden;
 
-			.typeIcon {
+			.msfbp-type-icon {
 				position: absolute;
 				top: 0;
 				right: 0;
@@ -110,31 +110,31 @@ $secondaryColor: #8344c5;
 
 			&:hover {
 				figure {
-					&.zoomIn {
+					&.msfbp-zoom-in {
 						img {
 							transform: scale(1.1);
 						}
 					}
 
-					&.zoomOut {
+					&.msfbp-zoom-out {
 						img {
 							transform: scale(1);
 						}
 					}
 
-					&.rotateIn {
+					&.msfbp-rotate-in {
 						img {
 							transform: scale(1.1) rotate(3deg);
 						}
 					}
 
-					&.rotateOut {
+					&.msfbp-rotate-out {
 						img {
 							transform: scale(1) rotate(0deg);
 						}
 					}
 
-					&.shine::before {
+					&.msfbp-shine::before {
 						animation: msfbp-shine .75s;
 					}
 
@@ -158,19 +158,19 @@ $secondaryColor: #8344c5;
 				left: 0;
 			}
 
-			&.zoomOut {
+			&.msfbp-zoom-out {
 				img {
 					transform: scale(1.1);
 				}
 			}
 
-			&.rotateOut {
+			&.msfbp-rotate-out {
 				img {
 					transform: scale(1.1) rotate(3deg);
 				}
 			}
 
-			&.shine {
+			&.msfbp-shine {
 				position: relative;
 
 				&::before {
@@ -202,19 +202,19 @@ $secondaryColor: #8344c5;
 					margin: 0;
 				}
 
-				&.overlayTop p {
+				&.msfbp-overlay-top p {
 					top: 8%;
 					left: 50%;
 					transform: translate(-50%, 10%);
 				}
 
-				&.overlayCenter p {
+				&.msfbp-overlay-center p {
 					top: 50%;
 					left: 50%;
 					transform: translate(-50%, -50%);
 				}
 
-				&.overlayBottom p {
+				&.msfbp-overlay-bottom p {
 					bottom: 8%;
 					left: 50%;
 					transform: translate(-50%, 10%);
@@ -239,7 +239,7 @@ $secondaryColor: #8344c5;
 	align-items: center;
 	gap: 20px;
 
-	.profileImg {
+	.msfbp-profile-img {
 		min-width: 55px;
 		width: 55px;
 		height: 55px;
@@ -255,7 +255,7 @@ $secondaryColor: #8344c5;
 		}
 	}
 
-	.userName {
+	.msfbp-user-name {
 		font-size: 18px;
 		font-weight: bold;
 		line-height: 135%;
@@ -267,7 +267,7 @@ $secondaryColor: #8344c5;
 
 }
 
-.ifbLoading {
+.msfbp-loading {
 	font-weight: 700;
 	padding: 0;
 	margin: 0;
@@ -275,7 +275,7 @@ $secondaryColor: #8344c5;
 
 // Loading placeholder of the feed (GalleryLoading.js).
 .wp-block-bpifb-my-social-feeds {
-	.galleryLoading {
+	.msfbp-gallery-loading {
 		height: 520px;
 		overflow: hidden;
 		background: #000;
@@ -287,7 +287,7 @@ $secondaryColor: #8344c5;
 		background: linear-gradient(to right, #eee 2%, #ddd 18%, #eee 33%);
 		background-size: 1820px;
 
-		&Item {
+		&-item {
 			background: #fff;
 			position: absolute;
 			top: 0;

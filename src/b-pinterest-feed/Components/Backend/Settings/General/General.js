@@ -24,14 +24,14 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 
 		<InsertFeeds blockType={'bpf/b-pinterest-feed'} clientId={clientId} />
 
-		<PanelBody className="bPlPanelBody addRemoveItems editItem" title={__("Account Information", "my-social-feeds")} initialOpen={true}>
+		<PanelBody className="bPlPanelBody msfbp-add-remove-items msfbp-edit-item" title={__("Account Information", "my-social-feeds")} initialOpen={true}>
 
 			<TextControl className='' label={__("User Name", 'my-social-feeds')} labelPosition={__('top', 'my-social-feeds')} value={userName} placeholder={__('Enter Your User Name', 'my-social-feeds')}
 				onChange={(val) => updateObject('accountInfo', 'userName', val)} />
 
 			<TextControl className='' label={__('Board Name', 'my-social-feeds')} labelPosition={__('top', 'my-social-feeds')} value={boardName} placeholder={__('Enter Your BoardName', 'my-social-feeds')} onChange={(val) => updateObject('accountInfo', 'boardName', val)} />
 
-			<Button className='authorBtn' onClick={getData}>Fetch</Button>
+			<Button className='msfbp-author-btn' onClick={getData}>Fetch</Button>
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" title={__("Elements", "my-social-feeds")} initialOpen={false}>

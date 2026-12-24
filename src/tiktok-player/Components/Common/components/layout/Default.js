@@ -9,20 +9,20 @@ const Default = ({ videos, attributes, elId }) => {
 
     return videos?.map((feed, index) => {
         const { cover_image_url, id, title, comment_count, like_count, view_count } = feed || {};
-        return cover_image_url && <div key={index} className='feedMainArea'>
+        return cover_image_url && <div key={index} className='msfbp-feed-main-area'>
 
             <Popup index={index} elId={elId} id={id} />
 
-            <div data-msfbp-lightbox={`ttp-dialog-${elId}`} data-src={`#ttp-dialog-content-${elId}${index}`} className="feedItem msfbp-feed-item" role="button" tabIndex={0} aria-label={title || __('Open video', 'my-social-feeds')} onKeyDown={onTriggerKeyDown}>
-                <div className="feedItemImg square" >
+            <div data-msfbp-lightbox={`msfbp-tiktok-dialog-${elId}`} data-src={`#msfbp-tiktok-dialog-content-${elId}${index}`} className="msfbp-feed-item" role="button" tabIndex={0} aria-label={title || __('Open video', 'my-social-feeds')} onKeyDown={onTriggerKeyDown}>
+                <div className="msfbp-feed-item-img msfbp-square" >
                     <Image cover_image_url={cover_image_url} />
                 </div>
-                <div className="feedInfoArea">
-                    <div className="feedItemInfo">
+                <div className="msfbp-feed-info-area">
+                    <div className="msfbp-feed-item-info">
                         <TwoIcon isComment={isComment} isLike={isLike} overlyIconColor={overlyIconColor} overlyIcon={overlyIcon} comment_count={comment_count} like_count={like_count} />
                     </div>
 
-                    <div className="feedPlayCount">
+                    <div className="msfbp-feed-play-count">
                         <PlayIcon isView={isView} overlyIcon={overlyIcon} overlyIconColor={overlyIconColor} view_count={view_count} />
                     </div>
                 </div>

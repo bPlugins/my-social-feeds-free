@@ -8,7 +8,7 @@ const TweetButton = ({ attributes }) => {
         window.open(twitterUrl, '_blank');
     };
 
-    return <a onClick={handleTwitterTweet} className="etfButton">
+    return <a onClick={handleTwitterTweet} className="msfbp-twitter-button">
         {twitterIcon()}
         <span>Tweet to @{userName}</span>
     </a>

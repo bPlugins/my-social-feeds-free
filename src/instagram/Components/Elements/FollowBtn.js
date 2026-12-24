@@ -4,6 +4,6 @@ const FollowBtn = ({ attributes, username }) => {
 
 	const link = `https://www.instagram.com/${username}`;
 
-	return isFollowBtn && <a className='followBtn' href={link} target='_blank' rel='noreferrer'>{followBtnText}</a>
+	return isFollowBtn && <a className='msfbp-follow-btn' href={link} target='_blank' rel='noreferrer'>{followBtnText}</a>
 }
 export default FollowBtn;

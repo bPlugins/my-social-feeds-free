@@ -5,7 +5,7 @@ const GalleryHeader = ({ user, attributes }) => {
 	const { username } = user || {};
 	const { isProfile, isFollowBtn, isFollowBtnInFooter } = attributes;
 
-	return isProfile || (isFollowBtn && !isFollowBtnInFooter) ? <div className='galleryHeader'>
+	return isProfile || (isFollowBtn && !isFollowBtnInFooter) ? <div className='msfbp-gallery-header'>
 		<Profile attributes={attributes} user={user} />
 
 		{!isFollowBtnInFooter && <FollowBtn attributes={attributes} username={username} />}

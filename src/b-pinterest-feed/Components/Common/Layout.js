@@ -32,7 +32,7 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
   }), [elId, JSON.stringify(fancyApps)]);
 
   if (loading) {
-    return <div className='loadingArea'>{loadingIcon}</div>
+    return <div className='msfbp-loading-area'>{loadingIcon}</div>
   }
 
   const options = [
@@ -69,10 +69,10 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
     return <span></span>
   }
 
-  return <div className='mainLayout'>
+  return <div className='msfbp-main-layout'>
     {isProfile && <Profile attributes={attributes} pins={pins} />}
 
-    {isPins && <div className={`layout msfbp-layout default msfbp-default columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+    {isPins && <div className={`msfbp-layout msfbp-default msfbp-columns-${columns.desktop} msfbp-columns-tablet-${columns.tablet} msfbp-columns-mobile-${columns.mobile}`}>
       <Default pins={pins} elId={elId} />
     </div>}
   </div>

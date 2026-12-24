@@ -97,36 +97,36 @@ const InstagramSettings = ({ onBack, fetchTokens, setLoading, setTokens, tokens,
     };
 
     return (
-        <div className="settingsPage ig-settings-wrapper">
+        <div className="msfbp-settings-page msfbp-ig-settings-wrapper">
             <BackBtn onBack={onBack} />
 
-            <div className="ig-settings-card">
-                <div className="ig-settings-header">
+            <div className="msfbp-ig-settings-card">
+                <div className="msfbp-ig-settings-header">
                     <h2>{__('Instagram Settings', 'my-social-feeds')}</h2>
-                    {loading ? <span className="ig-badge"> {__('Loading...', 'my-social-feeds')}</span> :
-                        <button className="ig-add-btn" onClick={() => setShowInputBox(!showInputBox)}>
+                    {loading ? <span className="msfbp-ig-badge"> {__('Loading...', 'my-social-feeds')}</span> :
+                        <button className="msfbp-ig-add-btn" onClick={() => setShowInputBox(!showInputBox)}>
                             {showInputBox ? minus : plus}
                         </button>}
                 </div>
 
                 {/* save token html  */}
                 {showInputBox &&
-                    <div className="ig-input-row">
-                        <input type="text" className="ig-input" placeholder={__('Label here...', 'my-social-feeds')} value={accessToken?.label} onChange={(e) => setAccessToken({ ...accessToken, label: e.target.value })} />
-                        <p className="ig-help-text">{__('This name is only for your reference. It helps you identify the token later.', 'my-social-feeds')}</p>
+                    <div className="msfbp-ig-input-row">
+                        <input type="text" className="msfbp-ig-input" placeholder={__('Label here...', 'my-social-feeds')} value={accessToken?.label} onChange={(e) => setAccessToken({ ...accessToken, label: e.target.value })} />
+                        <p className="msfbp-ig-help-text">{__('This name is only for your reference. It helps you identify the token later.', 'my-social-feeds')}</p>
 
-                        <input type="password" autoComplete="off" className="ig-input" placeholder={__('Access token...', 'my-social-feeds')} value={accessToken?.value} onChange={(e) => setAccessToken({ ...accessToken, value: e.target.value })} />
-                        <p className="ig-help-text">
+                        <input type="password" autoComplete="off" className="msfbp-ig-input" placeholder={__('Access token...', 'my-social-feeds')} value={accessToken?.value} onChange={(e) => setAccessToken({ ...accessToken, value: e.target.value })} />
+                        <p className="msfbp-ig-help-text">
                             {__('Paste your Instagram access token here. This token is required to fetch feeds.', 'my-social-feeds')}{' '}
                             <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started" target="_blank" rel="noreferrer">{__('Learn how to get it.', 'my-social-feeds')}</a>
                         </p>
-                        <button className="ig-btn ig-btn-primary" onClick={handleSaveToken}>{__('Save', 'my-social-feeds')}</button>
+                        <button className="msfbp-ig-btn msfbp-ig-btn-primary" onClick={handleSaveToken}>{__('Save', 'my-social-feeds')}</button>
                     </div>}
-                {successMsg && <div className="ig-success-msg" role="status">{successMsg}</div>}
-                {errorMsg && <div className="ig-error-msg" role="alert">{errorMsg}</div>}
+                {successMsg && <div className="msfbp-ig-success-msg" role="status">{successMsg}</div>}
+                {errorMsg && <div className="msfbp-ig-error-msg" role="alert">{errorMsg}</div>}
                 {!showInputBox && <>
                     <Table blockType="instagram" ValueName={__('Access Token', 'my-social-feeds')} tokens={tokens} handleDeleteToken={handleDeleteToken} />
-                    {tokens?.length > 0 && <button type="button" className="ig-btn" onClick={handleClearCache}>{__('Clear feed cache', 'my-social-feeds')}</button>}
+                    {tokens?.length > 0 && <button type="button" className="msfbp-ig-btn" onClick={handleClearCache}>{__('Clear feed cache', 'my-social-feeds')}</button>}
                 </>}
             </div>
         </div>

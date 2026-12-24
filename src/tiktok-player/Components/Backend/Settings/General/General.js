@@ -20,7 +20,7 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
         <InsertFeeds blockType={"ttp/tiktok-player"} clientId={clientId} />
 
         <PanelBody className='bPlPanelBody' title={__('Select Account', 'my-social-feeds')}>
-            {accounts?.length > 0 && <div className='ttpAuthorization'>
+            {accounts?.length > 0 && <div className='msfbp-authorization'>
 
                 <SelectControl value={selectedAccountId || ''}
                     options={[
@@ -30,14 +30,14 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                             value: acc.account_id,
                         })),]} onChange={(value) => { setAttributes({ selectedAccountId: value, }); }} />
 
-                <div className="cacheArea">
-                    <Button className='ttpAuthBtn' disabled={loading} onClick={handleCacheClear}>
-                        {__('Clear Cache', 'my-social-feeds')} {loading && <h3 className='wppLoading'><Spinner /></h3>} </Button>
+                <div className="msfbp-cache-area">
+                    <Button className='msfbp-auth-btn' disabled={loading} onClick={handleCacheClear}>
+                        {__('Clear Cache', 'my-social-feeds')} {loading && <h3 className='msfbp-wpp-loading'><Spinner /></h3>} </Button>
                 </div>
             </div>}
 
         </PanelBody>
-        <PanelBody className='bPlPanelBody ttpPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
+        <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
             {/* Profile  */}
             <ToggleControl className={`mt20`} label={__('Profile', 'my-social-feeds')} checked={isProfile} onChange={(val) => setAttributes({ isProfile: val })} />
 
@@ -97,7 +97,7 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                     <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
             </PanelBody>
 
-            <PanelBody className='bPlPanelBody ttpPanelBody' title={__('Video Overly', 'my-social-feeds')} initialOpen={false}>
+            <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Video Overly', 'my-social-feeds')} initialOpen={false}>
                 <ToggleControl label={__('Show Like ', 'my-social-feeds')} className='mt20' checked={isLike} onChange={(val) => { setAttributes({ isLike: val }); }} />
 
                 <ToggleControl label={__('Show Comment ', 'my-social-feeds')} className='mt20' checked={isComment} onChange={(val) => { setAttributes({ isComment: val }); }} />

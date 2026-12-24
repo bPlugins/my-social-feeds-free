@@ -68,29 +68,29 @@ const AuthorizationSettings = () => {
     }
 
     return (
-        <div className="bPlDashboardBox configureMain">
-            <h1 className='header_title'>{__('Accounts', 'my-social-feeds')}</h1>
+        <div className="bPlDashboardBox msfbp-configure-main">
+            <h1 className='msfbp-header-title'>{__('Accounts', 'my-social-feeds')}</h1>
             {screen === "main" && (
-                <div className="tabSmartGrid">
+                <div className="msfbp-tab-smart-grid">
                     {tabs.map((tab) => (
-                        <div key={tab.name} className="smartCard" onClick={() => setScreen(tab.screen)}>
+                        <div key={tab.name} className="msfbp-smart-card" onClick={() => setScreen(tab.screen)}>
 
-                            <div className="cardTopRight">
+                            <div className="msfbp-card-top-right">
                                 {tab.accounts > 0 ? (
                                     <>
-                                        <span className="statusChip connected">
+                                        <span className="msfbp-status-chip msfbp-connected">
                                             {__('Connected', 'my-social-feeds')}
                                         </span>
-                                        <span className="accountCountBadge">{tab.accounts}</span>
+                                        <span className="msfbp-account-count-badge">{tab.accounts}</span>
                                     </>
                                 ) : (
-                                    <span className="statusChip notConnected">
+                                    <span className="msfbp-status-chip msfbp-not-connected">
                                         {__('Not connected', 'my-social-feeds')}
                                     </span>
                                 )}
                             </div>
 
-                            <div className="cardIcon">{tab.icon}</div>
+                            <div className="msfbp-card-icon">{tab.icon}</div>
                             <h3>{tab.name}</h3>
                             <p>{__('Click to configure your', 'my-social-feeds')} {tab.name} {__('account.', 'my-social-feeds')}</p>
 

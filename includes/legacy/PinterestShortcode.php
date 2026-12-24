@@ -72,18 +72,18 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 		wp_enqueue_script( self::HANDLE );
 
 		++$this->instance;
-		$element_id = 'bpfeed-' . $post_id . '-' . $this->instance;
+		$element_id = 'msfbp-pinfeed-' . $post_id . '-' . $this->instance;
 
-		$classes = [ 'bpfeed-feed', 'bpfeed-layout-default' ];
+		$classes = [ 'msfbp-pinfeed-feed', 'msfbp-pinfeed-layout-default' ];
 		if ( $feed['isOverly'] ) {
-			$classes[] = 'bpfeed-has-overlay';
+			$classes[] = 'msfbp-pinfeed-has-overlay';
 		}
 		if ( $feed['isTransform'] ) {
-			$classes[] = 'bpfeed-has-zoom';
+			$classes[] = 'msfbp-pinfeed-has-zoom';
 		}
 
 		return sprintf(
-			'<div id="%1$s" class="%2$s" style="%3$s" data-bpfeed="%4$s"><div class="bpfeed-items"></div><p class="bpfeed-message" role="status" hidden></p></div>',
+			'<div id="%1$s" class="%2$s" style="%3$s" data-msfbp-pinfeed="%4$s"><div class="msfbp-pinfeed-items"></div><p class="msfbp-pinfeed-message" role="status" hidden></p></div>',
 			esc_attr( $element_id ),
 			esc_attr( implode( ' ', $classes ) ),
 			esc_attr( $this->style_properties( $feed ) ),
@@ -103,17 +103,17 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 		$border = $feed['border'];
 
 		$properties = [
-			'--bpfeed-columns'        => (int) $feed['column'],
-			'--bpfeed-columns-tablet' => (int) $feed['col_tablet'],
-			'--bpfeed-columns-mobile' => (int) $feed['col_mobile'],
-			'--bpfeed-row-gap'        => (int) $feed['bpinterest_row_gap'] . 'px',
-			'--bpfeed-column-gap'     => (int) $feed['bpinterest_col_gap'] . 'px',
-			'--bpfeed-ratio'          => $ratios[ $feed['ratio'] ],
-			'--bpfeed-overlay'        => $feed['overlyColor'],
-			'--bpfeed-border-width'   => sprintf( '%dpx %dpx %dpx %dpx', $border['top'], $border['right'], $border['bottom'], $border['left'] ),
-			'--bpfeed-border-style'   => $border['style'],
-			'--bpfeed-border-color'   => $border['color'],
-			'--bpfeed-radius'         => (int) $feed['borderRadius'] . 'px',
+			'--msfbp-pinfeed-columns'        => (int) $feed['column'],
+			'--msfbp-pinfeed-columns-tablet' => (int) $feed['col_tablet'],
+			'--msfbp-pinfeed-columns-mobile' => (int) $feed['col_mobile'],
+			'--msfbp-pinfeed-row-gap'        => (int) $feed['bpinterest_row_gap'] . 'px',
+			'--msfbp-pinfeed-column-gap'     => (int) $feed['bpinterest_col_gap'] . 'px',
+			'--msfbp-pinfeed-ratio'          => $ratios[ $feed['ratio'] ],
+			'--msfbp-pinfeed-overlay'        => $feed['overlyColor'],
+			'--msfbp-pinfeed-border-width'   => sprintf( '%dpx %dpx %dpx %dpx', $border['top'], $border['right'], $border['bottom'], $border['left'] ),
+			'--msfbp-pinfeed-border-style'   => $border['style'],
+			'--msfbp-pinfeed-border-color'   => $border['color'],
+			'--msfbp-pinfeed-radius'         => (int) $feed['borderRadius'] . 'px',
 		];
 
 		$css = '';
