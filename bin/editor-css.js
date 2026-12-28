@@ -1,18 +1,15 @@
 // Webpack plugin for the blocks' editor CSS (index.css) and the dashboard CSS: bpl-tools and WordPress component rules this plugin
-// never uses, or that would change every block in the editor, are left out, and the bpl-tools spacing classes (.mt10, .gap5…)
-// apply only in this plugin's own sidebar panels and popovers.
+// never uses are left out, with the spacing classes (.bPlMT10, .bPlGap5…) the plugin's scripts do not use.
 const postcss = require('postcss');
 
 // .bPlColorPalette is the Global Colors palette, shown only when a plugin enables bpl-tools' Global Colors; this one does not.
-const UNUSED = /\.bPl(InspectorInfo|NowEditing|MediaArea|MediaPlaceholder|VideoModal|AutoTab|ColorPopover|ColorPalette)\b|svg\.bPlBlockIcon|\.edit-post-visual-editor \.editor-styles-wrapper|\[data-align=full\]|\.components-button\.has-icon \.dashicon\b|\.CalendarDay|\.DayPicker|\.css-[a-z0-9]+-/;
+const UNUSED = /\.bPl(InspectorInfo|NowEditing|MediaArea|MediaPlaceholder|VideoModal|AutoTab|ColorPopover|ColorPalette)\b|svg\.bPlBlockIcon|\.CalendarDay|\.DayPicker|\.css-[a-z0-9]+-/;
 const DASHBOARD_UNUSED = /\.bPlVideoModal|\.pricingLicense/;
-const SPACING = /^\.(mt|mb|ml|mr|gap)\d+$/;
 // Classes a rule is kept for only when the CSS file's own script uses them (as a whole word): bpl-tools utilities and
 // components this plugin may or may not use. .fcPlanPro is not listed: its name is built at run time (fcPlan + plan name).
-const IF_USED = /^(flex\d|(mt|mb|ml|mr|gap)\d+|bPlToolbar|bPlItemsPopover|bPlBlockContentPopovers|bPlCustomPopover\w*|addItem|duplicateItem|itemAction|removeItem|helpTooltip|mini|bplItemTitle|bPlColorPalette\w*)$/;
+const IF_USED = /^(flex\d|bPl(MT|MB|ML|MR|Gap)\d+|bPlToolbar|bPlItemsPopover|bPlBlockContentPopovers|bPlCustomPopover\w*|addItem|duplicateItem|itemAction|removeItem|helpTooltip|mini|bplItemTitle|bPlColorPalette\w*)$/;
 const DASHBOARD_IF_USED = /^(bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|pricingFeatureCheck|pricingMultiPlanFeatures|pricingLoadingSpinner|fcSpinner)$/;
 const usedIn = (js, name) => new RegExp(`(^|[^\\w-])${name}(?![\\w-])`).test(js);
-const SCOPE = ':is(.bPlPanelBody, .bPlDropdownPopover, .bPlItemsPopover, .bPlCustomPopoverWrapper, .bPlBlockContentPopovers)';
 
 class EditorCss {
 	apply(compiler) {
@@ -35,8 +32,7 @@ class EditorCss {
 
 						const selectors = rule.selectors
 							.map(sel => sel.trim())
-							.filter(sel => !unused.test(sel) && !deadClass(sel))
-							.map(sel => !dashboard && SPACING.test(sel) ? `${SCOPE} ${sel}` : sel);
+							.filter(sel => !unused.test(sel) && !deadClass(sel));
 
 						if (selectors.length) {
 							rule.selectors = selectors;

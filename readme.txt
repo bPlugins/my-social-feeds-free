@@ -163,6 +163,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * Fixed: The TikTok block's Help panel links to this plugin's documentation and reviews.
 * Changed: The remaining texts of the block chooser, the shortcode box, the Pinterest and Twitter blocks and the dashboard can be translated.
 * Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.
+* Update: bpl-tools 3.2.1, the edition for WordPress.org plugins, which holds no Pro code.
 
 = 1.0.10 - 22 December, 2026 =
 * Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.
@@ -258,7 +259,7 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
 
 1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.11):
    `git clone --branch 1.0.11 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
-   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.1.2` (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b)
+   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.2.1` (commit 93af000cb54068cdc6f34dc1281ecd9a879fc639)
 2. Install this plugin's dependencies: `cd my-social-feeds && npm ci`
 3. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
 
@@ -326,7 +327,7 @@ The images in public/images/ (plugin icon and dashboard illustration) are bPlugi
 
 
 = bpl-tools =
-* Version: 3.1.2 (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b), compiled into `build/`. See "Building from source".
+* Version: 3.2.1 (commit 93af000cb54068cdc6f34dc1281ecd9a879fc639), compiled into `build/`. See "Building from source".
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.

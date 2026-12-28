@@ -62,10 +62,10 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 						type && <>
 							<PanelBody className='bPlPanelBody' title={__('Twitter Feed', 'my-social-feeds')}>
 
-								<SelectControl className='mt20' label={__('Type', 'my-social-feeds')} labelPosition='left' value={isFreeType ? type : ''} onChange={val => setAttributes({ type: val })} options={isFreeType ? types : [{ label: __('Choose a feed type', 'my-social-feeds'), value: '' }, ...types]} />
+								<SelectControl className='bPlMT20' label={__('Type', 'my-social-feeds')} labelPosition='left' value={isFreeType ? type : ''} onChange={val => setAttributes({ type: val })} options={isFreeType ? types : [{ label: __('Choose a feed type', 'my-social-feeds'), value: '' }, ...types]} />
 
 								{['timeline', 'follow', 'tweet'].includes(type) && <>
-									<Label className='mb5'>{__('Username:', 'my-social-feeds')}</Label>
+									<Label className='bPlMB5'>{__('Username:', 'my-social-feeds')}</Label>
 									<TextControl value={userName} onChange={val => setAttributes({ userName: val })} />
 								</>}
 							</PanelBody>
@@ -73,16 +73,16 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 							{'timeline' === type && <PanelBody className='bPlPanelBody' title={__('Config', 'my-social-feeds')} initialOpen={false}>
 								<UnitControl label={__('Width:', 'my-social-feeds')} labelPosition='left' value={width} onChange={val => updateObj('config', 'width', val)} units={[pxUnit(610), emUnit(35), perUnit(100)]} />
 
-								<UnitControl className='mt20' label={__('Height:', 'my-social-feeds')} labelPosition='left' value={height} onChange={val => updateObj('config', 'height', val)} units={[pxUnit(500), emUnit(30), vhUnit(80)]} />
+								<UnitControl className='bPlMT20' label={__('Height:', 'my-social-feeds')} labelPosition='left' value={height} onChange={val => updateObj('config', 'height', val)} units={[pxUnit(500), emUnit(30), vhUnit(80)]} />
 
-								<SelectControl className='mt20' label={__('Scrolling?', 'my-social-feeds')} labelPosition='left' value={scrolling} onChange={val => updateObj('config', 'scrolling', val)} options={yesNoOptions} />
+								<SelectControl className='bPlMT20' label={__('Scrolling?', 'my-social-feeds')} labelPosition='left' value={scrolling} onChange={val => updateObj('config', 'scrolling', val)} options={yesNoOptions} />
 
-								<SelectControl className='mt20' label={__('Theme', 'my-social-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
+								<SelectControl className='bPlMT20' label={__('Theme', 'my-social-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
 							</PanelBody>}
 
 
 							{'tweet' === type && <PanelBody className='bPlPanelBody msfbp-add-remove-items msfbp-edit-item' title={__('Tweet Button', 'my-social-feeds')}>
-								<Label className='mb5'>{__('Tweet Text:', 'my-social-feeds')}</Label>
+								<Label className='bPlMB5'>{__('Tweet Text:', 'my-social-feeds')}</Label>
 								<TextControl value={tweetText} onChange={val => updateObj('button', 'tweetText', val)} />
 
 							</PanelBody>}
@@ -107,11 +107,11 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 							{['follow', 'tweet'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Button', 'my-social-feeds')}>
 								<UnitControl label={__('Icon Width:', 'my-social-feeds')} labelPosition='left' value={icon.width} onChange={val => updateObj('button', 'icon', val, 'width')} units={[pxUnit(28)]} />
 
-								<UnitControl className='mt20' label={__('Icon Height:', 'my-social-feeds')} labelPosition='left' value={icon.height} onChange={val => updateObj('button', 'icon', val, 'height')} units={[pxUnit(20)]} />
+								<UnitControl className='bPlMT20' label={__('Icon Height:', 'my-social-feeds')} labelPosition='left' value={icon.height} onChange={val => updateObj('button', 'icon', val, 'height')} units={[pxUnit(20)]} />
 
-								<Typography className='mt20' label={__('Typography:', 'my-social-feeds')} value={typo} onChange={val => updateObj('button', 'typo', val)} defaults={{ fontSize: { desktop: 14 } }} />
+								<Typography className='bPlMT20' label={__('Typography:', 'my-social-feeds')} value={typo} onChange={val => updateObj('button', 'typo', val)} defaults={{ fontSize: { desktop: 14 } }} />
 
-								<ColorsControl className='mt20' label={__('Colors:', 'my-social-feeds')} value={colors} onChange={val => updateObj('button', 'colors', val)} defaults={{ color: "#fff", bg: "#1d9bf0" }} />
+								<ColorsControl className='bPlMT20' label={__('Colors:', 'my-social-feeds')} value={colors} onChange={val => updateObj('button', 'colors', val)} defaults={{ color: "#fff", bg: "#1d9bf0" }} />
 
 								<br />
 

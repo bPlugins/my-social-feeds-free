@@ -35,8 +35,8 @@ module.exports = {
 		...defaultConfig.module,
 		rules: [
 			...rules,
-			// bpl-tools' crown and padlock icons become neutral ones in this build (see bin/icon-loader.js).
-			{ test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/, enforce: 'pre', use: [require.resolve('./bin/icon-loader')] },
+			// bpl-tools' padlock icon becomes a shield in this build (see bin/icon-loader.js).
+			{ test: /bpl-tools[\\/]Admin[\\/]utils[\\/]icons\.js$/, enforce: 'pre', use: [require.resolve('./bin/icon-loader')] },
 			// Lets the minifier drop bpl-tools' unused SVG sanitizer (see bin/pure-loader.js).
 			{ test: /bpl-tools[\\/]utils[\\/]common\.js$/, enforce: 'pre', use: [require.resolve('./bin/pure-loader')] },
 		],

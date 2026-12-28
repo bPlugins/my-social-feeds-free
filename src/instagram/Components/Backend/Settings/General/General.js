@@ -42,7 +42,7 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
 
             {/* <div className='msfHelpLine'>
 
-                <Label className='mb5'>{__('Access Token:', 'my-social-feeds')}</Label>
+                <Label className='bPlMB5'>{__('Access Token:', 'my-social-feeds')}</Label>
                 <a href='https://www.youtube.com/watch?v=9zLjvdAV60A' target='_blank' rel='noreferrer'>{__('Help', 'my-social-feeds')}</a>
             </div> */}
             {/* <TextControl value={accessToken[0]} onChange={val => setAttributes({ accessToken: [val] })} /> */}
@@ -53,7 +53,7 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
             <p className="msfbp-ig-help-text">{__('Select an account or create multiple accounts from Instagram Settings.', 'my-social-feeds')} <a href={redirect} target="_blank" rel="noreferrer" > {__('Create an account', 'my-social-feeds')} </a> </p>
 
 
-            <PanelRow className='msfbp-cache-time-row mt20'>
+            <PanelRow className='msfbp-cache-time-row bPlMT20'>
                 <Label className=''>{__('Cache Time:', 'my-social-feeds')}</Label>
                 <NumberControl value={cacheTime} onChange={val => { setAttributes({ cacheTime: parseInt(val) }); remLocal(`ifbData-${cId}`); }} />
                 <SelectControl value={cacheTimePeriod} onChange={val => { setAttributes({ cacheTimePeriod: val }); remLocal(`ifbData-${cId}`); }} options={timePeriods} />
@@ -61,22 +61,22 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Layout Settings', 'my-social-feeds')} initialOpen={false}>
-            <Label className='mb5'>{__('Item Visible:', 'my-social-feeds')}</Label>
+            <Label className='bPlMB5'>{__('Item Visible:', 'my-social-feeds')}</Label>
             <RangeControl value={itemVisible} onChange={val => {
                 setAttributes({ itemVisible: val });
                 setPageNumber(1);
             }} min={1} max={100} step={1} />
 
 
-            <PanelRow className='mt20'>
-                <Label className='mb5'>{__('Columns:', 'my-social-feeds')}</Label>
+            <PanelRow className='bPlMT20'>
+                <Label className='bPlMB5'>{__('Columns:', 'my-social-feeds')}</Label>
                 <BDevice device={device} onChange={val => setDevice(val)} />
             </PanelRow>
             <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-            <UnitControl className='mt20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+            <UnitControl className='bPlMT20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-            <UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+            <UnitControl className='bPlMT20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
         </PanelBody>
     </>
 }

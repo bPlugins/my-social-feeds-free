@@ -11,7 +11,7 @@ const Elements = ({ attributes, setAttributes, }) => {
         <PanelBody className='bPlPanelBody' title={__('Gallery Item', 'my-social-feeds')}>
             <ToggleControl label={__('Open the post on Instagram', 'my-social-feeds')} checked={isLink} onChange={val => setAttributes({ isLink: val })} />
 
-            {isLink && <ToggleControl className='mt10' label={__('Open in a new tab', 'my-social-feeds')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />}
+            {isLink && <ToggleControl className='bPlMT10' label={__('Open in a new tab', 'my-social-feeds')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />}
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
@@ -23,9 +23,9 @@ const Elements = ({ attributes, setAttributes, }) => {
             <ToggleControl label={__('Show Follow Button', 'my-social-feeds')} checked={isFollowBtn}
                 onChange={val => setAttributes({ isFollowBtn: val })} />
 
-            {isFollowBtn && <ToggleControl className='mt10' label={__('Follow Button In Footer', 'my-social-feeds')} checked={isFollowBtnInFooter} onChange={val => setAttributes({ isFollowBtnInFooter: val })} />}
+            {isFollowBtn && <ToggleControl className='bPlMT10' label={__('Follow Button In Footer', 'my-social-feeds')} checked={isFollowBtnInFooter} onChange={val => setAttributes({ isFollowBtnInFooter: val })} />}
 
-            {isFollowBtn && <TextControl className='mt10' label={__('Follow Button Text', 'my-social-feeds')} value={followBtnText}
+            {isFollowBtn && <TextControl className='bPlMT10' label={__('Follow Button Text', 'my-social-feeds')} value={followBtnText}
                 onChange={val => setAttributes({ profileInfo: { ...profileInfo, followBtnText: val } })} />}
         </PanelBody>
 
@@ -38,7 +38,7 @@ const Elements = ({ attributes, setAttributes, }) => {
         <PanelBody className='bPlPanelBody' title={__('Load More Button', 'my-social-feeds')} initialOpen={false}>
             <ToggleControl label={__('Show Load More', 'my-social-feeds')} checked={isLoadMore}
                 onChange={val => setAttributes({ isLoadMore: val })} />
-            <TextControl className='mt10' label={__('Load More Text', 'my-social-feeds')} value={loadMore?.text}
+            <TextControl className='bPlMT10' label={__('Load More Text', 'my-social-feeds')} value={loadMore?.text}
                 onChange={val => setAttributes({ loadMore: { ...loadMore, text: val } })} />
         </PanelBody>
     </>

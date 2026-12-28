@@ -484,7 +484,8 @@ export const welcomeInfo = (adminUrl) => ({
                 'Changed: The Peekbox lightbox styles apply only to its dialog, so a link or text with the class peekbox no longer covers the page. Each feed on a page has its own ids.',
                 'Fixed: The TikTok block\'s Help panel links to this plugin\'s documentation and reviews.',
                 'Changed: The remaining texts of the block chooser, the shortcode box, the Pinterest and Twitter blocks and the dashboard can be translated.',
-                'Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.'
+                'Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.',
+                'Update: bpl-tools 3.2.1, the edition for WordPress.org plugins, which holds no Pro code.'
             ]
         },
         {

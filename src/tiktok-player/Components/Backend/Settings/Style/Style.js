@@ -16,16 +16,16 @@ const Style = ({ attributes, setAttributes }) => {
             <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
 
                 {/* profile Alignment  */}
-                <SelectControl className='mt15 mb15' labelPosition='side' label={__('Alignment', 'my-social-feeds')} value={profileAlignment}
+                <SelectControl className='bPlMT15 bPlMB15' labelPosition='side' label={__('Alignment', 'my-social-feeds')} value={profileAlignment}
                     onChange={(val) => setAttributes({ profileAlignment: val })} options={options.alignSelect}
                     __nextHasNoMarginBottom
                 />
 
                 {/* Background Color  */}
-                <ColorControl className="mb10" label={__('Background Color', 'my-social-feeds')} value={profilebgColor} onChange={val => setAttributes({ profilebgColor: val })} defaultColor={{ color: '#000' }} />
+                <ColorControl className="bPlMB10" label={__('Background Color', 'my-social-feeds')} value={profilebgColor} onChange={val => setAttributes({ profilebgColor: val })} defaultColor={{ color: '#000' }} />
 
                 {/* Global Color  */}
-                <ColorControl className="mb10" label={__('Color', 'my-social-feeds')} value={globalPColor}
+                <ColorControl className="bPlMB10" label={__('Color', 'my-social-feeds')} value={globalPColor}
                     onChange={(val) =>
                         setAttributes({
                             globalPColor: val,
@@ -44,7 +44,7 @@ const Style = ({ attributes, setAttributes }) => {
             {isDisplayName &&
                 <PanelBody className='bPlPanelBody' title={__('Name', 'my-social-feeds')} initialOpen={false}>
 
-                    <Typography className='mt20' label={__('Typography', 'my-social-feeds')} value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} defaults={{ fontSize: 18 }} produce={produce} />
+                    <Typography className='bPlMT20' label={__('Typography', 'my-social-feeds')} value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} defaults={{ fontSize: 18 }} produce={produce} />
 
                     <ColorControl label={__('Color', 'my-social-feeds')} value={displayNameColor} onChange={val => setAttributes({ displayNameColor: val })} defaultColor={{ color: '#fff' }} />
                 </PanelBody>}
@@ -52,9 +52,9 @@ const Style = ({ attributes, setAttributes }) => {
             {isShareBtn &&
                 <PanelBody className='bPlPanelBody msfbp-share-panel-body' title={__('Share Button', 'my-social-feeds')} initialOpen={false}>
 
-                    <TextControl label={__('Text', 'my-social-feeds')} className='mt15 msfbp-share-btn' value={shareBtn} onChange={(val) => setAttributes({ shareBtn: val })} />
+                    <TextControl label={__('Text', 'my-social-feeds')} className='bPlMT15 msfbp-share-btn' value={shareBtn} onChange={(val) => setAttributes({ shareBtn: val })} />
 
-                    <Typography className='mt20 mb20' label={__('Typography:', 'my-social-feeds')} value={shareBtnTypo} onChange={val => setAttributes({ shareBtnTypo: val })} defaults={{ fontSize: 12 }} produce={produce} />
+                    <Typography className='bPlMT20 bPlMB20' label={__('Typography:', 'my-social-feeds')} value={shareBtnTypo} onChange={val => setAttributes({ shareBtnTypo: val })} defaults={{ fontSize: 12 }} produce={produce} />
 
                     <BoxControl label={__('Padding', 'my-social-feeds')} values={btnPadding} onChange={val => setAttributes({ btnPadding: val })} units={[pxUnit(3), emUnit(2)]} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} />
 
@@ -69,14 +69,14 @@ const Style = ({ attributes, setAttributes }) => {
 
                     <ColorControl label={__('Text Color', 'my-social-feeds')} value={TextColor} onChange={val => setAttributes({ TextColor: val })} defaultColor='#ffffffbf' />
 
-                    <Typography className='mt20' label={__('Typography:', 'my-social-feeds')} value={InfoTypo} onChange={val => setAttributes({ InfoTypo: val })} produce={produce} />
+                    <Typography className='bPlMT20' label={__('Typography:', 'my-social-feeds')} value={InfoTypo} onChange={val => setAttributes({ InfoTypo: val })} produce={produce} />
                 </PanelBody>}
 
                 {isBio &&
                     <PanelBody className='bPlPanelBody' title={__('Biography', 'my-social-feeds')} initialOpen={false}>
                         <ColorControl label={__('Color', 'my-social-feeds')} value={bioColor} onChange={val => setAttributes({ bioColor: val })} defaultColor='#fff' />
 
-                        <Typography className='mt20' label={__('Typography', 'my-social-feeds')} value={bioTypo} onChange={val => setAttributes({ bioTypo: val })} defaults={{ fontSize: 17 }} produce={produce} />
+                        <Typography className='bPlMT20' label={__('Typography', 'my-social-feeds')} value={bioTypo} onChange={val => setAttributes({ bioTypo: val })} defaults={{ fontSize: 17 }} produce={produce} />
                     </PanelBody>
                 }
         </>}
@@ -90,13 +90,13 @@ const Style = ({ attributes, setAttributes }) => {
         {/* profile Condition End */}
         {isVideos && <>
             <PanelBody className='bPlPanelBody msfbp-share-panel-body' title={__('Load More', 'my-social-feeds')} initialOpen={false}>
-                <TextControl label={__('Text', 'my-social-feeds')} className='mt15 msfbp-share-btn' value={loadMoreBtn} onChange={(val) => setAttributes({ loadMoreBtn: val })} />
+                <TextControl label={__('Text', 'my-social-feeds')} className='bPlMT15 msfbp-share-btn' value={loadMoreBtn} onChange={(val) => setAttributes({ loadMoreBtn: val })} />
             </PanelBody>
 
             <PanelBody className='bPlPanelBody' title={__('Overly', 'my-social-feeds')} initialOpen={false}>
-                <ColorControl className="mt10 mb10" label={__('Color', 'my-social-feeds')} value={overlyColor} onChange={val => setAttributes({ overlyColor: val })} />
+                <ColorControl className="bPlMT10 bPlMB10" label={__('Color', 'my-social-feeds')} value={overlyColor} onChange={val => setAttributes({ overlyColor: val })} />
 
-                <ColorControl className="mt10 mb10" label={__('Icon Color', 'my-social-feeds')} value={overlyIconColor} onChange={val => setAttributes({ overlyIconColor: val })} defaultColor='#fff' />
+                <ColorControl className="bPlMT10 bPlMB10" label={__('Icon Color', 'my-social-feeds')} value={overlyIconColor} onChange={val => setAttributes({ overlyIconColor: val })} defaultColor='#fff' />
 
                 <RangeControl label={__('Icon size', 'my-social-feeds')} value={overlyIcon?.size} onChange={(val) => { setAttributes({ overlyIcon: { ...overlyIcon, size: val } }) }} min={1} max={100} />
 
@@ -108,7 +108,7 @@ const Style = ({ attributes, setAttributes }) => {
 
             <PanelBody className='bPlPanelBody' title={__('Button', 'my-social-feeds')} initialOpen={false}>
 
-                <Typography className='mt20' label={__('Typography', 'my-social-feeds')} value={btnTypo} onChange={val => setAttributes({ btnTypo: val })} produce={produce} />
+                <Typography className='bPlMT20' label={__('Typography', 'my-social-feeds')} value={btnTypo} onChange={val => setAttributes({ btnTypo: val })} produce={produce} />
 
                 <ColorsControl className='' label={__('Colors', 'my-social-feeds')} value={loadMoreBtnColors} onChange={val => setAttributes({ loadMoreBtnColors: val })} defaults={{ color: '#fff', bg: '#4527a4' }} />
 

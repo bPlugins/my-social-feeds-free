@@ -18,9 +18,9 @@ const Style = ({ attributes, setAttributes, updateObj }) => {
         <PanelBody className='bPlPanelBody' title={__('Feed', 'my-social-feeds')}>
             <Background label={__('Background:', 'my-social-feeds')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-            <SpaceControl className='mt20' label={__('Padding:', 'my-social-feeds')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '15px', horizontal: '15px' }} />
+            <SpaceControl className='bPlMT20' label={__('Padding:', 'my-social-feeds')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '15px', horizontal: '15px' }} />
 
-            <BorderControl className='mt20' label={__('Border:', 'my-social-feeds')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
+            <BorderControl className='bPlMT20' label={__('Border:', 'my-social-feeds')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
         </PanelBody>
 
         {isProfile && <PanelBody className='bPlPanelBody' title={__('Profile', 'my-social-feeds')} initialOpen={false}>

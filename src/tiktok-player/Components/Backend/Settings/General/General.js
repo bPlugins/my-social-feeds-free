@@ -39,41 +39,41 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
         </PanelBody>
         <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
             {/* Profile  */}
-            <ToggleControl className={`mt20`} label={__('Profile', 'my-social-feeds')} checked={isProfile} onChange={(val) => setAttributes({ isProfile: val })} />
+            <ToggleControl className={`bPlMT20`} label={__('Profile', 'my-social-feeds')} checked={isProfile} onChange={(val) => setAttributes({ isProfile: val })} />
 
             {isProfile && <>
-                <ToggleControl label={__('Profile Image', 'my-social-feeds')} className='mt20' checked={isProfileImg}
+                <ToggleControl label={__('Profile Image', 'my-social-feeds')} className='bPlMT20' checked={isProfileImg}
                     onChange={(val) => { setAttributes({ isProfileImg: val }); }}
                 />
-                <ToggleControl label={__('Display Name', 'my-social-feeds')} className='mt20' checked={isDisplayName}
+                <ToggleControl label={__('Display Name', 'my-social-feeds')} className='bPlMT20' checked={isDisplayName}
                     onChange={(val) => { setAttributes({ isDisplayName: val }); }} />
 
-                <ToggleControl className='mt20' label={__('Share button', 'my-social-feeds')} checked={isShareBtn} onChange={(val) => { setAttributes({ isShareBtn: val }); }} />
+                <ToggleControl className='bPlMT20' label={__('Share button', 'my-social-feeds')} checked={isShareBtn} onChange={(val) => { setAttributes({ isShareBtn: val }); }} />
 
-                <ToggleControl label={__('Following', 'my-social-feeds')} className='mt20' checked={isFollowing}
+                <ToggleControl label={__('Following', 'my-social-feeds')} className='bPlMT20' checked={isFollowing}
                     onChange={(val) => { setAttributes({ isFollowing: val }); }} />
 
-                <ToggleControl label={__('Followers', 'my-social-feeds')} className='mt20' checked={isFollowers}
+                <ToggleControl label={__('Followers', 'my-social-feeds')} className='bPlMT20' checked={isFollowers}
                     onChange={(val) => { setAttributes({ isFollowers: val }); }} />
 
-                <ToggleControl label={__('Total Like', 'my-social-feeds')} className='mt20' checked={isTotalLike} onChange={(val) => { setAttributes({ isTotalLike: val }); }} />
+                <ToggleControl label={__('Total Like', 'my-social-feeds')} className='bPlMT20' checked={isTotalLike} onChange={(val) => { setAttributes({ isTotalLike: val }); }} />
 
-                <ToggleControl label={__('Biography', 'my-social-feeds')} className='mt20' checked={isBio}
+                <ToggleControl label={__('Biography', 'my-social-feeds')} className='bPlMT20' checked={isBio}
                     onChange={(val) => { setAttributes({ isBio: val }); }} />
             </>}
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Content/Videos', 'my-social-feeds')} initialOpen={false}>
 
-            <ToggleControl className={`mt20`} label={__('Videos', 'my-social-feeds')} checked={isVideos} onChange={(val) => setAttributes({ isVideos: val })} />
+            <ToggleControl className={`bPlMT20`} label={__('Videos', 'my-social-feeds')} checked={isVideos} onChange={(val) => setAttributes({ isVideos: val })} />
 
-            <ToggleControl label={__('Load More', 'my-social-feeds')} className='mt20' checked={isBtn?.loadMore} onChange={(val) => { setAttributes({ isBtn: { ...isBtn, loadMore: val } }); }} />
+            <ToggleControl label={__('Load More', 'my-social-feeds')} className='bPlMT20' checked={isBtn?.loadMore} onChange={(val) => { setAttributes({ isBtn: { ...isBtn, loadMore: val } }); }} />
         </PanelBody>
 
         {isVideos && <>
             <PanelBody className='bPlPanelBody' title={__('Layout', 'my-social-feeds')} initialOpen={false}>
 
-                <PanelRow className='mt20'>
+                <PanelRow className='bPlMT20'>
                     <Label mt='0'>{__('Feed Per Page', 'my-social-feeds')}</Label>
                     <BDevice device={feedDevice} onChange={val => setFeedDevice(val)} />
                 </PanelRow>
@@ -81,15 +81,15 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                 <RangeControl value={videosLists[feedDevice]} onChange={val => setAttributes({ videosLists: { ...videosLists, [feedDevice]: val } })} min={1} max={20} step={1} />
 
                     {/* column Gap  */}
-                    <UnitControl className='mt20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
+                    <UnitControl className='bPlMT20' label={__('Column Gap:', 'my-social-feeds')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
 
 
                     {/* row Gap  */}
-                    <UnitControl className='mt20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
+                    <UnitControl className='bPlMT20' label={__('Row Gap:', 'my-social-feeds')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
 
 
                     {/* column define option  */}
-                    <PanelRow className='mt20'>
+                    <PanelRow className='bPlMT20'>
                         <Label mt='0'>{__('Columns:', 'my-social-feeds')}</Label>
                         <BDevice device={device} onChange={val => setDevice(val)} />
                     </PanelRow>
@@ -98,11 +98,11 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
             </PanelBody>
 
             <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Video Overly', 'my-social-feeds')} initialOpen={false}>
-                <ToggleControl label={__('Show Like ', 'my-social-feeds')} className='mt20' checked={isLike} onChange={(val) => { setAttributes({ isLike: val }); }} />
+                <ToggleControl label={__('Show Like ', 'my-social-feeds')} className='bPlMT20' checked={isLike} onChange={(val) => { setAttributes({ isLike: val }); }} />
 
-                <ToggleControl label={__('Show Comment ', 'my-social-feeds')} className='mt20' checked={isComment} onChange={(val) => { setAttributes({ isComment: val }); }} />
+                <ToggleControl label={__('Show Comment ', 'my-social-feeds')} className='bPlMT20' checked={isComment} onChange={(val) => { setAttributes({ isComment: val }); }} />
 
-                <ToggleControl label={__('Show View ', 'my-social-feeds')} className='mt20' checked={isView}
+                <ToggleControl label={__('Show View ', 'my-social-feeds')} className='bPlMT20' checked={isView}
                     onChange={(val) => { setAttributes({ isView: val }); }} />
 
             </PanelBody>
@@ -110,7 +110,7 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
 
         {isVideos &&
             <PanelBody className='bPlPanelBody' title={__('Video Image Aspect Ratio', 'my-social-feeds')} initialOpen={false}>
-                <SelectControl className="mt15" label={__('Ratio', 'my-social-feeds')} labelPosition="side" value={videoCoverImage?.ratio} options={options?.ratioOpt} onChange={(val) => {
+                <SelectControl className="bPlMT15" label={__('Ratio', 'my-social-feeds')} labelPosition="side" value={videoCoverImage?.ratio} options={options?.ratioOpt} onChange={(val) => {
                     setAttributes({ videoCoverImage: { ...videoCoverImage, ratio: val } })
                 }} />
             </PanelBody>}

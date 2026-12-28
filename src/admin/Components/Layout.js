@@ -2,7 +2,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 
 import { __ } from '@wordpress/i18n';
 
-import Header from './Header';
+import Header from '../../../../bpl-tools/Admin/Header';
 
 // A function, so the names are translated when the dashboard renders.
 const navigation = () => [
