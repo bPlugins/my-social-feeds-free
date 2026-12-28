@@ -5,12 +5,16 @@ import Style from './Style';
 import Timeline from './Components/Common/Timeline';
 import FollowButton from './Components/Common/FollowButton';
 import TweetButton from './Components/Common/TweetButton';
+import { parseAttributes } from '../utils/safe';
 
 // Block Name
 document.addEventListener('DOMContentLoaded', () => {
 	const blockEls = document.querySelectorAll('.wp-block-etf-twitter-feed');
 	blockEls.forEach(blockEl => {
-		const attributes = JSON.parse(blockEl.dataset.attributes);
+		const attributes = parseAttributes(blockEl);
+		if (!attributes) {
+			return;
+		}
 
 		createRoot(blockEl).render(<>
 			<Style attributes={attributes} id={blockEl?.id} />

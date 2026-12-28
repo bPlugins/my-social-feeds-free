@@ -3,6 +3,8 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const path = require('path');
 const EditorCss = require('./bin/editor-css');
+const PeekboxCss = require('./bin/peekbox-css');
+const AssetGuard = require('./bin/asset-guard');
 
 const SHARED = ['immer', '@dnd-kit/core', '@dnd-kit/sortable', '@dnd-kit/utilities', '@dnd-kit/modifiers', 'react-ace', 'ace-builds', 'select-pure'];
 
@@ -29,7 +31,16 @@ module.exports = {
 	// The packages bpl-tools imports come from this plugin's node_modules, at the versions package-lock.json pins,
 	// whatever bpl-tools' own node_modules holds: the build is the same on every machine.
 	resolve: { ...defaultConfig.resolve, alias: { ...defaultConfig.resolve?.alias, ...Object.fromEntries(SHARED.map(pkg => [pkg, path.resolve(__dirname, 'node_modules', pkg)])) } },
-	module: { ...defaultConfig.module, rules },
+	module: {
+		...defaultConfig.module,
+		rules: [
+			...rules,
+			// bpl-tools' crown and padlock icons become neutral ones in this build (see bin/icon-loader.js).
+			{ test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/, enforce: 'pre', use: [require.resolve('./bin/icon-loader')] },
+			// Lets the minifier drop bpl-tools' unused SVG sanitizer (see bin/pure-loader.js).
+			{ test: /bpl-tools[\\/]utils[\\/]common\.js$/, enforce: 'pre', use: [require.resolve('./bin/pure-loader')] },
+		],
+	},
 	entry: {
 		...defaultConfig.entry(),
 		'admin-dashboard': './src/admin/dashboard.js',
@@ -38,6 +49,8 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin(),
 		new EditorCss(),
+		new PeekboxCss(),
+		new AssetGuard(),
 	],
 	// wp-scripts' Terser settings (keep `translators:` comments and the names __, _x, _n, _nx for translation tools),
 	// and license comments still go to *.LICENSE.txt.

@@ -1,12 +1,15 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
+import { __ } from '@wordpress/i18n';
+
 import Header from './Header';
 
-const navigation = [
-    { name: 'Welcome', href: '/welcome' },
-    { name: 'Demos', href: '/demos' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Feature Comparison', href: '/feature-comparison' },
+// A function, so the names are translated when the dashboard renders.
+const navigation = () => [
+    { name: __('Welcome', 'my-social-feeds'), href: '/welcome' },
+    { name: __('Demos', 'my-social-feeds'), href: '/demos' },
+    { name: __('Pricing', 'my-social-feeds'), href: '/pricing' },
+    { name: __('Feature Comparison', 'my-social-feeds'), href: '/feature-comparison' },
 ];
 
 const Layout = (props) => {
@@ -15,7 +18,7 @@ const Layout = (props) => {
     return <div className='bPlDashboard'>
         <Header {...props}>
             <nav className='bPlDashboardNav'>
-                {navigation.map((item, index) => <Link
+                {navigation().map((item, index) => <Link
                     key={index}
                     to={item.href}
                     className={`navLink ${location.pathname === item.href ? 'active' : ''}`}

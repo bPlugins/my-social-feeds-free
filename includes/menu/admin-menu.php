@@ -78,7 +78,7 @@ class MSFBP_Admin_Menu {
 				'adminUrl'  => admin_url(),
 				'logo'      => MSFBP_PUBLIC_URL . 'images/icon.png',
 				'thumbnail' => MSFBP_PUBLIC_URL . 'images/thumbnail.png',
-			])); ?>"
+			], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)); ?>"
 		></div>
 	<?php }
 }

@@ -10,7 +10,7 @@ class MSFBP_Instagram{
 	private $businessUserFields = 'biography,id,ig_id,followers_count,follows_count,name,profile_picture_url,username,website';
 	private $personalUserFields = 'account_type,id,media_count,username';
 
-	private $businessMediaFields = 'caption,comments_count,id,ig_id,is_comment_enabled,is_shared_to_feed,like_count,media_product_type,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp,username,children{id,ig_id,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp},comments{from,hidden,id,like_count,media,text,timestamp,replies{from,hidden,id,like_count,media,parent_id,text,timestamp}}';
+	private $businessMediaFields = 'caption,comments_count,id,ig_id,is_comment_enabled,is_shared_to_feed,like_count,media_product_type,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp,username,children{id,ig_id,media_type,media_url,permalink,shortcode,thumbnail_url,timestamp}';
 	private $personalMediaFields = 'caption,id,is_shared_to_feed,media_type,media_url,permalink,thumbnail_url,timestamp,username,children{id,media_type,media_url,permalink,thumbnail_url,timestamp}';
 
 	private function getUserURL( $accessToken, $user_id, $connectType ){
@@ -26,8 +26,9 @@ class MSFBP_Instagram{
 	}
 
 	const TOKENS_OPTION = 'msfbp_instagram_access_tokens';
-	const FEED_CACHE    = 'msfbp_ig_feed_';
-	const LEGACY_CACHE  = 'msfbp_ig_legacy_feed';
+	// The 2 marks caches that hold only cleaned fields (1.0.11); the older entries are removed by msfbp_run_migrations.
+	const FEED_CACHE    = 'msfbp_ig_feed2_';
+	const LEGACY_CACHE  = 'msfbp_ig_legacy_feed2';
 
 	function __construct(){
 		add_action( 'init', [$this, 'onInit'] );
@@ -89,7 +90,7 @@ class MSFBP_Instagram{
 	}
 
 	// Tokens saved in the dashboard.
-	private static function savedTokens() {
+	public static function savedTokens() {
 		$tokens = [];
 		$saved  = get_option( self::TOKENS_OPTION, [] );
 		foreach ( is_array( $saved ) ? $saved : [] as $item ) {
@@ -98,6 +99,83 @@ class MSFBP_Instagram{
 			}
 		}
 		return $tokens;
+	}
+
+	// The dashboard token a block's tokenId names, or ''. Blocks keep only this id, never the token.
+	public static function tokenById( $id ) {
+		if ( ! is_string( $id ) || '' === $id ) {
+			return '';
+		}
+		$saved = class_exists( 'MSFBP_Instagram_Tokens' ) ? MSFBP_Instagram_Tokens::tokens() : get_option( self::TOKENS_OPTION, [] );
+		foreach ( is_array( $saved ) ? $saved : [] as $item ) {
+			if ( is_array( $item ) && isset( $item['id'], $item['value'] ) && hash_equals( (string) $item['id'], $id ) && is_string( $item['value'] ) ) {
+				return $item['value'];
+			}
+		}
+		return '';
+	}
+
+	// A page gets a reference only for a token the site knows: a dashboard token, or the token of a block in a published post shown to a visitor.
+	// The block renderer and previews (REST requests) get none for other tokens, so they cannot make the feed request cache a token they choose.
+	public static function canMintRef( $token ) {
+		if ( ! is_string( $token ) || '' === $token ) {
+			return false;
+		}
+		if ( in_array( $token, self::savedTokens(), true ) ) {
+			return true;
+		}
+		return ! wp_is_serving_rest_request() && ! wp_is_json_request() && ! is_preview() && 'publish' === get_post_status( get_the_ID() );
+	}
+
+	// Only the fields the feed shows, each cleaned, are kept and cached: a remote answer is never stored as it came.
+	private static function cleanText( $text, $max = 2200 ) {
+		$text = is_scalar( $text ) ? wp_check_invalid_utf8( (string) $text ) : '';
+		// Control characters go; the text itself stays, because the feed escapes it when it shows it.
+		return mb_substr( preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $text ), 0, $max );
+	}
+
+	private static function cleanUser( $user ) {
+		$user = is_array( $user ) ? $user : [];
+		$keep = [
+			'id'                  => preg_replace( '/\D/', '', (string) ( $user['id'] ?? '' ) ),
+			'username'           => preg_replace( '/[^A-Za-z0-9._]/', '', (string) ( $user['username'] ?? '' ) ),
+			'profile_picture_url' => esc_url_raw( (string) ( $user['profile_picture_url'] ?? '' ), [ 'https' ] ),
+		];
+		if ( isset( $user['connectType'] ) ) {
+			$keep['connectType'] = 'business' === $user['connectType'] ? 'business' : 'personal';
+		}
+		return array_filter( $keep, 'strlen' );
+	}
+
+	private static function cleanMedia( $items ) {
+		$clean = [];
+		foreach ( is_array( $items ) ? $items : [] as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+			$type = (string) ( $item['media_type'] ?? '' );
+			$one  = [
+				'id'            => preg_replace( '/\D/', '', (string) ( $item['id'] ?? '' ) ),
+				'media_type'    => in_array( $type, [ 'IMAGE', 'VIDEO', 'CAROUSEL_ALBUM' ], true ) ? $type : 'IMAGE',
+				'media_url'     => esc_url_raw( (string) ( $item['media_url'] ?? '' ), [ 'https' ] ),
+				'thumbnail_url' => esc_url_raw( (string) ( $item['thumbnail_url'] ?? '' ), [ 'https' ] ),
+				'permalink'     => esc_url_raw( (string) ( $item['permalink'] ?? '' ), [ 'https' ] ),
+				'caption'       => self::cleanText( $item['caption'] ?? '' ),
+				'timestamp'     => sanitize_text_field( (string) ( $item['timestamp'] ?? '' ) ),
+			];
+			if ( isset( $item['children']['data'] ) ) {
+				$one['children'] = [ 'data' => self::cleanMedia( $item['children']['data'] ) ];
+			}
+			$clean[] = $one;
+		}
+		return $clean;
+	}
+
+	private static function cleanCursors( $cursors ) {
+		$cursors = is_array( $cursors ) ? $cursors : [];
+		return array_map( function ( $c ) {
+			return preg_replace( '/[^A-Za-z0-9_\-=]/', '', (string) $c );
+		}, array_intersect_key( $cursors, [ 'before' => 1, 'after' => 1 ] ) );
 	}
 
 	// Profile and media of one account, fetched on the server so the token stays here.
@@ -123,12 +201,13 @@ class MSFBP_Instagram{
 		$media = is_wp_error( $mediaRes ) ? null : json_decode( wp_remote_retrieve_body( $mediaRes ), true );
 		$ok    = is_array( $media ) && isset( $media['data'] ) && is_array( $media['data'] );
 
+		$user = self::cleanUser( $user );
 		$data = [
 			'user'     => $user,
 			'userData' => [
-				$user['username'] => [
-					'media' => $ok ? $media['data'] : [],
-					'page'  => $ok && isset( $media['paging']['cursors'] ) ? $media['paging']['cursors'] : [],
+				$user['username'] ?? '' => [
+					'media' => $ok ? self::cleanMedia( $media['data'] ) : [],
+					'page'  => $ok && isset( $media['paging']['cursors'] ) ? self::cleanCursors( $media['paging']['cursors'] ) : [],
 				],
 			],
 		];
@@ -140,8 +219,9 @@ class MSFBP_Instagram{
 	public function ajaxFeed() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public, read-only feed already shown on the page; the nonce is checked below where a token is sent.
 		$ref    = isset( $_POST['ref'] ) && is_string( $_POST['ref'] ) ? substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', sanitize_text_field( wp_unslash( $_POST['ref'] ) ) ), 0, 4096 ) : '';
-		$token  = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
-		$nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$token  = isset( $_POST['token'] ) && is_string( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
+		$id     = isset( $_POST['id'] ) && is_string( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+		$nonce  = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		$time   = isset( $_POST['cacheTime'] ) ? absint( $_POST['cacheTime'] ) : 0;
 		$period = isset( $_POST['cacheTimePeriod'] ) ? sanitize_key( wp_unslash( $_POST['cacheTimePeriod'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -150,8 +230,18 @@ class MSFBP_Instagram{
 		// Only a token the site itself knows (a page's reference or a dashboard token) may be cached, so a request cannot add cache entries.
 		$store = (bool) $feed;
 
+		$editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msfbp_authorization' );
+
+		// The editor preview of a block that names a dashboard token by its id.
+		if ( ! $feed && '' !== $id && $editor ) {
+			$saved = self::tokenById( $id );
+			if ( '' !== $saved ) {
+				$feed  = [ 'token' => $saved, 'cache' => self::cacheSeconds( $time, $period ) ];
+				$store = true;
+			}
+		}
+
 		if ( ! $feed && '' !== $token ) {
-			$editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msfbp_authorization' );
 			$saved  = in_array( $token, self::savedTokens(), true );
 			if ( $editor || $saved ) {
 				$feed  = [ 'token' => $token, 'cache' => $editor ? self::cacheSeconds( $time, $period ) : 30 * MINUTE_IN_SECONDS ];
@@ -211,6 +301,7 @@ class MSFBP_Instagram{
 				$userURL = $this->getUserURL( $access_token, $user_id, $connectType );
 				$userRes = wp_remote_get( $userURL, [ 'timeout' => 10 ] );
 				$user = json_decode( wp_remote_retrieve_body( $userRes ), true );
+				$user = is_array( $user ) ? $user : [];
 				$user['connectType'] = $connectType;
 				
 				// Retrieve media data
@@ -218,32 +309,19 @@ class MSFBP_Instagram{
 				$userDataRes = wp_remote_get( $userDataURL, [ 'timeout' => 10 ] );
 				$userData = json_decode( wp_remote_retrieve_body( $userDataRes ), true );
 
-				// Fetch comment count and like count for each media item
-				// foreach ($userData['data'] as $mediaItem) {
-				// 	$mediaID = $mediaItem['id'];
-				// 	$commentsURL = "https://graph.instagram.com/$mediaID/comments?summary=true&access_token=$access_token";
-				// 	$commentsRes = wp_remote_get($commentsURL);
-				// 	$commentsData = json_decode(wp_remote_retrieve_body($commentsRes), true);
-				// 	$mediaItem['comment_count'] = $commentsData['summary']['total_count'];
-	
-				// 	$likesURL = "https://graph.instagram.com/$mediaID/likes?summary=true&access_token=$access_token";
-				// 	$likesRes = wp_remote_get($likesURL);
-				// 	$likesData = json_decode(wp_remote_retrieve_body($likesRes), true);
-				// 	$mediaItem['like_count'] = $likesData['summary']['total_count'];
-				// }
-
 				// Set to array
 				if( ! empty( $user['username'] ) ){
+					$user    = self::cleanUser( $user );
 					$users[] = $user;
 
-					$username = $user['username'];
+					$username = $user['username'] ?? '';
 					$usersData[$username] = [
-						'media' => $userData['data'] ?? [],
-						'page' => $userData['paging']['cursors'] ?? []
+						'media' => self::cleanMedia( $userData['data'] ?? [] ),
+						'page'  => self::cleanCursors( $userData['paging']['cursors'] ?? [] ),
 					];
 				}else{
 					// Also when the request itself failed (no answer), so the error is cached.
-					$error = $user['error']['message'] ?? 'Could not load the Instagram account.';
+					$error = sanitize_text_field( (string) ( $user['error']['message'] ?? 'Could not load the Instagram account.' ) );
 				}
 			}
 
@@ -281,9 +359,10 @@ class MSFBP_Instagram{
 	}
 
 	function onInit() {
-		// Peekbox lightbox (bPlugins, MIT), used by the TikTok and Pinterest blocks.
+		// Peekbox lightbox (bPlugins, MIT), used by the TikTok and Pinterest blocks. Its CSS is built from
+		// public/vendor/peekbox/peekbox.css with the root rules scoped to Peekbox's <dialog> (bin/peekbox-css.js).
 		wp_register_script( 'msfbp-peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.umd.js', [], '1.1.1', [ 'in_footer' => true ] );
-		wp_register_style( 'msfbp-peekbox', MSFBP_PUBLIC_URL . 'vendor/peekbox/peekbox.css', [], '1.1.1' );
+		wp_register_style( 'msfbp-peekbox', MSFBP_DIR_URL . 'build/peekbox.css', [], '1.1.1-' . MSFBP_VERSION );
 	}
 }
 new MSFBP_Instagram();

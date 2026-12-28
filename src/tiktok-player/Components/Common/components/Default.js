@@ -2,6 +2,7 @@
 
 import { __ } from '@wordpress/i18n';
 import { tiktokVerifyIcon } from '../../../utils/icons';
+import { safeUrl } from '../../../../utils/safe';
 const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, isFollowing, isFollowers, isTotalLike, isBio }) => {
     return <div className="msfbp-user-profile-info msfbp-profile-card">
         <div className="msfbp-profile-info">
@@ -13,7 +14,7 @@ const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, 
 
             <div className="msfbp-display-name-share">
                 {isDisplayName &&
-                    <a href={userInfo.profile_deep_link}>{userInfo.display_name}
+                    <a href={safeUrl(userInfo.profile_deep_link)}>{userInfo.display_name}
                         {userInfo.is_verified && <>
                             {tiktokVerifyIcon}
                         </>
@@ -21,7 +22,7 @@ const Default = ({ isProfileImg, userInfo, isDisplayName, isShareBtn, shareBtn, 
                     </a>
                 }
                 {isShareBtn &&
-                    <a className="msfbp-tiktok-share-btn" href={userInfo.profile_deep_link}>{shareBtn}</a>
+                    <a className="msfbp-tiktok-share-btn" href={safeUrl(userInfo.profile_deep_link)}>{shareBtn}</a>
                 }
             </div>
         </div>

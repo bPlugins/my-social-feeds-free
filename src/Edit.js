@@ -22,8 +22,8 @@ const Edit = ({ clientId, currentPostId, CPTType }) => {
 
             <div className='msfbp-my-social-feeds'>
 
-                <h2>Select Your Social Feed Block</h2>
-                <h3> Choose from the following social feed blocks to get started </h3>
+                <h2>{__('Select Your Social Feed Block', 'my-social-feeds')}</h2>
+                <h3>{__('Choose from the following social feed blocks to get started', 'my-social-feeds')}</h3>
 
                 <div className='msfbp-items-list'>
                     <div className='msfbp-item msfbp-choose-instagram' onClick={() => {

@@ -1,6 +1,6 @@
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
 import { ratioCheck } from '../../utils/functions';
-import { box, css, cssId, prop } from '../../../utils/css';
+import { box, css, cssId, prop, safeBackground } from '../../../utils/css';
 
 const Style = ({ attributes, eleId }) => {
 	const { profileWrapper, name, about, countArea, button, columnGap, rowGap, pinCoverImage, image } = attributes;
@@ -18,7 +18,7 @@ const Style = ({ attributes, eleId }) => {
 			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-name a span`, name?.typo)?.styles}
 
 		    ${mainSl} .msfbp-pinterest-profile {
-                ${getBackgroundCSS(background)}; 
+                ${getBackgroundCSS(safeBackground(background))}; 
             }
 
 			${mainSl} .msfbp-pinterest-profile .msfbp-name a span {

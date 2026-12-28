@@ -7,12 +7,16 @@ import './style.scss';
 import Layout from './Components/Common/Layout';
 import Style from './Components/Common/Style';
 import { ajaxUrl, nonce } from '../utils/data';
+import { parseAttributes } from '../utils/safe';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const blockNameEls = document.querySelectorAll('.wp-block-bpf-b-pinterest-feed');
 
 	blockNameEls.forEach(feedsEl => {
-		const attributes = JSON.parse(feedsEl.dataset.attributes);
+		const attributes = parseAttributes(feedsEl);
+		if (!attributes?.accountInfo) {
+			return;
+		}
 
 		createRoot(feedsEl).render(<>
 			<RenderLayout attributes={attributes} id={feedsEl.id} />

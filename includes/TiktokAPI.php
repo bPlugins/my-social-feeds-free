@@ -12,6 +12,14 @@ class MSFBP_TikTok_API {
     const MAX_COUNT   = 20;
     const ERROR_CACHE = 300; // 5 minutes
 
+    // Accepted shapes of what TikTok and the sign-in service send back.
+    const OPEN_ID_PATTERN = '/^[A-Za-z0-9._\-]{6,128}$/';
+    const TOKEN_PATTERN   = '/^[A-Za-z0-9._\-|:!*]{20,1024}$/';
+
+    // Cache keys. The 2 marks caches that hold only cleaned fields (1.0.11); the older keys are removed by msfbp_run_migrations.
+    const USER_CACHE   = 'msfbp_tiktok_user2_';
+    const VIDEOS_CACHE = 'msfbp_tiktok_videos2_';
+
     // Connected accounts. Versions before 1.0.10 kept them in ttp_tiktok_accounts, the option name of Feeds for TikTok:
     // they are copied once (msfbp_run_migrations) and read from there until then. The old option is left as it is.
     const ACCOUNTS        = 'msfbp_tiktok_accounts';
@@ -118,18 +126,22 @@ class MSFBP_TikTok_API {
             return;
         }
 
-        if ( ! isset($_GET['data']) ) return;
+        // JSON from the sign-in service, as one string: each field is checked below, after decoding.
+        $raw = isset($_GET['data']) && is_string($_GET['data']) ? wp_unslash($_GET['data']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, each field is checked below.
+        if ( '' === $raw ) return;
 
-        // JSON from the sign-in service: each field is sanitized below, after decoding.
-        $raw = wp_unslash($_GET['data']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, sanitized per field below.
         $payload = json_decode($raw, true);
-        $data = $payload['data'] ?? $payload;
+        $data    = is_array($payload) && isset($payload['data']) && is_array($payload['data']) ? $payload['data'] : $payload;
+        if ( ! is_array($data) ) return;
 
-        if ( empty($data['open_id']) || empty($data['access_token']) ) return;
+        $open_id = isset($data['open_id']) && is_string($data['open_id']) ? $data['open_id'] : '';
+        $access  = isset($data['access_token']) && is_string($data['access_token']) ? $data['access_token'] : '';
+        $refresh = isset($data['refresh_token']) && is_string($data['refresh_token']) ? $data['refresh_token'] : '';
 
-        $open_id = sanitize_text_field($data['open_id']);
-        $access  = sanitize_text_field($data['access_token']);
-        $refresh = sanitize_text_field($data['refresh_token'] ?? '');
+        if ( ! preg_match(self::OPEN_ID_PATTERN, $open_id) || ! preg_match(self::TOKEN_PATTERN, $access) ) return;
+        if ( '' !== $refresh && ! preg_match(self::TOKEN_PATTERN, $refresh) ) {
+            $refresh = '';
+        }
 
         $accounts = self::accounts();
 
@@ -205,12 +217,12 @@ class MSFBP_TikTok_API {
             if ( is_wp_error($response) ) continue;
 
             $body = json_decode(wp_remote_retrieve_body($response), true);
-            if ( empty($body['access_token']) ) continue;
+            if ( ! is_array($body) || ! isset($body['access_token']) || ! is_string($body['access_token']) || ! preg_match(self::TOKEN_PATTERN, $body['access_token']) ) continue;
 
-            $accounts[$id]['access_token'] = sanitize_text_field($body['access_token']);
+            $accounts[$id]['access_token'] = $body['access_token'];
             $accounts[$id]['expires_at']   = time() + (60 * 60 * 20);
-            if ( ! empty($body['refresh_token']) ) {
-                $accounts[$id]['refresh_token'] = sanitize_text_field($body['refresh_token']);
+            if ( isset($body['refresh_token']) && is_string($body['refresh_token']) && preg_match(self::TOKEN_PATTERN, $body['refresh_token']) ) {
+                $accounts[$id]['refresh_token'] = $body['refresh_token'];
             }
             $changed = true;
             delete_transient($lock);
@@ -278,7 +290,8 @@ class MSFBP_TikTok_API {
         $max_count        = min( max( absint( wp_unslash( $_GET['max_count'] ?? 12 ) ), 1 ), self::MAX_COUNT );
 
         /* ---------- USER INFO ---------- */
-        $user_info = get_transient("msfbp_tiktok_user_{$account_id}");
+        $user_key  = self::USER_CACHE . $account_id;
+        $user_info = get_transient($user_key);
         if ( $user_info === false ) {
 
             $response = wp_remote_get(
@@ -294,24 +307,24 @@ class MSFBP_TikTok_API {
 
             if ( is_wp_error($response) ) {
                 // Cached briefly, so an unreachable TikTok is not called on every page view.
-                set_transient("msfbp_tiktok_user_{$account_id}", [], self::ERROR_CACHE);
+                set_transient($user_key, [], self::ERROR_CACHE);
                 wp_send_json_error(['message' => $response->get_error_message()]);
             }
 
             $body = json_decode(wp_remote_retrieve_body($response), true);
 
-            // ✅ IMPORTANT: data.user (not data)
-            $user_info = $body['data']['user'] ?? [];
+            // TikTok sends the profile in data.user. Only the fields the feed shows are kept.
+            $user_info = self::clean_user($body['data']['user'] ?? []);
 
             // An error from TikTok is kept only for a few minutes.
-            set_transient("msfbp_tiktok_user_{$account_id}", $user_info, $this->is_ok($body) ? $profileCacheTime : self::ERROR_CACHE);
+            set_transient($user_key, $user_info, $this->is_ok($body) ? $profileCacheTime : self::ERROR_CACHE);
         }
 
         /* ---------- VIDEOS ---------- */
         // TikTok's cursor is a number.
         $cursor = ! empty($_GET['cursor']) ? preg_replace('/\D/', '', sanitize_text_field(wp_unslash($_GET['cursor']))) : '';
         // One cache per video count, so desktop and mobile each get their own number of videos.
-        $videos_key  = "msfbp_tiktok_videos_{$account_id}_{$max_count}";
+        $videos_key  = self::VIDEOS_CACHE . "{$account_id}_{$max_count}";
         $cursors_key = "msfbp_tiktok_cursors_{$account_id}";
 
         // Only a cursor that this site got from TikTok is used, and each page is cached, so a visitor cannot make TikTok calls with made-up cursors.
@@ -350,7 +363,7 @@ class MSFBP_TikTok_API {
             }
 
             $body   = json_decode(wp_remote_retrieve_body($response), true);
-            $videos = $body['data'] ?? [];
+            $videos = self::clean_videos($body['data'] ?? []);
 
             set_transient($videos_key, $videos, $this->is_ok($body) ? $videoCacheTime : self::ERROR_CACHE);
         }
@@ -428,12 +441,55 @@ class MSFBP_TikTok_API {
     }
 
     private function delete_account_cache( $account_id ) {
-        delete_transient("msfbp_tiktok_user_{$account_id}");
-        delete_transient("msfbp_tiktok_videos_{$account_id}");
+        delete_transient(self::USER_CACHE . $account_id);
         delete_transient("msfbp_tiktok_cursors_{$account_id}");
         for ( $count = 1; $count <= self::MAX_COUNT; $count++ ) {
-            delete_transient("msfbp_tiktok_videos_{$account_id}_{$count}");
+            delete_transient(self::VIDEOS_CACHE . "{$account_id}_{$count}");
         }
+    }
+
+    // Only the profile fields the feed shows, each cleaned.
+    private static function clean_user( $user ) {
+        $user = is_array($user) ? $user : [];
+        $text = function ( $key, $max = 500 ) use ( $user ) {
+            return isset($user[$key]) && is_scalar($user[$key]) ? mb_substr(sanitize_textarea_field((string) $user[$key]), 0, $max) : '';
+        };
+        return [
+            'display_name'      => $text('display_name', 200),
+            'avatar_url'        => esc_url_raw((string) ($user['avatar_url'] ?? ''), ['https']),
+            'profile_deep_link' => esc_url_raw((string) ($user['profile_deep_link'] ?? ''), ['https']),
+            'bio_description'   => $text('bio_description'),
+            'is_verified'       => ! empty($user['is_verified']),
+            'follower_count'    => absint($user['follower_count'] ?? 0),
+            'following_count'   => absint($user['following_count'] ?? 0),
+            'likes_count'       => absint($user['likes_count'] ?? 0),
+            'video_count'       => absint($user['video_count'] ?? 0),
+        ];
+    }
+
+    // Only the video fields the feed shows, and the next page's cursor.
+    private static function clean_videos( $data ) {
+        $data   = is_array($data) ? $data : [];
+        $videos = [];
+        foreach ( isset($data['videos']) && is_array($data['videos']) ? $data['videos'] : [] as $video ) {
+            if ( ! is_array($video) ) continue;
+            $videos[] = [
+                'id'                => preg_replace('/\D/', '', (string) ($video['id'] ?? '')),
+                'cover_image_url'   => esc_url_raw((string) ($video['cover_image_url'] ?? ''), ['https']),
+                'share_url'         => esc_url_raw((string) ($video['share_url'] ?? ''), ['https']),
+                'video_description' => isset($video['video_description']) && is_scalar($video['video_description']) ? mb_substr(sanitize_textarea_field((string) $video['video_description']), 0, 2200) : '',
+                'create_time'       => absint($video['create_time'] ?? 0),
+                'like_count'        => absint($video['like_count'] ?? 0),
+                'comment_count'     => absint($video['comment_count'] ?? 0),
+                'share_count'       => absint($video['share_count'] ?? 0),
+                'view_count'        => absint($video['view_count'] ?? 0),
+            ];
+        }
+        return [
+            'videos'   => $videos,
+            'cursor'   => preg_replace('/\D/', '', (string) ($data['cursor'] ?? '')),
+            'has_more' => ! empty($data['has_more']),
+        ];
     }
 }
 new MSFBP_TikTok_API();

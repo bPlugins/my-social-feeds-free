@@ -4,15 +4,19 @@ import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalUnitCon
 import { Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
-import { timePeriods } from '../../../../utils/options';
+import { LEGACY_TOKEN, timePeriods } from '../../../../utils/options';
 import { remLocal } from '../../../../not_used/services';
 import InsertFeeds from '../../../../../utils/InsertFeeds';
 import { adminUrl } from '../../../../../utils/data';
 
 const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens }) => {
 
-    const { accessToken, itemVisible, columns, columnGap, rowGap, cacheTime,
+    const { accessToken, tokenId, itemVisible, columns, columnGap, rowGap, cacheTime,
         cacheTimePeriod, cId, blockType } = attributes;
+
+    // Blocks saved before 1.0.11 hold the token; it keeps working until an account is chosen.
+    const legacy = !tokenId && !!accessToken?.[0];
+    const accountOptions = [{ label: __('Select Account', 'my-social-feeds'), value: '' }, ...(legacy ? [{ label: __('Account saved in this block', 'my-social-feeds'), value: LEGACY_TOKEN }] : []), ...tokens];
 
     const redirect = adminUrl('edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings');
 
@@ -43,7 +47,8 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
             </div> */}
             {/* <TextControl value={accessToken[0]} onChange={val => setAttributes({ accessToken: [val] })} /> */}
 
-            <SelectControl label={__('Choose Account:', 'my-social-feeds')} options={[{ label: "Select Account", value: '' }, ...tokens]} value={accessToken[0]} onChange={val => setAttributes({ accessToken: [val] })} />
+            <SelectControl label={__('Choose Account:', 'my-social-feeds')} options={accountOptions} value={tokenId || (legacy ? LEGACY_TOKEN : '')} onChange={val => LEGACY_TOKEN !== val && setAttributes({ tokenId: val, accessToken: [''] })} />
+            {legacy && <p className="msfbp-ig-help-text">{__('This block was saved with the token itself. Choose the account again so the post keeps only a reference to it.', 'my-social-feeds')}</p>}
 
             <p className="msfbp-ig-help-text">{__('Select an account or create multiple accounts from Instagram Settings.', 'my-social-feeds')} <a href={redirect} target="_blank" rel="noreferrer" > {__('Create an account', 'my-social-feeds')} </a> </p>
 

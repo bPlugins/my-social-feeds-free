@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -82,7 +82,7 @@ https://www.youtube.com/watch?v=9zLjvdAV60A
 
 ### Twitter (Pro)
 - Post, Video and Hashtag feed types.
-- Twitter block: timeline header, footer and language.
+- Twitter block: show or hide the timeline header and footer, and choose its language.
 - X icon for the buttons.
 
 == How to Use ==
@@ -150,6 +150,20 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Changelog ==
 
+= 1.0.11 - 28 December, 2026 =
+* Security: Instagram blocks save only the id of a dashboard token, not the token, so the token is no longer in the post. Blocks saved before keep working; choose the account again to remove the token from the post.
+* Security: Pages print only the user ID of accounts saved by the older Instagram Feed plugin, never their tokens.
+* Security: A feed reference or a Pinterest board signature is made only for a token or board the site uses, never for a block rendered by a REST request or a preview, so these cannot add cache entries.
+* Security: Instagram, TikTok and Pinterest answers are cached with only the fields the feeds show, each cleaned. Instagram comments are no longer requested. Older caches are removed on update.
+* Security: Saved alignments are checked, block settings are printed so that no saved text can break them, a feed whose settings cannot be read is skipped instead of stopping the other feeds, and profile and post links are used only when they are http(s) addresses.
+* Security: A background image address that could break the block's CSS is left out. The TikTok sign-in only accepts tokens and account IDs of the expected form, and the Instagram accounts page only accepts tokens of the expected form.
+* Security: The build's asset files exit when opened directly.
+* Changed: The Twitter timeline asks X not to personalise it for visitors (dnt=true).
+* Changed: The Peekbox lightbox styles apply only to its dialog, so a link or text with the class peekbox no longer covers the page. Each feed on a page has its own ids.
+* Fixed: The TikTok block's Help panel links to this plugin's documentation and reviews.
+* Changed: The remaining texts of the block chooser, the shortcode box, the Pinterest and Twitter blocks and the dashboard can be translated.
+* Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.
+
 = 1.0.10 - 22 December, 2026 =
 * Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.
 * Security: The Instagram cache request checks a nonce, Instagram tokens are sent in the request body instead of the address, and TikTok tokens no longer stay in the address bar after connecting an account.
@@ -185,7 +199,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 * New: The shortcodes of the separate plugins, [etf id], [timeline], [follow_button] and [pinterest id], keep working after those plugins are deactivated.
 * Changed: The lightbox now uses Peekbox (MIT) instead of Fancybox. The Pinterest toolbar settings you saved are kept.
 * Changed: All block and lightbox texts can be translated (text domain my-social-feeds).
-* Update: Swiper 14.5.0, React Router 7.18.8, react-responsive-masonry 2.9.1, immer 11.2.15, Justified Gallery 3.8.1, Freemius Lite 2.3.2 and bpl-tools 3.1.2.
+* Update: Swiper 14.5.0, React Router 7.18.8, react-responsive-masonry 2.9.1, immer 11.2.15, Justified Gallery 3.8.1, Freemius Lite 2.3.2 and bpl-tools 3.1.2. (Since 1.0.10 Swiper, react-responsive-masonry and Justified Gallery are only in Pro, and Freemius Lite is removed.)
 * Fixed: The Settings link on the Plugins page and the Instagram "Create an account" link open the account settings page.
 * Fixed: The TikTok accounts page no longer stays on "Loading..." when the request fails, and saving or deleting an Instagram token shows an error when it fails.
 * Fixed: The row and column gaps of the Pinterest masonry layout (masonry is a Pro layout since 1.0.10).
@@ -226,33 +240,8 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Upgrade Notice ==
 
-= 1.0.10 =
-Security fixes and WordPress.org compliance. After updating, clear your page cache so pages load the new feed requests. The feeds' class names now start with msfbp-: update custom CSS that targets the old names.
-
-= 1.0.7 =
-Upgrade to 1.0.7 for Black Friday promotions and latest UI improvements.
-
-= 1.0.6 - 10 June, 2026 =
-* New: Redesigned Copy Shortcode button with a modern one-click UI; copy now works on HTTP/localhost too.
-* Features to change the text of the 'Follow' and 'Load More' buttons are available.
-
-= 1.0.5 - 24 April, 2026 =
-* Wordfence Security issues fixed:
-
-= 1.0.4 - 18 April, 2026 =
-* Security Fix: Resolved a Wordfence-identified 'Missing Authorization' vulnerability to prevent unauthenticated access.
-
-= 1.0.3 - 11 April, 2026 =
-* Added a new modern dashboard;
-
-= 1.0.2 - 5 Feb, 2026 =
-* New: Three new Gutenberg blocks have been added: TikTok Feeds, Pinterest Pins, and Twitter.
-
-= 1.0.1 – 24 Nov, 2025 =
-* Modern dashboard added.
-
-= 1.0.0 =
-* Initial release
+= 1.0.11 =
+Security fixes. After updating, clear your page cache. In Instagram blocks, choose the account again so the post no longer holds its token.
 
 == Source Code ==
 
@@ -267,8 +256,8 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
       bpl-tools/
       my-social-feeds/
 
-1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.10):
-   `git clone --branch 1.0.10 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
+1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.11):
+   `git clone --branch 1.0.11 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
    `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.1.2` (commit 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b)
 2. Install this plugin's dependencies: `cd my-social-feeds && npm ci`
 3. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
@@ -277,14 +266,18 @@ bpl-tools needs no `npm install`: every package its files import comes from this
 
 Tested with Node.js 22 and npm 10.
 
+= Earlier releases =
+
+Release 1.0.6 is tag 1.0.6: its files are identical to the release as first published on WordPress.org (its readme there was edited later). Releases 1.0.0–1.0.5, 1.0.7 and 1.0.8 were built before this repository was used for releases; their builds do not match a public commit (tag 1.0.8 holds the source of 1.0.8, not its exact build). 1.0.9 and 1.0.10 were not released on WordPress.org. From 1.0.11 on, each release is made from the tag named above with bin/svn-release.sh, so it equals that tag, and a released version is changed only by releasing a new one.
+
 == External services ==
 
-My Social Feeds shows content from the social networks you choose, so it connects to them. Nothing is sent before you add a block or connect an account, and no data about your site or its visitors is collected by bPlugins.
+My Social Feeds shows content from the social networks you choose, so it connects to them. Nothing is sent before you add a block or connect an account. bPlugins receives your site's dashboard address, and the TikTok tokens pass through api.bplugins.com, only when an admin connects a TikTok account and when its token is renewed; bPlugins does not store them. No data about your visitors is sent to bPlugins.
 
 = Instagram (Meta) =
 * What and why: the profile and posts of the Instagram account you connect, to show its feed.
 * Data sent: the account's access token, from your site's server to graph.instagram.com (graph.facebook.com for business accounts saved by the older Instagram Feed plugin). The token is never printed in your pages. Visitors' browsers load the post images from Instagram's servers and open posts on instagram.com.
-* When: when a page with an Instagram block is shown and the cached feed has expired, and in the editor.
+* When: when a page with an Instagram block is shown and the cached feed has expired, and in the editor. Each page with an Instagram block also asks your site for the accounts saved by the older Instagram Feed plugin; only on sites that have such accounts does your server then request their profile and posts from Instagram (cached).
 * Terms: https://help.instagram.com/581066165581870 · Privacy: https://privacycenter.instagram.com/policy
 
 = TikTok =
@@ -294,8 +287,8 @@ My Social Feeds shows content from the social networks you choose, so it connect
 * Terms: https://www.tiktok.com/legal/terms-of-service · Privacy: https://www.tiktok.com/legal/privacy-policy
 
 = TikTok sign-in through bPlugins =
-* What and why: TikTok allows sign-in only from a registered address, so connecting an account goes through api.bplugins.com, which returns the TikTok token to your site. Expired tokens are renewed the same way.
-* Data sent: your dashboard's address to return to when connecting; the account's refresh token, from your site's server, when renewing it.
+* What and why: TikTok allows sign-in only from a registered address, so connecting an account goes through api.bplugins.com, which returns the TikTok tokens to your site. Expired tokens are renewed the same way.
+* Data sent: when connecting, your dashboard's address to return to, with a one-time WordPress security code (nonce); api.bplugins.com receives the account's access and refresh tokens from TikTok and sends them back to that address in the URL's query string, so they can appear in your server's access log for that one request (the page then reloads without them). When renewing, the account's refresh token, from your site's server; the new tokens come back in the answer. bPlugins does not store the tokens or your site's address.
 * When: only when an admin clicks Connect in My Social Feeds > Settings, and when a connected account's token expires.
 * Terms: https://bplugins.com/terms-of-service/ · Privacy: https://bplugins.com/privacy-policy/
 
@@ -307,7 +300,7 @@ My Social Feeds shows content from the social networks you choose, so it connect
 
 = X (Twitter) =
 * What and why: the X timeline, Follow button and Tweet button you add.
-* Data sent: the visitor's browser loads the timeline from syndication.twitter.com (and platform.twitter.com for the [timeline] and [follow_button] shortcodes), with the username you entered. The buttons open twitter.com only when clicked.
+* Data sent: the visitor's browser loads the timeline from syndication.twitter.com (and platform.twitter.com for the [timeline] and [follow_button] shortcodes), with the username you entered. The block's timeline asks X not to use it to personalise content (dnt=true). The buttons open twitter.com only when clicked.
 * When: when a page with a Twitter block or the [etf id], [timeline] or [follow_button] shortcode is shown.
 * Terms: https://x.com/tos · Privacy: https://x.com/privacy
 
@@ -322,10 +315,12 @@ The dashboard's Demos, documentation, video and Our Plugins links open bplugins.
 
 == Third-party Libraries ==
 
+The images in public/images/ (plugin icon and dashboard illustration) are bPlugins' own work, released under the same license as the plugin (GPLv3 or later).
+
 = Peekbox =
 * Used for: Lightbox popup of the Instagram, TikTok and Pinterest feeds
 * Version: 1.1.1
-* Source: https://github.com/bPlugins/peekbox (readable build shipped in public/vendor/peekbox/peekbox.umd.js)
+* Source: https://github.com/bPlugins/peekbox (readable build shipped in public/vendor/peekbox/: peekbox.umd.js, and peekbox.css, from which the build writes build/peekbox.css with the root rules limited to Peekbox's dialog and the animation names prefixed)
 * License: MIT
 * License URI: https://opensource.org/licenses/MIT
 
@@ -336,24 +331,7 @@ The dashboard's Demos, documentation, video and Our Plugins links open bplugins.
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: none in this plugin. Its dashboard uses the bundled-data components (PricingBase, FeatureCompareBase), so it requests nothing from bPlugins, Freemius or WordPress.org.
-
-= dnd kit =
-* Used for: the shared bpl-tools controls compiled into the blocks' editor scripts
-* Version: @dnd-kit/core 6.3.1, @dnd-kit/sortable 10.0.0, @dnd-kit/utilities 3.2.2, @dnd-kit/modifiers 9.0.0, @dnd-kit/accessibility 3.1.1
-* Source: https://github.com/clauderic/dnd-kit
-* License: MIT
-
-= Ace and react-ace =
-* Used for: the code editor control of bpl-tools, compiled into the blocks' editor scripts
-* Version: ace-builds 1.45.2, react-ace 15.0.0 (with fast-equals 5.4.8, diff-match-patch 1.0.5 and prop-types 15.8.1)
-* Source: https://github.com/ajaxorg/ace-builds, https://github.com/securingsincity/react-ace
-* License: BSD-3-Clause (Ace), MIT (react-ace, fast-equals, prop-types), Apache-2.0 (diff-match-patch)
-
-= select-pure =
-* Used for: the multiple-select control of bpl-tools, compiled into the blocks' editor scripts
-* Version: 0.6.3
-* Source: https://github.com/dudyn5ky1/select-pure
-* License: MIT
+* Only the bpl-tools controls this plugin uses are compiled in. The drag-and-drop, code editor and multi-select controls are not used, so their packages (dnd kit, Ace, react-ace, select-pure) are not in the build; package.json lists them only so the build resolves bpl-tools' imports the same way on every machine.
 
 = React Router =
 * Used for: the tabs of the admin dashboard

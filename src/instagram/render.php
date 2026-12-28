@@ -2,36 +2,40 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- 
-$msfbp_ifb_data  = json_decode( get_option( 'ifbData' ), true );
-$msfbp_accounts  = $msfbp_ifb_data['iAccounts'] ?? [];
 
-// Never expose API access tokens (or other secrets) in the public page source.
-$msfbp_public_accounts = array_map( function ( $acc ) {
-	if ( is_array( $acc ) ) {
-		unset( $acc['access_token'], $acc['refresh_token'] );
-	}
-	return $acc;
-}, is_array( $msfbp_accounts ) ? $msfbp_accounts : [] );
+// Each feed gets its own id, so two feeds on a page never share an id or each other's styles.
+// The styles select #msfbp-instagram-<cId>.
+$msfbp_c_id = (string) wp_unique_id();
 
-$msfbp_c_id = isset( $attributes['cId'] ) ? $attributes['cId'] : '';
-
-// The block's access token stays on the server: the page gets only a reference, which the feed request sends back.
-$msfbp_token = isset( $attributes['accessToken'] ) && is_array( $attributes['accessToken'] ) ? ( $attributes['accessToken'][0] ?? '' ) : '';
+// The block names a dashboard token by its id (1.0.11 and later); blocks saved before keep the token itself, which still works.
+$msfbp_token = '';
+if ( ! empty( $attributes['tokenId'] ) && is_string( $attributes['tokenId'] ) && class_exists( 'MSFBP_Instagram' ) ) {
+	$msfbp_token = MSFBP_Instagram::tokenById( $attributes['tokenId'] );
+} elseif ( isset( $attributes['accessToken'] ) && is_array( $attributes['accessToken'] ) && is_string( $attributes['accessToken'][0] ?? null ) ) {
+	$msfbp_token = $attributes['accessToken'][0];
+}
 
 // The page gets only the attributes the front end reads; Pro-only settings saved in the block stay in the post.
-$msfbp_public_attributes                = array_intersect_key( $attributes, array_flip( [
-	'cId', 'accounts', 'accessToken', 'cacheTime', 'cacheTimePeriod', 'itemVisible', 'isLink', 'isLinkNewTab',
+$msfbp_public_attributes = array_intersect_key( $attributes, array_flip( [
+	'cacheTime', 'cacheTimePeriod', 'itemVisible', 'isLink', 'isLinkNewTab',
 	'isProfile', 'profileImg', 'profileInfo', 'isFollowBtn', 'isFollowBtnInFooter', 'isCaption', 'isLoadMore',
 	'loadMore', 'columns', 'columnGap', 'rowGap', 'background', 'padding', 'border', 'followBtnColors',
 	'followBtnHovColors', 'loadMoreBtnColors', 'loadMoreBtnHovColors', 'loadMoreBtnTypo', 'imgHoverEffect',
 	'captionBG', 'captionStyle', 'captionTypo', 'captionColor',
 ] ) );
+$msfbp_public_attributes['cId'] = $msfbp_c_id;
+
+// Accounts of the older Instagram Feed Block plugin: the feed needs only their user_id, never a token.
+$msfbp_public_attributes['accounts'] = array_values( array_map( function ( $account ) {
+	return [ 'user_id' => is_array( $account ) && is_scalar( $account['user_id'] ?? null ) ? preg_replace( '/\D/', '', (string) $account['user_id'] ) : '' ];
+}, isset( $attributes['accounts'] ) && is_array( $attributes['accounts'] ) ? $attributes['accounts'] : [] ) );
+
+// The token stays on the server: the page gets only an encrypted reference, which the feed request sends back.
 $msfbp_public_attributes['accessToken'] = [ '' ];
-$msfbp_public_attributes['tokenRef']    = is_string( $msfbp_token ) && '' !== $msfbp_token && class_exists( 'MSFBP_Instagram' )
+$msfbp_public_attributes['tokenRef']    = class_exists( 'MSFBP_Instagram' ) && MSFBP_Instagram::canMintRef( $msfbp_token )
 	? MSFBP_Instagram::encodeRef( $msfbp_token, MSFBP_Instagram::cacheSeconds( $attributes['cacheTime'] ?? 30, $attributes['cacheTimePeriod'] ?? 'minutes' ) )
 	: '';
 
 ?>
 <div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
-id='msfbp-instagram-<?php echo esc_attr( $msfbp_c_id ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $msfbp_public_attributes ) ); ?>' data-accounts='<?php echo esc_attr( wp_json_encode( $msfbp_public_accounts ) ); ?>'></div>
+id='msfbp-instagram-<?php echo esc_attr( $msfbp_c_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $msfbp_public_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'></div>

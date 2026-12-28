@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { fetchTransientData, fetchInstagramFeed } from '../utils/fetch';
 
 const useInstagram = (attributes) => {
-	const { accounts, accessToken, tokenRef, cacheTime, cacheTimePeriod } = attributes;
+	const { accounts = [], accessToken, tokenId, tokenRef, cacheTime, cacheTimePeriod } = attributes;
 
 	const [users, setUsers] = useState([]);
 	const [usersData, setUsersData] = useState({});
@@ -25,9 +25,9 @@ const useInstagram = (attributes) => {
 				if (fUsers?.length) {
 					setUsers(fUsers);
 					setUsersData(fUsersData);
-				} else if (tokenRef || accessToken?.[0]) {
-					// On the page only tokenRef is there (render.php removes the token); in the editor the token is sent.
-					const { user, userData } = await fetchInstagramFeed({ ref: tokenRef || '', token: tokenRef ? '' : accessToken[0], cacheTime, cacheTimePeriod });
+				} else if (tokenRef || tokenId || accessToken?.[0]) {
+					// On the page only tokenRef is there (render.php removes the token); the editor sends the token's id, or the token of a block saved before 1.0.11.
+					const { user, userData } = await fetchInstagramFeed({ ref: tokenRef || '', id: tokenRef ? '' : (tokenId || ''), token: tokenRef || tokenId ? '' : accessToken[0], cacheTime, cacheTimePeriod });
 					setUsers(user ? [user] : []);
 					setUsersData(userData || {});
 				}
@@ -39,7 +39,7 @@ const useInstagram = (attributes) => {
 			}
 		};
 		fetchData();
-	}, [accounts, accessToken, tokenRef]);
+	}, [accounts, accessToken, tokenId, tokenRef]);
 
 	return { users, usersData, loading };
 };

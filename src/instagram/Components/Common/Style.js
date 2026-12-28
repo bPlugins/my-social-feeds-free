@@ -1,5 +1,5 @@
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getSpaceCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
-import { css, cssId, prop } from '../../../utils/css';
+import { css, cssId, prop, safeBackground } from '../../../utils/css';
 
 const Style = ({ attributes, clientId }) => {
 	const { columnGap, rowGap, profileInfo, background, padding, border, followBtnColors, followBtnHovColors, loadMoreBtnColors, loadMoreBtnHovColors, loadMoreBtnTypo, captionBG, captionTypo, captionColor } = attributes;
@@ -16,7 +16,7 @@ const Style = ({ attributes, clientId }) => {
 		${getTypoCSS(`${feedSl} .msfbp-load-more`, loadMoreBtnTypo)?.styles}
 
 		${feedSl}{
-			${getBackgroundCSS(background)}
+			${getBackgroundCSS(safeBackground(background))}
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
 		}
@@ -51,7 +51,7 @@ const Style = ({ attributes, clientId }) => {
 			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 		}
 		${galleryItemSl} figure .msfbp-caption{
-			${getBackgroundCSS(captionBG)}
+			${getBackgroundCSS(safeBackground(captionBG))}
 		}
 		${galleryItemSl} .msfbp-caption p{
 			${prop('color', css(captionColor))}

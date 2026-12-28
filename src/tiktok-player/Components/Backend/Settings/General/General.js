@@ -15,7 +15,7 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
     const [device, setDevice] = useState('desktop');
 
     return <>
-        <HelpPanel slug="b-tiktok-feed" docsLink="https://wptiktokfeed.com/docs" />
+        <HelpPanel slug="my-social-feeds" docsLink="https://bplugins.com/docs/my-social-feeds/" />
 
         <InsertFeeds blockType={"ttp/tiktok-player"} clientId={clientId} />
 

@@ -13,8 +13,8 @@ const AuthorizationSettings = () => {
     const [accounts, setAccounts] = useState([]);
 
     const tabs = [
-        { name: "Instagram", icon: instagram("#000"), screen: "instagram", accounts: tokens.length },
-        { name: "TikTok", icon: tiktok("#000"), screen: "tiktok", accounts: accounts.length },
+        { name: __('Instagram', 'my-social-feeds'), icon: instagram("#000"), screen: "instagram", accounts: tokens.length },
+        { name: __('TikTok', 'my-social-feeds'), icon: tiktok("#000"), screen: "tiktok", accounts: accounts.length },
     ];
 
     // Fetch Tokens All 

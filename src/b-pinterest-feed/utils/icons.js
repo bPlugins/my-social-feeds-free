@@ -26,7 +26,7 @@ export const loadingIcon = <svg xmlns="http://www.w3.org/2000/svg" width="50px" 
 </circle>
 </svg>;
 
-export const blockIcon =  <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="22px" height="22px" viewBox="0 0 24 24"><path id="primary" d="M7,21,9,8m-.7,5.29a6.27,6.27,0,0,0,3.86,2.16c3.3.37,6.27-1.09,7.11-3.74,1-3.18-1.42-6.85-5.44-8.21s-8.09.13-9.1,3.3a4.9,4.9,0,0,0-.22,1.85" style={{fill: "none",stroke: "rgb(0, 0, 0)", strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2}}></path></svg>;
+export const blockIcon =  <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="22px" height="22px" viewBox="0 0 24 24"><path d="M7,21,9,8m-.7,5.29a6.27,6.27,0,0,0,3.86,2.16c3.3.37,6.27-1.09,7.11-3.74,1-3.18-1.42-6.85-5.44-8.21s-8.09.13-9.1,3.3a4.9,4.9,0,0,0-.22,1.85" style={{fill: "none",stroke: "rgb(0, 0, 0)", strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2}}></path></svg>;
 
 export const verticalLineIcon = <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} viewBox='0 0 14.707 14.707'>
 	<rect x='6.275' y='0' width='2.158' height='14.707' />

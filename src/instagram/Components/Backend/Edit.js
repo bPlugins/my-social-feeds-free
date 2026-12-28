@@ -11,11 +11,12 @@ import useAllAccounts from '../../hooks/useAllAccounts';
 import Authorization from '../../../Components/Authorization';
 import ClipBoard from '../../../ClipBoard';
 import { ajaxUrl, nonce } from '../../../utils/data';
+import { LEGACY_TOKEN } from '../../utils/options';
 
 const Edit = props => {
 
 	const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
-	const { accessToken } = attributes;
+	const { accessToken, tokenId } = attributes;
 	const [pageNumber, setPageNumber] = useState(1);
 	const [tokens, setTokens] = useState([]);
 	const { loading } = useAllAccounts();
@@ -50,14 +51,18 @@ const Edit = props => {
 		"selectControlLabel": __("Choose Connected Account", "my-social-feeds")
 	};
 
+	// The server sends each token's id, label and a shortened form, never the token.
 	const updatedData = tokens.map(item => ({
-		...item,
-		label: item.label && item.label.trim() !== "" ? item.label : item.value
+		label: item.label && item.label.trim() !== "" ? item.label : item.short,
+		value: item.id
 	}));
 
 	const options = [{ label: __('Select Account', 'my-social-feeds'), value: '' }, ...updatedData];
+	// The block saves only the token's id. A token saved in the block by an older version is removed when an account is chosen.
 	const onChangeAccount = (val) => {
-		setAttributes({ accessToken: [val] });
+		if (LEGACY_TOKEN !== val) {
+			setAttributes({ tokenId: val, accessToken: [''] });
+		}
 	}
 
 	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
@@ -69,7 +74,7 @@ const Edit = props => {
 			{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 			<Style attributes={attributes} clientId={clientId} />
 
-			{accessToken[0] !== '' ? <Feeds attributes={attributes} pageNumber={pageNumber} setPageNumber={setPageNumber} /> : <Authorization {...authorizationMeinProps} />}
+			{tokenId || accessToken?.[0] ? <Feeds attributes={attributes} pageNumber={pageNumber} setPageNumber={setPageNumber} /> : <Authorization {...authorizationMeinProps} />}
 		</div>
 
 		<InnerBlocks templateLock={false} allowedBlocks={["bpifb/my-social-feeds", "ttp/tiktok-player", "bpf/b-pinterest-feed", "etf/twitter-feed"]} />

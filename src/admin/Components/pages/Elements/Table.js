@@ -47,8 +47,9 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
 
                     <tbody>
                         {tokens.map((token, index) => {
-                            const shortLabel = blockType === "tiktok" ? shortToken(token?.account_id) : token?.label || shortToken(token?.value);
-                            const tokenshort = blockType === "tiktok" ? new Date(token.created_at * 1000).toLocaleString() : shortToken(token?.value);
+                            // Instagram: the server sends a shortened token (short), never the token.
+                            const shortLabel = blockType === "tiktok" ? shortToken(token?.account_id) : token?.label || token?.short;
+                            const tokenshort = blockType === "tiktok" ? new Date(token.created_at * 1000).toLocaleString() : token?.short;
 
                             return (
                                 <tr key={index}>

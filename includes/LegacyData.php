@@ -50,10 +50,13 @@ function msfbp_remove_legacy_data() {
  * 2. Copies the TikTok accounts from ttp_tiktok_accounts, the option name shared with Feeds for TikTok, to this
  *    plugin's own msfbp_tiktok_accounts. The old option is kept: Feeds for TikTok and older versions of
  *    My Social Feeds Pro read it. Until this runs, MSFBP_TikTok_API reads the old option.
+ * 3. Gives each saved Instagram token the id that blocks now save instead of the token, and removes the feed
+ *    caches of versions before 1.0.11, which held whole Instagram and TikTok answers. The new caches (keys with a 2)
+ *    hold only the fields the feeds show. Old Pinterest caches expire within a week.
  */
 function msfbp_run_migrations() {
 	$version = (int) get_option( 'msfbp_db_version', 0 );
-	if ( $version >= 2 ) {
+	if ( $version >= 3 ) {
 		return;
 	}
 
@@ -71,6 +74,29 @@ function msfbp_run_migrations() {
 		}
 	}
 
-	update_option( 'msfbp_db_version', 2 );
+	if ( $version < 3 ) {
+		if ( class_exists( 'MSFBP_Instagram_Tokens' ) ) {
+			MSFBP_Instagram_Tokens::tokens();
+		}
+
+		delete_transient( 'msfbp_ig_legacy_feed' );
+		$tokens = get_option( 'msfbp_instagram_access_tokens', [] );
+		foreach ( is_array( $tokens ) ? $tokens : [] as $item ) {
+			if ( is_array( $item ) && isset( $item['value'] ) && is_string( $item['value'] ) ) {
+				delete_transient( 'msfbp_ig_feed_' . md5( $item['value'] ) );
+			}
+		}
+
+		$accounts = get_option( 'msfbp_tiktok_accounts', [] );
+		foreach ( is_array( $accounts ) ? array_keys( $accounts ) : [] as $id ) {
+			delete_transient( "msfbp_tiktok_user_{$id}" );
+			delete_transient( "msfbp_tiktok_videos_{$id}" );
+			for ( $count = 1; $count <= 20; $count++ ) {
+				delete_transient( "msfbp_tiktok_videos_{$id}_{$count}" );
+			}
+		}
+	}
+
+	update_option( 'msfbp_db_version', 3 );
 }
 add_action( 'init', 'msfbp_run_migrations', 1 );

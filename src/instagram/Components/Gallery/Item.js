@@ -1,5 +1,6 @@
 import { addHashtagLinks, truncate } from '../../utils/functions';
 import { carouselIcon, playIcon } from '../../utils/icons';
+import { safeUrl } from '../../../utils/safe';
 
 const CAPTION_LENGTH = 65;
 
@@ -11,7 +12,7 @@ const Item = ({ attributes, feed }) => {
 	const { isLink, isLinkNewTab, isCaption, imgHoverEffect, captionStyle } = attributes;
 	const { id, media_type, media_url, thumbnail_url = '', caption, permalink } = feed;
 
-	const LinkCheck = ({ children }) => isLink ? <a href={permalink} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer'>{children}</a> : children;
+	const LinkCheck = ({ children }) => isLink ? <a href={safeUrl(permalink)} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer'>{children}</a> : children;
 
 	const Image = () => <img src={'VIDEO' === media_type ? thumbnail_url : media_url} alt={caption} />
 

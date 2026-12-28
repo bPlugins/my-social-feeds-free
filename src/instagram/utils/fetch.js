@@ -12,10 +12,10 @@ export const fetchTransientData = async () => {
 	}
 };
 
-// Profile and media come from the server, which keeps the token: the page sends its reference, the editor sends the token with a nonce.
-export const fetchInstagramFeed = async ({ ref = '', token = '', cacheTime = '', cacheTimePeriod = '' }) => {
-	const body = new URLSearchParams({ action: 'msfbp_instagram_feed', ref, token, cacheTime: cacheTime ?? '', cacheTimePeriod: cacheTimePeriod ?? '' });
-	if (token && nonce('authorization')) {
+// Profile and media come from the server, which keeps the token: the page sends its reference, the editor sends the token's id (or an older block's token) with a nonce.
+export const fetchInstagramFeed = async ({ ref = '', id = '', token = '', cacheTime = '', cacheTimePeriod = '' }) => {
+	const body = new URLSearchParams({ action: 'msfbp_instagram_feed', ref, id, token, cacheTime: cacheTime ?? '', cacheTimePeriod: cacheTimePeriod ?? '' });
+	if ((id || token) && nonce('authorization')) {
 		body.append('nonce', nonce('authorization'));
 	}
 

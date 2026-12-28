@@ -37,3 +37,5 @@ export const blockTypeOpt = [
 	{ label: 'Twitter', value: 'etf/twitter-feed', icon: twitter("#000") }
 
 ]
+// The account choice of a block saved before 1.0.11 with the token itself (not a real token id).
+export const LEGACY_TOKEN = '__msfbp_saved_in_block';

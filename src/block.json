@@ -42,8 +42,5 @@
 	"editorStyle": [
 		"file:./index.css"
 	],
-	"style": [
-		"file:./index.css"
-	],
 	"viewScript": []
 }

@@ -32,9 +32,10 @@ class MSFBP_Pinterest {
         );
 
         // Each board is fetched once an hour; a failed answer is kept for a few minutes so it is not asked again on every page view.
+        // The 2 marks caches that hold only cleaned fields (1.0.11); entries of older versions expire within a week.
         $hash   = md5( strtolower( $userName . '/' . $boardName ) );
-        $key    = 'msfbp_pinterest_' . $hash;
-        $last   = 'msfbp_pinterest_last_' . $hash; // The last good answer, kept for a week.
+        $key    = 'msfbp_pinterest2_' . $hash;
+        $last   = 'msfbp_pinterest_last2_' . $hash; // The last good answer, kept for a week.
         $cached = get_transient( $key );
         $editor = current_user_can( 'edit_posts' );
 
@@ -94,7 +95,39 @@ class MSFBP_Pinterest {
             return [ 'success' => false, 'data' => 'Error decoding JSON response.' ];
         }
 
-        return [ 'success' => true, 'data' => $data ];
+        return [ 'success' => true, 'data' => self::clean_board( $data ) ];
+    }
+
+    // Only what the feed shows, each cleaned: pin images from Pinterest's image host and the profile fields.
+    private static function clean_board( $data ) {
+        $board = is_array( $data ) && isset( $data['data'] ) && is_array( $data['data'] ) ? $data['data'] : [];
+
+        $pins = [];
+        foreach ( isset( $board['pins'] ) && is_array( $board['pins'] ) ? $board['pins'] : [] as $pin ) {
+            $url = is_array( $pin ) && isset( $pin['images']['564x']['url'] ) ? esc_url_raw( (string) $pin['images']['564x']['url'], [ 'https' ] ) : '';
+            if ( '' !== $url && 'i.pinimg.com' === wp_parse_url( $url, PHP_URL_HOST ) ) {
+                $pins[] = [ 'images' => [ '564x' => [ 'url' => $url ] ] ];
+            }
+        }
+
+        $user    = isset( $board['user'] ) && is_array( $board['user'] ) ? $board['user'] : [];
+        $profile = esc_url_raw( (string) ( $user['profile_url'] ?? '' ), [ 'https' ] );
+        $image   = esc_url_raw( (string) ( $user['image_small_url'] ?? '' ), [ 'https' ] );
+
+        return [
+            'status' => is_array( $data ) && isset( $data['status'] ) && is_string( $data['status'] ) ? sanitize_key( $data['status'] ) : 'success',
+            'data'   => [
+                'pins' => $pins,
+                'user' => [
+                    'full_name'       => sanitize_text_field( (string) ( $user['full_name'] ?? '' ) ),
+                    'about'           => sanitize_textarea_field( (string) ( $user['about'] ?? '' ) ),
+                    'profile_url'     => preg_match( '#^https://([a-z]+\.)?pinterest\.[a-z.]+/#i', $profile ) ? $profile : '',
+                    'image_small_url' => 'i.pinimg.com' === wp_parse_url( $image, PHP_URL_HOST ) ? $image : '',
+                    'follower_count'  => absint( $user['follower_count'] ?? 0 ),
+                    'pin_count'       => absint( $user['pin_count'] ?? 0 ),
+                ],
+            ],
+        ];
     }
 }
 new MSFBP_Pinterest();

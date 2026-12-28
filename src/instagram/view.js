@@ -4,13 +4,16 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import Feeds from './Feeds';
+import { parseAttributes } from '../utils/safe';
 
 // All Instagram Feed
 document.addEventListener('DOMContentLoaded', () => {
 	const ifbEls = document.querySelectorAll('.wp-block-bpifb-my-social-feeds');
 	ifbEls.forEach(ifbEl => {
-		const attributes = JSON.parse(ifbEl.dataset.attributes);
-		// const accounts = JSON.parse(ifbEl.dataset.accounts);
+		const attributes = parseAttributes(ifbEl);
+		if (!attributes) {
+			return;
+		}
 		const { cId } = attributes;
 
 		createRoot(ifbEl).render(<>

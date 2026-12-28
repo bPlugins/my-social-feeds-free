@@ -31,7 +31,7 @@ const General = ({ attributes, updateObject, getData, setAttributes, clientId })
 
 			<TextControl className='' label={__('Board Name', 'my-social-feeds')} labelPosition={__('top', 'my-social-feeds')} value={boardName} placeholder={__('Enter Your BoardName', 'my-social-feeds')} onChange={(val) => updateObject('accountInfo', 'boardName', val)} />
 
-			<Button className='msfbp-author-btn' onClick={getData}>Fetch</Button>
+			<Button className='msfbp-author-btn' onClick={getData}>{__('Fetch', 'my-social-feeds')}</Button>
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" title={__("Elements", "my-social-feeds")} initialOpen={false}>

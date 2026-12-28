@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useState } from "react";
 
 const ClipBoard = ({ shortcode }) => {
@@ -44,7 +45,7 @@ const ClipBoard = ({ shortcode }) => {
     return (
         <section className="msfbp-clip-board">
             <div className="msfbp-clip-wrapper">
-                <p className="msfbp-clip-board__label">Copy this shortcode and paste it into your post, page, or text widget content</p>
+                <p className="msfbp-clip-board__label">{__('Copy this shortcode and paste it into your post, page, or text widget content', 'my-social-feeds')}</p>
                 <button type="button" className={`msfbp-clip-board__btn${hasCopied ? " msfbp-is-copied" : ""}`} onClick={handleCopy}>
                     <code className="msfbp-clip-board__code">{shortcode}</code>
                     <span className="msfbp-clip-board__action">
@@ -53,7 +54,7 @@ const ClipBoard = ({ shortcode }) => {
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M20 6 9 17l-5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
-                                Copied!
+                                {__('Copied!', 'my-social-feeds')}
                             </>
                         ) : (
                             <>
@@ -61,7 +62,7 @@ const ClipBoard = ({ shortcode }) => {
                                     <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" />
                                     <path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                                 </svg>
-                                Copy
+                                {__('Copy', 'my-social-feeds')}
                             </>
                         )}
                     </span>

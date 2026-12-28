@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
 import Profile from './components/Profile';
-import { contentPreloader } from '../../utils/icons';
+import { ContentPreloader } from '../../utils/icons';
 import Default from './components/layout/Default';
 import { bindLightbox } from '../../../utils/lightbox';
 import { ajaxUrl, nonce } from '../../../utils/data';
@@ -165,7 +165,7 @@ const Feeds = (props) => {
 					</div>
 
 					{loading ? (
-						<div className="msfbp-content-preloader">{contentPreloader}</div>
+						<div className="msfbp-content-preloader"><ContentPreloader /></div>
 					) : (
 						<div className="msfbp-has-more">
 							{info.hasMore && isBtn?.loadMore && (

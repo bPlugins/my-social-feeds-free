@@ -18,7 +18,15 @@
   "textdomain": "my-social-feeds",
   "attributes": {
     "align": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "",
+        "wide",
+        "full",
+        "left",
+        "center",
+        "right"
+      ]
     },
     "accountInfo": {
       "type": "object",

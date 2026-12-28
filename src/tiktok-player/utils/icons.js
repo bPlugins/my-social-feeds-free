@@ -1,4 +1,4 @@
- 
+import { useId } from 'react';
 
 export const horizontalLine = <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} viewBox='0 0 357 357'>
 	<path d='M357,204H0v-51h357V204z' />
@@ -36,12 +36,18 @@ export const arrowRight = <svg xmlns="http://www.w3.org/2000/svg" width="24px" h
 	<path fillRule="evenodd" clipRule="evenodd" d="M12.5061 3.43557C12.8178 3.16281 13.2917 3.19439 13.5644 3.50612L20.5644 11.5061C20.8119 11.7889 20.8119 12.2111 20.5644 12.4939L13.5644 20.4939C13.2917 20.8056 12.8178 20.8372 12.5061 20.5644C12.1944 20.2917 12.1628 19.8178 12.4356 19.5061L18.3472 12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H18.3472L12.4356 4.49388C12.1628 4.18215 12.1944 3.70833 12.5061 3.43557Z" fill="#fff" />
 </svg>;
 
-export const contentPreloader = <svg xmlns="http://www.w3.org/2000/svg" id="L6" x="0px" y="0px"
-	viewBox="0 0 100 100" enableBackground="new 0 0 100 100">
-	<rect fill="#000" stroke="#000" strokeWidth="4" x="25" y="25" width="50" height="50">
-		<animateTransform attributeName="transform" dur="0.5s" from="0 50 50" to="180 50 50" type="rotate" id="strokeBox" attributeType="XML" begin="rectBox.end" />
-	</rect>
-	<rect x="27" y="27" fill="#fff" width="46" height="50">
-		<animate attributeName="height" dur="1.3s" attributeType="XML" from="50" to="0" id="rectBox" fill="freeze" begin="0s;strokeBox.end" />
-	</rect>
-</svg>;
+// The two animations start each other by id, so each preloader gets its own ids (letters, digits and _ only, as the begin syntax needs).
+export const ContentPreloader = () => {
+	const uid = useId().replace(/[^A-Za-z0-9]/g, '');
+	const strokeBox = `msfbp_stroke_${uid}`;
+	const rectBox = `msfbp_rect_${uid}`;
+
+	return <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 100 100" enableBackground="new 0 0 100 100">
+		<rect fill="#000" stroke="#000" strokeWidth="4" x="25" y="25" width="50" height="50">
+			<animateTransform attributeName="transform" dur="0.5s" from="0 50 50" to="180 50 50" type="rotate" id={strokeBox} attributeType="XML" begin={`${rectBox}.end`} />
+		</rect>
+		<rect x="27" y="27" fill="#fff" width="46" height="50">
+			<animate attributeName="height" dur="1.3s" attributeType="XML" from="50" to="0" id={rectBox} fill="freeze" begin={`0s;${strokeBox}.end`} />
+		</rect>
+	</svg>;
+};

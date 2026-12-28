@@ -2,20 +2,21 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.10\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T14:11:43+00:00\n"
+"POT-Creation-Date: 2026-12-28T04:06:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
 
 #. Plugin Name of the plugin
 #: my-social-feeds.php
+#: build/admin-dashboard.js:20
 msgid "My Social Feeds – Social Media Feed Embedder"
 msgstr ""
 
@@ -64,7 +65,9 @@ msgstr ""
 
 #. translators: %s: X (Twitter) user name.
 #: includes/legacy/TwitterShortcodes.php:105
-#, php-format
+#: build/twitter/index.js:2
+#: build/twitter/view.js:2
+#, php-format,js-format
 msgid "Follow @%s"
 msgstr ""
 
@@ -86,6 +89,7 @@ msgstr ""
 #: includes/post/shortcode.php:21
 #: includes/post/shortcode.php:22
 #: includes/post/shortcode.php:23
+#: build/admin-dashboard.js:20
 msgid "My Social Feeds"
 msgstr ""
 
@@ -133,15 +137,16 @@ msgstr ""
 msgid "Sorry, we couldn't find the that you are looking for."
 msgstr ""
 
-#: includes/post/shortcode.php:101
+#: includes/post/shortcode.php:100
+#: build/admin-dashboard.js:20
 msgid "ShortCode"
 msgstr ""
 
-#: includes/post/shortcode.php:102
+#: includes/post/shortcode.php:101
 msgid "Date"
 msgstr ""
 
-#: includes/post/shortcode.php:112
+#: includes/post/shortcode.php:111
 #: assets/js/shortcode.js:18
 #: build/twitter/index.js:1
 msgid "Copy To Clipboard"
@@ -252,6 +257,7 @@ msgid "Save %d%%"
 msgstr ""
 
 #: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:17
 msgid "Pricing"
 msgstr ""
 
@@ -496,10 +502,12 @@ msgid "Feature"
 msgstr ""
 
 #: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:20
 msgid "Free"
 msgstr ""
 
 #: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:20
 msgid "Pro"
 msgstr ""
 
@@ -658,8 +666,20 @@ msgstr ""
 
 #: build/admin-dashboard.js:17
 #: build/admin-dashboard.js:20
-#: build/twitter/index.js:1
+#: build/twitter/index.js:3
 msgid "Get Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Feature Comparison"
 msgstr ""
 
 #: build/admin-dashboard.js:17
@@ -788,6 +808,238 @@ msgid "Free Plan"
 msgstr ""
 
 #: build/admin-dashboard.js:20
+msgid "Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: feed with columns, gaps, number of items and cache time"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: profile, caption styles, Follow and Load More buttons"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: image effects, colors, border and padding"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: connect accounts, profile and video feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: videos per page, columns, overlay counts and cover ratio"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: video popup with slider and thumbnails"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: typography, colors and Load More button"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pinterest: profile and pins grid with columns, gaps and image ratio"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pinterest: lightbox with info bar, zoom, slideshow and thumbnails"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pinterest: overlay, border, typography and colors"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Twitter: timeline, Follow button and Tweet button"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Twitter: button icon size, typography, colors and padding"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: posts in a popup, with its own profile photo size"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: name and biography in the profile area"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Instagram: remove caption hashtags and set the caption length"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: card and compact profile layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: slider and masonry video layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: details panel in the video popup and a View on TikTok button"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok: cache time control"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pinterest: masonry, carousel and justified layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pinterest: lightbox actual size, rotate and flip buttons"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Twitter: post, video and hashtag feed types"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Twitter block: show or hide the timeline header and footer, and choose its language"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Twitter: X icon for the buttons"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Feeds"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pick a Network & Connect"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Customize & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Create a New Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Add New Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Build Your Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Publish & Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "All Feeds"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Paste Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Create a Feed Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Add the Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Paste & Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Open Your Theme Template"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Render with do_shortcode()"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Add <code>&lt;?php echo do_shortcode( '[msfbp-social-feeds id=2460]' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:20
 msgid "Authorization Success"
 msgstr ""
 
@@ -842,6 +1094,7 @@ msgid "Instagram Settings"
 msgstr ""
 
 #: build/admin-dashboard.js:20
+#: build/instagram/index.js:1
 msgid "Loading..."
 msgstr ""
 
@@ -906,6 +1159,14 @@ msgid "Add TikTok Account"
 msgstr ""
 
 #: build/admin-dashboard.js:20
+msgid "Instagram"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok"
+msgstr ""
+
+#: build/admin-dashboard.js:20
 msgid "Accounts"
 msgstr ""
 
@@ -923,6 +1184,155 @@ msgstr ""
 
 #: build/admin-dashboard.js:20
 msgid "account."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "TikTok Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Card (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Compact (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Only Videos"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Column"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Load 5 Videos"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Profile Slider Horizontal (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Profile Slider Landscape (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Profile Slider Square (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Profile Slider Vertical (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Horizontal Profile Default Center"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Landscape Profile Default Center"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Portrait Profile Default Center"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Profile Default Center"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Profile Masonry (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Vertical Profile Default Center"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/index.js:1
+msgid "Pinterest Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Only Pins"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Only Profiles"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Masonry (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Slider (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Landscape"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Horizontal"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Square"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Vertical"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Default Portrait"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/twitter/index.js:1
+msgid "Twitter Feed"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/instagram/index.js:1
+#: build/twitter/index.js:1
+msgid "Follow Button"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/twitter/index.js:1
+msgid "Tweet Button"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Hashtag Button (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Single Video (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Single Post (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Buy Now ➜"
 msgstr ""
 
 #: build/admin-dashboard.js:20
@@ -1051,13 +1461,6 @@ msgstr ""
 #: build/b-pinterest-feed/index.js:1
 #: build/instagram/index.js:1
 msgid "Image"
-msgstr ""
-
-#: build/b-pinterest-feed/index.js:1
-#: build/instagram/index.js:1
-#: build/tiktok-player/index.js:1
-#: build/twitter/index.js:1
-msgid "Default"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -1972,6 +2375,12 @@ msgstr ""
 #: build/b-pinterest-feed/index.js:1
 #: build/instagram/index.js:1
 #: build/tiktok-player/index.js:1
+msgid "Fetch"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
 msgid "Profile"
 msgstr ""
 
@@ -2040,6 +2449,21 @@ msgstr ""
 #: build/tiktok-player/index.js:1
 #: build/twitter/index.js:1
 msgid "More options in My Social Feeds Pro"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "Follower:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "Pin:"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/b-pinterest-feed/view.js:1
+msgid "Follow Us On Pinterest"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -2292,9 +2716,35 @@ msgid "Enter Your UserName"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
+#: build/index.js:1
 #: build/instagram/index.js:1
 #: build/tiktok-player/index.js:1
-msgid "Fetch"
+#: build/twitter/index.js:3
+msgid "Copy this shortcode and paste it into your post, page, or text widget content"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:3
+msgid "Copied!"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:3
+msgid "Copy"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Your Social Feed Block"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose from the following social feed blocks to get started"
 msgstr ""
 
 #: build/index.js:1
@@ -2314,10 +2764,6 @@ msgid "Display your TikTok videos and profile"
 msgstr ""
 
 #: build/index.js:1
-msgid "Pinterest Feed"
-msgstr ""
-
-#: build/index.js:1
 msgid "Display Pinterest pins and profile"
 msgstr ""
 
@@ -2328,6 +2774,15 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Display a Twitter timeline, Follow button or Tweet button"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Select Account"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "Account saved in this block"
 msgstr ""
 
 #: build/instagram/index.js:1
@@ -2345,6 +2800,10 @@ msgstr ""
 
 #: build/instagram/index.js:1
 msgid "Choose Account:"
+msgstr ""
+
+#: build/instagram/index.js:1
+msgid "This block was saved with the token itself. Choose the account again so the post keeps only a reference to it."
 msgstr ""
 
 #: build/instagram/index.js:1
@@ -2377,11 +2836,6 @@ msgstr ""
 
 #: build/instagram/index.js:1
 msgid "Show Profile"
-msgstr ""
-
-#: build/instagram/index.js:1
-#: build/twitter/index.js:1
-msgid "Follow Button"
 msgstr ""
 
 #: build/instagram/index.js:1
@@ -2482,11 +2936,6 @@ msgstr ""
 
 #: build/instagram/index.js:1
 msgid "🔒 Secure authorization via Instagram"
-msgstr ""
-
-#: build/instagram/index.js:1
-#: build/tiktok-player/index.js:1
-msgid "Select Account"
 msgstr ""
 
 #: build/tiktok-player/index.js:1
@@ -2709,10 +3158,6 @@ msgid "Timeline"
 msgstr ""
 
 #: build/twitter/index.js:1
-msgid "Tweet Button"
-msgstr ""
-
-#: build/twitter/index.js:1
 msgid "Post Feed"
 msgstr ""
 
@@ -2754,10 +3199,6 @@ msgstr ""
 
 #: build/twitter/index.js:1
 msgid "Copy Shortcode"
-msgstr ""
-
-#: build/twitter/index.js:1
-msgid "Twitter Feed"
 msgstr ""
 
 #: build/twitter/index.js:1
@@ -2812,15 +3253,22 @@ msgstr ""
 msgid "Twitter in right"
 msgstr ""
 
-#: build/twitter/index.js:1
+#. translators: %s: X (Twitter) user name.
+#: build/twitter/index.js:3
+#: build/twitter/view.js:3
+#, js-format
+msgid "Tweet to @%s"
+msgstr ""
+
+#: build/twitter/index.js:3
 msgid "This feed type comes with My Social Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:"
 msgstr ""
 
-#: build/twitter/index.js:1
+#: build/twitter/index.js:3
 msgid "Choose a Feed type to get started."
 msgstr ""
 
-#: build/twitter/index.js:1
+#: build/twitter/index.js:3
 msgid "Choose a Feed Type"
 msgstr ""
 

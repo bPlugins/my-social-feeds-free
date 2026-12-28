@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 import { pinterest, tiktok, twitter } from '../../utils/icons';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
@@ -7,9 +9,9 @@ export const dashboardInfo = (info) => {
     const { version, adminUrl, logo, thumbnail } = info;
 
     return {
-        name: 'My Social Feeds',
-        displayName: 'My Social Feeds - Social Feeds Embedder',
-        description: 'Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks.',
+        name: __('My Social Feeds', 'my-social-feeds'),
+        displayName: __('My Social Feeds – Social Media Feed Embedder', 'my-social-feeds'),
+        description: __('Embed Instagram, TikTok, Pinterest, and Twitter feeds easily using Gutenberg blocks.', 'my-social-feeds'),
         slug,
         version,
         displayOurPlugins: true,
@@ -31,217 +33,218 @@ export const dashboardInfo = (info) => {
         },
         adminUrl,
         startButton: {
-            label: 'Start Now',
+            label: __('Start Now', 'my-social-feeds'),
             url: `${adminUrl}post-new.php?post_type=msfbp`
         }
     }
 }
 
-export const demoInfo = {
-    allInOneLabel: 'See All Demos',
+// Functions, so the texts are translated when the dashboard renders.
+export const demoInfo = () => ({
+    allInOneLabel: __('See All Demos', 'my-social-feeds'),
     allInOneLink: `https://bplugins.com/products/${slug}/#demos`,
     demos: [
         {
             icon: tiktok('#000'),
-            title: 'TikTok Feed',
+            title: __('TikTok Feed', 'my-social-feeds'),
             children: [
                 {
-                    title: 'Default',
+                    title: __('Default', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/default/',
                 },
                 {
-                    title: 'Card (Pro)',
+                    title: __('Card (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/card/',
                 },
                 {
-                    title: 'Compact (Pro)',
+                    title: __('Compact (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/compact/',
                 },
                 {
-                    title: 'Only Videos',
+                    title: __('Only Videos', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/only-videos/',
                 },
                 {
-                    title: 'Column',
+                    title: __('Column', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/column/',
                 },
                 {
-                    title: 'Load 5 Videos',
+                    title: __('Load 5 Videos', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/load-5-video/',
                 },
                 {
-                    title: 'Default Profile Slider Horizontal (Pro)',
+                    title: __('Default Profile Slider Horizontal (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/default-profile-slider-horizontal/',
                 },
                 {
-                    title: 'Default Profile Slider Landscape (Pro)',
+                    title: __('Default Profile Slider Landscape (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/default-profile-slider-landscape/',
                 },
                 {
-                    title: 'Default Profile Slider Square (Pro)',
+                    title: __('Default Profile Slider Square (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/default-profile-slider-square/',
                 },
                 {
-                    title: 'Default Profile Slider Vertical (Pro)',
+                    title: __('Default Profile Slider Vertical (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/default-profile-slider-vertical/',
                 },
                 {
-                    title: 'Horizontal Profile Default Center',
+                    title: __('Horizontal Profile Default Center', 'my-social-feeds'),
                     url: 'http://wptiktokfeed.com/demo/horizontal-profile-default-center/',
                 },
                 {
-                    title: 'Landscape Profile Default Center',
+                    title: __('Landscape Profile Default Center', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/landscape-profile-default-center/',
                 },
                 {
-                    title: 'Portrait Profile Default Center',
+                    title: __('Portrait Profile Default Center', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/portrait-profile-default-center/',
                 },
                 {
-                    title: 'Profile Default Center',
+                    title: __('Profile Default Center', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/profile-default-center/',
                 },
                 {
-                    title: 'Profile Masonry (Pro)',
+                    title: __('Profile Masonry (Pro)', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/profile-masonry/',
                 },
 
                 {
-                    title: 'Vertical Profile Default Center',
+                    title: __('Vertical Profile Default Center', 'my-social-feeds'),
                     url: 'https://wptiktokfeed.com/demo/vertical-profile-default-center/',
                 },
             ]
         },
         {
             icon: pinterest('#000'),
-            title: 'Pinterest Feed',
+            title: __('Pinterest Feed', 'my-social-feeds'),
             children: [
                 {
-                    title: 'Default',
+                    title: __('Default', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-default',
                 },
                 {
-                    title: 'Only Pins',
+                    title: __('Only Pins', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/only-pins',
                 },
                 {
-                    title: 'Only Profiles',
+                    title: __('Only Profiles', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/only-profiles',
                 },
                 {
-                    title: 'Masonry (Pro)',
+                    title: __('Masonry (Pro)', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/masonry',
                 },
                 {
-                    title: 'Slider (Pro)',
+                    title: __('Slider (Pro)', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-slider/',
                 },
                 {
-                    title: 'Default Landscape',
+                    title: __('Default Landscape', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-default-landscape/',
                 },
                 {
-                    title: 'Default Horizontal',
+                    title: __('Default Horizontal', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-default-horizontal/',
                 },
                 {
-                    title: 'Default Square',
+                    title: __('Default Square', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-square/',
                 },
                 {
-                    title: 'Default Vertical',
+                    title: __('Default Vertical', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-default-vertical/',
                 },
                 {
-                    title: 'Default Portrait',
+                    title: __('Default Portrait', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/b-pinterest-default-portrait/',
                 },
             ]
         },
         {
             icon: twitter('#000'),
-            title: 'Twitter Feed',
+            title: __('Twitter Feed', 'my-social-feeds'),
             children: [
                 {
-                    title: 'Follow Button',
+                    title: __('Follow Button', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/twitter-follow-button/',
                 },
                 {
-                    title: 'Tweet Button',
+                    title: __('Tweet Button', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/twitter-tweet-button/',
                 },
                 {
-                    title: 'Hashtag Button (Pro)',
+                    title: __('Hashtag Button (Pro)', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/twitter-has-tag-button/',
                 },
                 {
-                    title: 'Single Video (Pro)',
+                    title: __('Single Video (Pro)', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/single-demo/',
                 },
                 {
-                    title: 'Single Post (Pro)',
+                    title: __('Single Post (Pro)', 'my-social-feeds'),
                     url: 'https://bblockswp.com/demo/twitter-single-post/',
                 },
             ]
         },
 
     ]
-}
+})
 
 // Plan data for the Pricing and Feature Comparison pages, bundled so the dashboard makes no request.
 // Ids and prices copied from https://api.bplugins.com/wp-json/bpl/v1/products/16150 on 2026-12-22; refresh them when plans or prices change.
 // The feature lists are written from what each plugin does (readme.txt): Free lists the free plugin, Pro adds only what Pro adds.
-export const productInfo = {
+export const productInfo = () => ({
     "id": "16150",
     "plans": [
         {
             "id": "26943",
             "name": "free",
-            "title": "Free",
+            "title": __("Free", "my-social-feeds"),
             "description": null,
             "features": [
                 {
-                    "title": "Instagram: feed with columns, gaps, number of items and cache time"
+                    "title": __("Instagram: feed with columns, gaps, number of items and cache time", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: profile, caption styles, Follow and Load More buttons"
+                    "title": __("Instagram: profile, caption styles, Follow and Load More buttons", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: image effects, colors, border and padding"
+                    "title": __("Instagram: image effects, colors, border and padding", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: connect accounts, profile and video feed"
+                    "title": __("TikTok: connect accounts, profile and video feed", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: videos per page, columns, overlay counts and cover ratio"
+                    "title": __("TikTok: videos per page, columns, overlay counts and cover ratio", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: video popup with slider and thumbnails"
+                    "title": __("TikTok: video popup with slider and thumbnails", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: typography, colors and Load More button"
+                    "title": __("TikTok: typography, colors and Load More button", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: profile and pins grid with columns, gaps and image ratio"
+                    "title": __("Pinterest: profile and pins grid with columns, gaps and image ratio", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: lightbox with info bar, zoom, slideshow and thumbnails"
+                    "title": __("Pinterest: lightbox with info bar, zoom, slideshow and thumbnails", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: overlay, border, typography and colors"
+                    "title": __("Pinterest: overlay, border, typography and colors", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: timeline, Follow button and Tweet button"
+                    "title": __("Twitter: timeline, Follow button and Tweet button", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: button icon size, typography, colors and padding"
+                    "title": __("Twitter: button icon size, typography, colors and padding", "my-social-feeds")
                 }
             ]
         },
         {
             "id": "27386",
             "name": "pro",
-            "title": "Pro",
+            "title": __("Pro", "my-social-feeds"),
             "description": null,
             "pricing": [
                 {
@@ -265,83 +268,83 @@ export const productInfo = {
             ],
             "features": [
                 {
-                    "title": "Instagram: feed with columns, gaps, number of items and cache time"
+                    "title": __("Instagram: feed with columns, gaps, number of items and cache time", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: profile, caption styles, Follow and Load More buttons"
+                    "title": __("Instagram: profile, caption styles, Follow and Load More buttons", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: image effects, colors, border and padding"
+                    "title": __("Instagram: image effects, colors, border and padding", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: connect accounts, profile and video feed"
+                    "title": __("TikTok: connect accounts, profile and video feed", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: videos per page, columns, overlay counts and cover ratio"
+                    "title": __("TikTok: videos per page, columns, overlay counts and cover ratio", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: video popup with slider and thumbnails"
+                    "title": __("TikTok: video popup with slider and thumbnails", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: typography, colors and Load More button"
+                    "title": __("TikTok: typography, colors and Load More button", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: profile and pins grid with columns, gaps and image ratio"
+                    "title": __("Pinterest: profile and pins grid with columns, gaps and image ratio", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: lightbox with info bar, zoom, slideshow and thumbnails"
+                    "title": __("Pinterest: lightbox with info bar, zoom, slideshow and thumbnails", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: overlay, border, typography and colors"
+                    "title": __("Pinterest: overlay, border, typography and colors", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: timeline, Follow button and Tweet button"
+                    "title": __("Twitter: timeline, Follow button and Tweet button", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: button icon size, typography, colors and padding"
+                    "title": __("Twitter: button icon size, typography, colors and padding", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: posts in a popup, with its own profile photo size"
+                    "title": __("Instagram: posts in a popup, with its own profile photo size", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: name and biography in the profile area"
+                    "title": __("Instagram: name and biography in the profile area", "my-social-feeds")
                 },
                 {
-                    "title": "Instagram: remove caption hashtags and set the caption length"
+                    "title": __("Instagram: remove caption hashtags and set the caption length", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: card and compact profile layouts"
+                    "title": __("TikTok: card and compact profile layouts", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: slider and masonry video layouts"
+                    "title": __("TikTok: slider and masonry video layouts", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: details panel in the video popup and a View on TikTok button"
+                    "title": __("TikTok: details panel in the video popup and a View on TikTok button", "my-social-feeds")
                 },
                 {
-                    "title": "TikTok: cache time control"
+                    "title": __("TikTok: cache time control", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: masonry, carousel and justified layouts"
+                    "title": __("Pinterest: masonry, carousel and justified layouts", "my-social-feeds")
                 },
                 {
-                    "title": "Pinterest: lightbox actual size, rotate and flip buttons"
+                    "title": __("Pinterest: lightbox actual size, rotate and flip buttons", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: post, video and hashtag feed types"
+                    "title": __("Twitter: post, video and hashtag feed types", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter block: timeline header, footer and language"
+                    "title": __("Twitter block: show or hide the timeline header and footer, and choose its language", "my-social-feeds")
                 },
                 {
-                    "title": "Twitter: X icon for the buttons"
+                    "title": __("Twitter: X icon for the buttons", "my-social-feeds")
                 }
             ]
         }
     ]
-};
+});
 
-export const pricingInfo = {
+export const pricingInfo = () => ({
     pluginId: 16150,
     planId: 27386,
     licenses: [
@@ -350,113 +353,113 @@ export const pricingInfo = {
         null
     ],
     button: {
-        label: 'Buy Now ➜'
+        label: __('Buy Now ➜', 'my-social-feeds')
     },
     featured: {
         selected: 3, // choose from licenses item
     }
-}
+})
 
 export const welcomeInfo = (adminUrl) => ({
     keywords: ['TikTok', 'Instagram', 'Pinterest', 'Twitter'],
-    keywordsLabel: 'Feeds',
+    keywordsLabel: __('Feeds', 'my-social-feeds'),
     gettingStarted: {
         tabs: [
             {
                 key: 'gutenberg',
-                label: 'Gutenberg',
+                label: __('Gutenberg', 'my-social-feeds'),
                 icon: gutenbergTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Open the Block Editor',
-                        body: 'Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block.',
-                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
+                        title: __('Open the Block Editor', 'my-social-feeds'),
+                        body: __('Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block.', 'my-social-feeds'),
+                        link: { url: `${adminUrl}post-new.php`, label: __('Open Editor', 'my-social-feeds') }
                     },
                     {
                         num: 2,
-                        title: 'Pick a Network & Connect',
-                        body: 'Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block.'
+                        title: __('Pick a Network & Connect', 'my-social-feeds'),
+                        body: __('Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block.', 'my-social-feeds')
                     },
                     {
                         num: 3,
-                        title: 'Customize & Publish',
-                        body: 'Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉'
+                        title: __('Customize & Publish', 'my-social-feeds'),
+                        body: __('Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉', 'my-social-feeds')
                     }
                 ]
             },
             {
                 key: 'shortcode',
-                label: 'ShortCode',
+                label: __('ShortCode', 'my-social-feeds'),
                 icon: shortcodeTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a New Feed',
-                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode.',
-                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
+                        title: __('Create a New Feed', 'my-social-feeds'),
+                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode.', 'my-social-feeds'),
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
-                        title: 'Build Your Feed',
-                        body: 'Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site.'
+                        title: __('Build Your Feed', 'my-social-feeds'),
+                        body: __('Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site.', 'my-social-feeds')
                     },
                     {
                         num: 3,
-                        title: 'Publish & Copy the Shortcode',
-                        body: 'Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard.',
-                        link: { url: `${adminUrl}edit.php?post_type=msfbp`, label: 'All Feeds' }
+                        title: __('Publish & Copy the Shortcode', 'my-social-feeds'),
+                        body: __('Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard.', 'my-social-feeds'),
+                        link: { url: `${adminUrl}edit.php?post_type=msfbp`, label: __('All Feeds', 'my-social-feeds') }
                     },
                     {
                         num: 4,
-                        title: 'Paste Anywhere',
-                        body: 'Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end.'
+                        title: __('Paste Anywhere', 'my-social-feeds'),
+                        body: __('Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end.', 'my-social-feeds')
                     }
                 ]
             },
             {
                 key: 'elementor',
-                label: 'Elementor',
+                label: __('Elementor', 'my-social-feeds'),
                 icon: elementorTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a Feed Shortcode',
-                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.',
-                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
+                        title: __('Create a Feed Shortcode', 'my-social-feeds'),
+                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds'),
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
-                        title: 'Add the Shortcode Widget',
-                        body: 'Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear.'
+                        title: __('Add the Shortcode Widget', 'my-social-feeds'),
+                        body: __('Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear.', 'my-social-feeds')
                     },
                     {
                         num: 3,
-                        title: 'Paste & Preview',
-                        body: 'Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away.'
+                        title: __('Paste & Preview', 'my-social-feeds'),
+                        body: __('Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away.', 'my-social-feeds')
                     }
                 ]
             },
             {
                 key: 'php',
-                label: 'Theme / PHP',
+                label: __('Theme / PHP', 'my-social-feeds'),
                 icon: phpTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a Feed Shortcode',
-                        body: 'Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.',
-                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: 'Add New Feed' }
+                        title: __('Create a Feed Shortcode', 'my-social-feeds'),
+                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds'),
+                        link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
-                        title: 'Open Your Theme Template',
-                        body: 'Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        title: __('Open Your Theme Template', 'my-social-feeds'),
+                        body: __('Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'my-social-feeds')
                     },
                     {
                         num: 3,
-                        title: 'Render with do_shortcode()',
-                        body: 'Add <code>&lt;?php echo do_shortcode( \'[msfbp-social-feeds id=2460]\' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end.'
+                        title: __('Render with do_shortcode()', 'my-social-feeds'),
+                        body: __('Add <code>&lt;?php echo do_shortcode( \'[msfbp-social-feeds id=2460]\' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end.', 'my-social-feeds')
                     }
                 ]
             }
@@ -464,8 +467,26 @@ export const welcomeInfo = (adminUrl) => ({
     },
 
     changelogsLimit: 6,
-    changelogsReadMoreLabel: 'View More Changelogs',
+    changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
+        {
+            version: '1.0.11 - 28 December, 2026',
+            type: 'security',
+            list: [
+                'Security: Instagram blocks save only the id of a dashboard token, not the token, so the token is no longer in the post. Blocks saved before keep working; choose the account again to remove the token from the post.',
+                'Security: Pages print only the user ID of accounts saved by the older Instagram Feed plugin, never their tokens.',
+                'Security: A feed reference or a Pinterest board signature is made only for a token or board the site uses, never for a block rendered by a REST request or a preview, so these cannot add cache entries.',
+                'Security: Instagram, TikTok and Pinterest answers are cached with only the fields the feeds show, each cleaned. Instagram comments are no longer requested. Older caches are removed on update.',
+                'Security: Saved alignments are checked, block settings are printed so that no saved text can break them, a feed whose settings cannot be read is skipped instead of stopping the other feeds, and profile and post links are used only when they are http(s) addresses.',
+                'Security: A background image address that could break the block\'s CSS is left out. The TikTok sign-in only accepts tokens and account IDs of the expected form, and the Instagram accounts page only accepts tokens of the expected form.',
+                'Security: The build\'s asset files exit when opened directly.',
+                'Changed: The Twitter timeline asks X not to personalise it for visitors (dnt=true).',
+                'Changed: The Peekbox lightbox styles apply only to its dialog, so a link or text with the class peekbox no longer covers the page. Each feed on a page has its own ids.',
+                'Fixed: The TikTok block\'s Help panel links to this plugin\'s documentation and reviews.',
+                'Changed: The remaining texts of the block chooser, the shortcode box, the Pinterest and Twitter blocks and the dashboard can be translated.',
+                'Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.'
+            ]
+        },
         {
             version: '1.0.10 - 22 December, 2026',
             type: 'security',

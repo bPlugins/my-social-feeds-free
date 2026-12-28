@@ -87,7 +87,7 @@ class MSFBP_Legacy_Pinterest_Shortcode {
 			esc_attr( $element_id ),
 			esc_attr( implode( ' ', $classes ) ),
 			esc_attr( $this->style_properties( $feed ) ),
-			esc_attr( wp_json_encode( $this->script_options( $feed ) ) )
+			esc_attr( wp_json_encode( $this->script_options( $feed ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) )
 		);
 	}
 
