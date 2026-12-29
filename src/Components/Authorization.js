@@ -15,7 +15,7 @@ const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeB
             <div className="msfbp-choose-token">
                 {
                     blockType !== "pinterest" && <>
-                        <Label className="mb"> {authorizationProps.selectControlLabel} </Label>
+                        <Label className="msfbp-token-label"> {authorizationProps.selectControlLabel} </Label>
                         <SelectControl value={blockType === "pinterest" ? userName : ''} options={options} onChange={(value) => onChangeAccount(value)} />
                     </>
                 }
@@ -24,12 +24,12 @@ const Authorization = ({ authorizationProps, options, onChangeAccount, onChangeB
             {blockType === "pinterest" && (
                 <>
                     <div className='msfbp-choose-token msfbp-input-row'>
-                        <Label className="mb">{__('User Name', 'my-social-feeds')}</Label>
+                        <Label className="msfbp-token-label">{__('User Name', 'my-social-feeds')}</Label>
                         <TextControl className="msfbp-text-control" value={blockType === "pinterest" ? userName : ''} placeholder={__('Enter Your UserName', 'my-social-feeds')} onChange={(value) => onChangeAccount(value)} />
                     </div>
 
                     <div className="msfbp-choose-token msfbp-input-row">
-                        <Label className="mb">{__('Board Name', 'my-social-feeds')}</Label>
+                        <Label className="msfbp-token-label">{__('Board Name', 'my-social-feeds')}</Label>
                         <TextControl className="msfbp-text-control" value={boardName} placeholder={__('Enter Your BoardName', 'my-social-feeds')} onChange={(val) => onChangeBoardName(val)} />
                     </div>
 

@@ -13,14 +13,14 @@ class MSFBP_Pinterest {
     public function bpinterest_ajaxRequest() {
         $nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
         if (!wp_verify_nonce($nonce, 'msfbp_pinterest_feed')) {
-            wp_send_json_error('Invalid request');
+            wp_send_json_error(__( 'Invalid request', 'my-social-feeds' ));
         }
 
         $userName  = isset( $_GET['userName'] ) ? sanitize_text_field( wp_unslash( $_GET['userName'] ) ) : '';
         $boardName = isset( $_GET['boardName'] ) ? sanitize_text_field( wp_unslash( $_GET['boardName'] ) ) : '';
 
         if ( '' === $userName || '' === $boardName ) {
-            wp_send_json_error( 'Missing user name or board name' );
+            wp_send_json_error( __( 'Missing user name or board name', 'my-social-feeds' ) );
         }
 
         // rawurlencode each path segment so a crafted value cannot break out of the

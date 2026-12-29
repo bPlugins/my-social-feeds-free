@@ -1,22 +1,29 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-import useWPOptionQuery from './useWPOptionQuery';
+import { fetchTransientData } from '../utils/fetch';
 
+// Accounts saved by the older Instagram Feed Block plugin (its option ifbData), read from the same server answer the feed
+// uses (msfbp_instagram_legacy_feed): their ids and account type only. Empty on sites without that plugin's accounts.
 const useAllAccounts = () => {
 	const [allAccounts, setAllAccounts] = useState([]);
-
-	const { data: firstData = {}, fetchData, isLoading: loading } = useWPOptionQuery('ifbData');
+	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
-		if (!loading) {
-			setAllAccounts(firstData?.iAccounts?.length ? firstData?.iAccounts : []);
-		}
+		let active = true;
 
-		window.addEventListener('ifbEvent', () => {
-			fetchData();
+		fetchTransientData().then(data => {
+			if (!active) return;
+
+			const users = Array.isArray(data?.users) ? data.users : [];
+			setAllAccounts(users.map(user => ({ user_id: user?.id, connectType: user?.connectType || 'personal' })));
+			setLoading(false);
 		});
-	}, [loading]);
 
-	return { allAccounts, loading }
-}
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	return { allAccounts, loading };
+};
 export default useAllAccounts;

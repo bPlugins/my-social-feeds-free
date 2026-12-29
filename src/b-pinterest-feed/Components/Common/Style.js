@@ -1,6 +1,6 @@
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
 import { ratioCheck } from '../../utils/functions';
-import { box, css, cssId, prop, safeBackground } from '../../../utils/css';
+import { box, css, cssId, cssObj, prop, safeBackground } from '../../../utils/css';
 
 const Style = ({ attributes, eleId }) => {
 	const { profileWrapper, name, about, countArea, button, columnGap, rowGap, pinCoverImage, image } = attributes;
@@ -12,13 +12,13 @@ const Style = ({ attributes, eleId }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a`, button?.typo)?.styles}
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-count-area span`, countArea?.typo)?.styles}
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-about p`, about?.typo)?.styles}
-			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-name a span`, name?.typo)?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a`, cssObj(button?.typo))?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-count-area span`, cssObj(countArea?.typo))?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-about p`, cssObj(about?.typo))?.styles}
+			${getTypoCSS(`${mainSl} .msfbp-pinterest-profile .msfbp-name a span`, cssObj(name?.typo))?.styles}
 
 		    ${mainSl} .msfbp-pinterest-profile {
-                ${getBackgroundCSS(safeBackground(background))}; 
+                ${getBackgroundCSS(cssObj(safeBackground(background)))}; 
             }
 
 			${mainSl} .msfbp-pinterest-profile .msfbp-name a span {
@@ -34,13 +34,13 @@ const Style = ({ attributes, eleId }) => {
 			}
 
 			${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a {
-				${getColorsCSS(button?.colors)};
+				${getColorsCSS(cssObj(button?.colors))};
 				${prop('padding', box(button?.padding?.desktop))}
-				${getBorderCSS(button?.border)};
+				${getBorderCSS(cssObj(button?.border))};
 			}
 
 			${mainSl} .msfbp-pinterest-profile .msfbp-follow-btn a:hover {
-				${getColorsCSS(button?.hoverColors)};
+				${getColorsCSS(cssObj(button?.hoverColors))};
 			}
 
 			@media (max-width: 768px) {
@@ -72,7 +72,7 @@ const Style = ({ attributes, eleId }) => {
 			}
 
 			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area {
-				${getBorderCSS(image?.border)};
+				${getBorderCSS(cssObj(image?.border))};
 			}
 
 			${mainSl} .msfbp-layout .msfbp-single-pin .msfbp-img-area:hover img {

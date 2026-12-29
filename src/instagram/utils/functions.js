@@ -40,19 +40,7 @@ export const generateString = (length) => {
 	return result.trim();
 }
 
-export const isSameArray = (array1, array2, key) => {
-	if (array1.length !== array2.length) {
-		return false;
-	}
 
-	for (var i = 0; i < array1.length; i++) {
-		if (array1[i][key] !== array2[i][key]) {
-			return false;
-		}
-	}
-
-	return true;
-}
 
 export const hasIdInAccounts = (accounts = [], user_id) => accounts?.map(a => a.user_id)?.includes(user_id);
 

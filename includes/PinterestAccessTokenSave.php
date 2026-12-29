@@ -13,7 +13,7 @@ class MSFBP_Pinterest_Names {
 	public function get_names() {
 		check_ajax_referer( 'msfbp_authorization', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Unauthorized', 'my-social-feeds' ), 403 );
 		}
 
 		$names = get_option( 'msfbp_pinterest_feeds_credentials', [] );

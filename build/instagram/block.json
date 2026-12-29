@@ -248,7 +248,6 @@
   },
   "example": {
     "attributes": {
-      "preview": true,
       "columns": {
         "desktop": 1,
         "tablet": 1,
@@ -258,8 +257,7 @@
   },
   "editorScript": [
     "file:./index.js",
-    "msfbp-editor-data",
-    "wp-api"
+    "msfbp-editor-data"
   ],
   "editorStyle": [
     "file:./index.css"

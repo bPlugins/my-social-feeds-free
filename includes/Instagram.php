@@ -129,9 +129,10 @@ class MSFBP_Instagram{
 
 	// Only the fields the feed shows, each cleaned, are kept and cached: a remote answer is never stored as it came.
 	private static function cleanText( $text, $max = 2200 ) {
-		$text = is_scalar( $text ) ? wp_check_invalid_utf8( (string) $text ) : '';
-		// Control characters go; the text itself stays, because the feed escapes it when it shows it.
-		return mb_substr( preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $text ), 0, $max );
+		$text = is_scalar( $text ) ? (string) $text : '';
+		// Plain text: tags and control characters go, line breaks stay. A lone "<" (as in "<3") is kept as it was, not as "&lt;",
+		// because the feed shows the text as text.
+		return mb_substr( str_replace( '&lt;', '<', sanitize_textarea_field( $text ) ), 0, $max );
 	}
 
 	private static function cleanUser( $user ) {
@@ -250,7 +251,7 @@ class MSFBP_Instagram{
 		}
 
 		if ( ! $feed ) {
-			wp_send_json_error( 'Unknown account', 403 );
+			wp_send_json_error( __( 'Unknown account', 'my-social-feeds' ), 403 );
 		}
 
 		$key  = self::FEED_CACHE . md5( $feed['token'] );
@@ -347,7 +348,7 @@ class MSFBP_Instagram{
 		// API refetches (rate-limit abuse / DoS).
 		check_ajax_referer( 'msfbp_authorization', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Unauthorized', 'my-social-feeds' ), 403 );
 		}
 
 		delete_transient( self::LEGACY_CACHE );

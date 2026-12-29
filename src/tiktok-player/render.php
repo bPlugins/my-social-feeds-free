@@ -27,4 +27,4 @@ if ( ! defined( 'ABSPATH' ) ) {
     $msfbp_attributes['align'] = $msfbp_align;
 ?>
 
-<div class='<?php echo esc_attr($msfbp_block_class); ?>' id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $msfbp_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'></div>
+<div class='<?php echo esc_attr($msfbp_block_class); ?>' id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr( msfbp_json_attribute( $msfbp_attributes ) ); ?>'></div>

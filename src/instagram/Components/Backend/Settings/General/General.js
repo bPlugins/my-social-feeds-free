@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Dashicon } from '@wordpress/components';
-import { Label } from '../../../../../../../bpl-tools/Components';
+import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl } from '@wordpress/components';
+import { HelpPanel, Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { LEGACY_TOKEN, timePeriods } from '../../../../utils/options';
@@ -23,18 +23,7 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
 
     const [device, setDevice] = useState('desktop');
     return <>
-        <PanelBody className='bPlPanelBody help' title={__('Help', 'my-social-feeds')} initialOpen={false}>
-            <div className='helpItem'>
-                <a href='https://bplugins.com/docs/my-social-feeds/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'my-social-feeds')}</a>
-            </div>
-
-            <div className='helpItem rateUs'>
-                <a href='https://wordpress.org/support/plugin/my-social-feeds/reviews/#new-post' target='_blank' rel='noreferrer'>
-                    <span><Dashicon icon='star-filled' />{__('Would you please rate us?', 'my-social-feeds')}</span>
-                    <span>{__('We are new and we need your help to grow!🙏', 'my-social-feeds')}</span>
-                </a>
-            </div>
-        </PanelBody>
+        <HelpPanel slug="my-social-feeds" docsLink="https://bplugins.com/docs/my-social-feeds/" />
 
         <InsertFeeds blockType={blockType} clientId={clientId} />
 

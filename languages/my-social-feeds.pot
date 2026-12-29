@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.11\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T06:30:42+00:00\n"
+"POT-Creation-Date: 2026-12-29T02:54:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
@@ -33,6 +33,28 @@ msgstr ""
 #. Author URI of the plugin
 #: my-social-feeds.php
 msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/Instagram.php:254
+msgid "Unknown account"
+msgstr ""
+
+#: includes/Instagram.php:351
+#: includes/InstagramAccessTokenSave.php:19
+#: includes/PinterestAccessTokenSave.php:16
+msgid "Unauthorized"
+msgstr ""
+
+#: includes/InstagramAccessTokenSave.php:76
+msgid "Token missing"
+msgstr ""
+
+#: includes/InstagramAccessTokenSave.php:79
+msgid "This does not look like an Instagram access token."
+msgstr ""
+
+#: includes/InstagramAccessTokenSave.php:107
+msgid "Unknown entry"
 msgstr ""
 
 #: includes/legacy/PinterestShortcode.php:46
@@ -77,13 +99,21 @@ msgstr ""
 
 #: includes/menu/admin-menu.php:41
 #: includes/menu/admin-menu.php:42
-#: my-social-feeds.php:144
+#: my-social-feeds.php:145
 msgid "Settings"
 msgstr ""
 
 #: includes/menu/admin-menu.php:52
 #: includes/menu/admin-menu.php:53
 msgid "Help & Demos"
+msgstr ""
+
+#: includes/Pinterest.php:16
+msgid "Invalid request"
+msgstr ""
+
+#: includes/Pinterest.php:23
+msgid "Missing user name or board name"
 msgstr ""
 
 #: includes/post/shortcode.php:21
@@ -152,8 +182,38 @@ msgstr ""
 msgid "Copy To Clipboard"
 msgstr ""
 
+#: includes/TiktokAPI.php:240
+#: includes/TiktokAPI.php:418
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/TiktokAPI.php:244
+#: includes/TiktokAPI.php:423
+msgid "Unauthorized access."
+msgstr ""
+
+#: includes/TiktokAPI.php:272
+msgid "Invalid nonce"
+msgstr ""
+
+#: includes/TiktokAPI.php:284
+msgid "Missing access token"
+msgstr ""
+
+#: includes/TiktokAPI.php:334
+msgid "Invalid cursor"
+msgstr ""
+
+#: includes/TiktokAPI.php:394
+msgid "invalid access"
+msgstr ""
+
+#: includes/TiktokAPI.php:402
+msgid "Missing account id"
+msgstr ""
+
 #. translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player".
-#: my-social-feeds.php:182
+#: my-social-feeds.php:183
 #, php-format
 msgid "My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed."
 msgstr ""
@@ -616,6 +676,7 @@ msgid "Our Expert Support Team is always ready to help you out promptly."
 msgstr ""
 
 #: build/admin-dashboard.js:16
+#: build/instagram/index.js:1
 #: build/tiktok-player/index.js:1
 msgid "Contact Support"
 msgstr ""
@@ -954,7 +1015,7 @@ msgid "Create a New Feed"
 msgstr ""
 
 #: build/admin-dashboard.js:20
-msgid "Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode."
+msgid "Go to <strong>My Social Feeds › Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode."
 msgstr ""
 
 #: build/admin-dashboard.js:20
@@ -998,7 +1059,7 @@ msgid "Create a Feed Shortcode"
 msgstr ""
 
 #: build/admin-dashboard.js:20
-msgid "Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list."
+msgid "Go to <strong>My Social Feeds › Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list."
 msgstr ""
 
 #: build/admin-dashboard.js:20
@@ -1034,7 +1095,7 @@ msgid "Render with do_shortcode()"
 msgstr ""
 
 #: build/admin-dashboard.js:20
-msgid "Add <code>&lt;?php echo do_shortcode( '[msfbp-social-feeds id=2460]' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end."
+msgid "Add <code><?php echo do_shortcode( '[msfbp-social-feeds id=2460]' ); ?></code> to your template (swap in your feed’s ID) to output the feed on the front end."
 msgstr ""
 
 #: build/admin-dashboard.js:20
@@ -2787,24 +2848,26 @@ msgstr ""
 
 #: build/instagram/index.js:1
 #: build/tiktok-player/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
 msgid "Select Account"
 msgstr ""
 
 #: build/instagram/index.js:1
 msgid "Account saved in this block"
-msgstr ""
-
-#: build/instagram/index.js:1
-#: build/tiktok-player/index.js:1
-msgid "Help"
-msgstr ""
-
-#: build/instagram/index.js:1
-msgid "Would you please rate us?"
-msgstr ""
-
-#: build/instagram/index.js:1
-msgid "We are new and we need your help to grow!🙏"
 msgstr ""
 
 #: build/instagram/index.js:1
@@ -2953,14 +3016,6 @@ msgstr ""
 
 #: build/tiktok-player/index.js:1
 msgid "Center"
-msgstr ""
-
-#: build/tiktok-player/index.js:1
-msgid "Rate Plugin"
-msgstr ""
-
-#: build/tiktok-player/index.js:1
-msgid "Other Plugins"
 msgstr ""
 
 #: build/tiktok-player/index.js:1
@@ -3264,6 +3319,11 @@ msgstr ""
 
 #: build/twitter/index.js:1
 msgid "Twitter in right"
+msgstr ""
+
+#: build/twitter/index.js:1
+#: build/twitter/view.js:1
+msgid "Twitter Timeline"
 msgstr ""
 
 #. translators: %s: X (Twitter) user name.

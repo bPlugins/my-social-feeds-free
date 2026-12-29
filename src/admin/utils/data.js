@@ -360,6 +360,10 @@ export const pricingInfo = () => ({
     }
 })
 
+// bpl-tools' GettingStarted prints a step's body as HTML. The (translated) text is escaped here and only bare <strong> and
+// <code> tags are kept, so a translation cannot add other markup.
+const stepHtml = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/&lt;(\/?)(strong|code)&gt;/g, '<$1$2>');
+
 export const welcomeInfo = (adminUrl) => ({
     keywords: ['TikTok', 'Instagram', 'Pinterest', 'Twitter'],
     keywordsLabel: __('Feeds', 'my-social-feeds'),
@@ -373,18 +377,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Open the Block Editor', 'my-social-feeds'),
-                        body: __('Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block.', 'my-social-feeds'),
+                        body: stepHtml(__('Create a new post or page — or edit an existing one. Click the <strong>+</strong> inserter in the top-left, or just type <strong>/</strong> followed by a network name such as <strong>/tiktok</strong> or <strong>/instagram</strong> to drop in a feed block.', 'my-social-feeds')),
                         link: { url: `${adminUrl}post-new.php`, label: __('Open Editor', 'my-social-feeds') }
                     },
                     {
                         num: 2,
                         title: __('Pick a Network & Connect', 'my-social-feeds'),
-                        body: __('Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block.', 'my-social-feeds')
+                        body: stepHtml(__('Choose your platform below — <strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong> — then connect your account or paste your source right inside the block.', 'my-social-feeds'))
                     },
                     {
                         num: 3,
                         title: __('Customize & Publish', 'my-social-feeds'),
-                        body: __('Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉', 'my-social-feeds')
+                        body: stepHtml(__('Fine-tune the layout, columns, and colors from the block settings sidebar, then hit <strong>Publish</strong> — your feed goes live instantly. 🎉', 'my-social-feeds'))
                     }
                 ]
             },
@@ -396,24 +400,24 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create a New Feed', 'my-social-feeds'),
-                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode.', 'my-social-feeds'),
+                        body: stepHtml(__('Go to <strong>My Social Feeds › Add New</strong> to create a reusable feed you can embed anywhere with a single shortcode.', 'my-social-feeds')),
                         link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
                         title: __('Build Your Feed', 'my-social-feeds'),
-                        body: __('Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site.', 'my-social-feeds')
+                        body: stepHtml(__('Pick your network (<strong>TikTok</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, or <strong>Twitter</strong>), connect your account, and style the feed to match your site.', 'my-social-feeds'))
                     },
                     {
                         num: 3,
                         title: __('Publish & Copy the Shortcode', 'my-social-feeds'),
-                        body: __('Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard.', 'my-social-feeds'),
+                        body: stepHtml(__('Click <strong>Publish</strong>, then open the <strong>My Social Feeds</strong> list. Click the value in the <strong>ShortCode</strong> column — e.g. <code>[msfbp-social-feeds id=2460]</code> — to copy it to your clipboard.', 'my-social-feeds')),
                         link: { url: `${adminUrl}edit.php?post_type=msfbp`, label: __('All Feeds', 'my-social-feeds') }
                     },
                     {
                         num: 4,
                         title: __('Paste Anywhere', 'my-social-feeds'),
-                        body: __('Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end.', 'my-social-feeds')
+                        body: stepHtml(__('Drop the shortcode into any post, page, widget area, or a <strong>Shortcode</strong> block — your feed renders instantly on the front end.', 'my-social-feeds'))
                     }
                 ]
             },
@@ -425,18 +429,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create a Feed Shortcode', 'my-social-feeds'),
-                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds'),
+                        body: stepHtml(__('Go to <strong>My Social Feeds › Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds')),
                         link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
                         title: __('Add the Shortcode Widget', 'my-social-feeds'),
-                        body: __('Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear.', 'my-social-feeds')
+                        body: stepHtml(__('Edit any page with Elementor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas where you want the feed to appear.', 'my-social-feeds'))
                     },
                     {
                         num: 3,
                         title: __('Paste & Preview', 'my-social-feeds'),
-                        body: __('Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away.', 'my-social-feeds')
+                        body: stepHtml(__('Paste your shortcode — e.g. <code>[msfbp-social-feeds id=2460]</code> — into the widget’s <strong>Shortcode</strong> field. Elementor renders a live preview right away.', 'my-social-feeds'))
                     }
                 ]
             },
@@ -448,18 +452,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create a Feed Shortcode', 'my-social-feeds'),
-                        body: __('Go to <strong>My Social Feeds &rsaquo; Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds'),
+                        body: stepHtml(__('Go to <strong>My Social Feeds › Add New</strong>, build and customize your feed, then <strong>Publish</strong>. Copy its shortcode from the <strong>My Social Feeds</strong> list.', 'my-social-feeds')),
                         link: { url: `${adminUrl}post-new.php?post_type=msfbp`, label: __('Add New Feed', 'my-social-feeds') }
                     },
                     {
                         num: 2,
                         title: __('Open Your Theme Template', 'my-social-feeds'),
-                        body: __('Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'my-social-feeds')
+                        body: stepHtml(__('Open the template file where the feed should appear — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'my-social-feeds'))
                     },
                     {
                         num: 3,
                         title: __('Render with do_shortcode()', 'my-social-feeds'),
-                        body: __('Add <code>&lt;?php echo do_shortcode( \'[msfbp-social-feeds id=2460]\' ); ?&gt;</code> to your template (swap in your feed’s ID) to output the feed on the front end.', 'my-social-feeds')
+                        body: stepHtml(__('Add <code><?php echo do_shortcode( \'[msfbp-social-feeds id=2460]\' ); ?></code> to your template (swap in your feed’s ID) to output the feed on the front end.', 'my-social-feeds'))
                     }
                 ]
             }
@@ -470,7 +474,21 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
         {
-            version: '1.0.11 - 28 December, 2026',
+            version: '1.0.12 - 29 December, 2026',
+            type: 'security',
+            list: [
+                'Security: Text in a block setting that looks like a shortcode, such as [gallery], no longer breaks the feed on the page.',
+                'Security: Style values with an unclosed bracket or quote are left out, so they cannot cut off the rest of the block\'s styles.',
+                'Security: Instagram captions are cached as plain text, and a TikTok profile picture is used only when TikTok sends a web address.',
+                'Security: The Getting Started steps in the dashboard keep only bold and code formatting, whatever a translation holds.',
+                'Changed: Every Peekbox lightbox style applies only inside the lightbox, so no element in a post can take its layout.',
+                'Changed: The Instagram block\'s Help panel is the same as the TikTok block\'s, and its editor no longer loads the wp-api script: accounts of the older Instagram Feed plugin are read from this plugin\'s own feed request.',
+                'Changed: Server messages and the Twitter timeline title can be translated.',
+                'Removed: Unused icons, an unused file download in the SVG sanitizer and unused editor styles, from the dashboard and editor scripts.'
+            ]
+        },
+        {
+            version: '1.0.11 - 28 December, 2026 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: Instagram blocks save only the id of a dashboard token, not the token, so the token is no longer in the post. Blocks saved before keep working; choose the account again to remove the token from the post.',
@@ -484,12 +502,12 @@ export const welcomeInfo = (adminUrl) => ({
                 'Changed: The Peekbox lightbox styles apply only to its dialog, so a link or text with the class peekbox no longer covers the page. Each feed on a page has its own ids.',
                 'Fixed: The TikTok block\'s Help panel links to this plugin\'s documentation and reviews.',
                 'Changed: The remaining texts of the block chooser, the shortcode box, the Pinterest and Twitter blocks and the dashboard can be translated.',
-                'Removed: Unused icons and styles, and an unused SVG sanitizer, from the build.',
+                'Removed: Unused icons and styles, and an unused SVG sanitizer, from the block scripts.',
                 'Update: bpl-tools 3.2.1, the edition for WordPress.org plugins, which holds no Pro code.'
             ]
         },
         {
-            version: '1.0.10 - 22 December, 2026',
+            version: '1.0.10 - 22 December, 2026 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: Style values saved in blocks are checked before they are printed; values such as url() are dropped.',
@@ -522,7 +540,7 @@ export const welcomeInfo = (adminUrl) => ({
             ]
         },
         {
-            version: '1.0.9 - 21 December, 2026',
+            version: '1.0.9 - 21 December, 2026 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: The Instagram access token is no longer printed in the page. Feeds load through the site\'s server, which keeps the token and caches the result.',

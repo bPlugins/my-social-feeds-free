@@ -1,5 +1,5 @@
 import { getBorderCSS, getColorsCSS, getMultiShadowCSS, getTypoCSS } from '../../../bpl-tools/utils/getCSS';
-import { box, css, cssId, prop } from '../utils/css';
+import { box, css, cssId, cssObj, prop } from '../utils/css';
 
 const Style = ({ attributes, id }) => {
 	const { alignment, button, border, shadow } = attributes;
@@ -11,7 +11,7 @@ const Style = ({ attributes, id }) => {
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS(`${blockSl} .msfbp-twitter-button`, typo)?.styles}
+		${getTypoCSS(`${blockSl} .msfbp-twitter-button`, cssObj(typo))?.styles}
 
 		${mainSl}{
 			${prop('text-align', align)}
@@ -20,7 +20,7 @@ const Style = ({ attributes, id }) => {
 			${prop('text-align', align)}
 		}
 		${blockSl} .msfbp-twitter-button{
-		    ${getColorsCSS(colors)}
+		    ${getColorsCSS(cssObj(colors))}
 			${prop('padding', box(padding))}
 			
 		}
@@ -29,8 +29,8 @@ const Style = ({ attributes, id }) => {
 			height: ${css(icon?.height, '20px')};
 		}
 		${blockSl} iframe, ${blockSl} .msfbp-twitter-button{
-			${getBorderCSS(border)}
-			box-shadow: ${getMultiShadowCSS(shadow)};
+			${getBorderCSS(cssObj(border))}
+			box-shadow: ${getMultiShadowCSS(cssObj(shadow))};
 		}
 	`}} />;
 }

@@ -52,7 +52,7 @@ dialog.peekbox[open] {
 }
 
 /* Holds everything; this box, not the dialog, goes full screen. */
-.peekbox-shell {
+:where(dialog.peekbox) .peekbox-shell {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -61,7 +61,7 @@ dialog.peekbox[open] {
 	height: 100%;
 }
 
-.peekbox-shell:fullscreen {
+:where(dialog.peekbox) .peekbox-shell:fullscreen {
 	background: var(--peekbox-backdrop);
 }
 
@@ -84,7 +84,7 @@ dialog.peekbox[dir='rtl'] {
 	--peekbox-x: -1;
 }
 
-.peekbox--light {
+:where(dialog).peekbox--light {
 	--peekbox-backdrop: rgb(247 248 250 / 0.97);
 	--peekbox-text: #17191e;
 	--peekbox-muted: rgb(23 25 30 / 0.7);
@@ -95,7 +95,7 @@ dialog.peekbox[dir='rtl'] {
 }
 
 @media (prefers-color-scheme: light) {
-	.peekbox--auto {
+	:where(dialog).peekbox--auto {
 		--peekbox-backdrop: rgb(247 248 250 / 0.97);
 		--peekbox-text: #17191e;
 		--peekbox-muted: rgb(23 25 30 / 0.7);
@@ -119,11 +119,11 @@ dialog.peekbox [hidden] {
 	display: none !important;
 }
 
-:where(dialog.peekbox, .peekbox-shell, .peekbox-bar, .peekbox-stage, .peekbox-item, .peekbox-item__area, .peekbox-media, .peekbox-caption, .peekbox-thumbs, .peekbox-thumbs__track, .peekbox-thumb, .peekbox-button, .peekbox-arrow, .peekbox-image, .peekbox-frame, .peekbox-video) {
+:where(dialog.peekbox, dialog.peekbox .peekbox-shell, dialog.peekbox .peekbox-bar, dialog.peekbox .peekbox-stage, dialog.peekbox .peekbox-item, dialog.peekbox .peekbox-item__area, dialog.peekbox .peekbox-media, dialog.peekbox .peekbox-caption, dialog.peekbox .peekbox-thumbs, dialog.peekbox .peekbox-thumbs__track, dialog.peekbox .peekbox-thumb, dialog.peekbox .peekbox-button, dialog.peekbox .peekbox-arrow, dialog.peekbox .peekbox-image, dialog.peekbox .peekbox-frame, dialog.peekbox .peekbox-video) {
 	box-sizing: border-box;
 }
 
-.peekbox-sr {
+:where(dialog.peekbox) .peekbox-sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -134,8 +134,8 @@ dialog.peekbox [hidden] {
 
 /* Buttons ------------------------------------------------------------ */
 
-.peekbox-button,
-.peekbox-arrow {
+:where(dialog.peekbox) .peekbox-button,
+:where(dialog.peekbox) .peekbox-arrow {
 	display: inline-grid;
 	place-items: center;
 	width: var(--peekbox-button-size);
@@ -153,28 +153,28 @@ dialog.peekbox [hidden] {
 	transition: background-color 150ms ease, opacity 150ms ease;
 }
 
-.peekbox-button:hover,
-.peekbox-arrow:hover {
+:where(dialog.peekbox) .peekbox-button:hover,
+:where(dialog.peekbox) .peekbox-arrow:hover {
 	background: var(--peekbox-hover);
 }
 
-.peekbox-button[aria-disabled='true'],
-.peekbox-arrow[aria-disabled='true'] {
+:where(dialog.peekbox) .peekbox-button[aria-disabled='true'],
+:where(dialog.peekbox) .peekbox-arrow[aria-disabled='true'] {
 	opacity: 0.32;
 	cursor: default;
 	background: transparent;
 }
 
-.peekbox-button:focus-visible,
-.peekbox-arrow:focus-visible,
-.peekbox-thumb:focus-visible {
+:where(dialog.peekbox) .peekbox-button:focus-visible,
+:where(dialog.peekbox) .peekbox-arrow:focus-visible,
+:where(dialog.peekbox) .peekbox-thumb:focus-visible {
 	outline: 2px solid var(--peekbox-focus);
 	outline-offset: 2px;
 }
 
-.peekbox-button svg,
-.peekbox-arrow svg,
-.peekbox-thumb svg {
+:where(dialog.peekbox) .peekbox-button svg,
+:where(dialog.peekbox) .peekbox-arrow svg,
+:where(dialog.peekbox) .peekbox-thumb svg {
 	width: var(--peekbox-icon-size);
 	height: var(--peekbox-icon-size);
 	fill: none;
@@ -185,13 +185,13 @@ dialog.peekbox [hidden] {
 	pointer-events: none;
 }
 
-.peekbox-button[aria-pressed='true'] {
+:where(dialog.peekbox) .peekbox-button[aria-pressed='true'] {
 	background: var(--peekbox-hover);
 }
 
 /* Top bar ------------------------------------------------------------ */
 
-.peekbox-bar {
+:where(dialog.peekbox) .peekbox-bar {
 	grid-row: 1;
 	display: flex;
 	/* Groups sit at the top, so a group that wraps grows downwards only. */
@@ -203,9 +203,9 @@ dialog.peekbox [hidden] {
 	z-index: 2;
 }
 
-.peekbox-bar__start,
-.peekbox-bar__center,
-.peekbox-bar__end {
+:where(dialog.peekbox) .peekbox-bar__start,
+:where(dialog.peekbox) .peekbox-bar__center,
+:where(dialog.peekbox) .peekbox-bar__end {
 	display: flex;
 	align-items: center;
 	gap: 2px;
@@ -214,12 +214,12 @@ dialog.peekbox [hidden] {
 }
 
 /* The counter never gets squeezed under the buttons. */
-.peekbox-bar__start {
+:where(dialog.peekbox) .peekbox-bar__start {
 	flex: 1 1 0;
 	min-width: max-content;
 }
 
-.peekbox-bar__center {
+:where(dialog.peekbox) .peekbox-bar__center {
 	flex: 0 0 auto;
 }
 
@@ -228,13 +228,13 @@ dialog.peekbox [hidden] {
  * running off the screen. wrap-reverse puts that extra row on top, so the
  * last buttons (close) stay in the top corner.
  */
-.peekbox-bar__end {
+:where(dialog.peekbox) .peekbox-bar__end {
 	flex: 1 1 auto;
 	flex-wrap: wrap-reverse;
 	justify-content: flex-end;
 }
 
-.peekbox-counter {
+:where(dialog.peekbox) .peekbox-counter {
 	padding: 0 10px;
 	color: var(--peekbox-muted);
 	font-size: 14px;
@@ -244,7 +244,7 @@ dialog.peekbox [hidden] {
 
 /* Stage and items ---------------------------------------------------- */
 
-.peekbox-stage {
+:where(dialog.peekbox) .peekbox-stage {
 	grid-row: 2;
 	position: relative;
 	overflow: hidden;
@@ -252,7 +252,7 @@ dialog.peekbox [hidden] {
 	transition: transform var(--peekbox-speed) var(--peekbox-ease);
 }
 
-.peekbox-item {
+:where(dialog.peekbox) .peekbox-item {
 	position: absolute;
 	inset: 0;
 	display: flex;
@@ -262,30 +262,30 @@ dialog.peekbox [hidden] {
 	transition: transform var(--peekbox-speed) var(--peekbox-ease), opacity var(--peekbox-speed) ease;
 }
 
-.peekbox-item.is-far {
+:where(dialog.peekbox) .peekbox-item.is-far {
 	visibility: hidden;
 }
 
-.peekbox-item.is-instant,
+:where(dialog.peekbox) .peekbox-item.is-instant,
 dialog.peekbox.is-dragging .peekbox-item {
 	transition: none;
 }
 
-.peekbox--fade .peekbox-item {
+:where(dialog).peekbox--fade .peekbox-item {
 	transform: none;
 	opacity: 0;
 }
 
-.peekbox--fade .peekbox-item.is-current {
+:where(dialog).peekbox--fade .peekbox-item.is-current {
 	transform: translate3d(var(--peekbox-drag, 0px), 0, 0);
 	opacity: 1;
 }
 
-.peekbox--none .peekbox-item:not(.is-current) {
+:where(dialog).peekbox--none .peekbox-item:not(.is-current) {
 	visibility: hidden;
 }
 
-.peekbox-item__area {
+:where(dialog.peekbox) .peekbox-item__area {
 	position: relative;
 	flex: 1 1 auto;
 	min-height: 0;
@@ -296,8 +296,8 @@ dialog.peekbox.is-dragging .peekbox-item {
 }
 
 /* Pull up / down to close. */
-.peekbox-item.is-current .peekbox-item__area,
-.peekbox-item.is-current .peekbox-caption {
+:where(dialog.peekbox) .peekbox-item.is-current .peekbox-item__area,
+:where(dialog.peekbox) .peekbox-item.is-current .peekbox-caption {
 	transform: translate3d(0, var(--peekbox-pull, 0px), 0);
 }
 
@@ -316,20 +316,20 @@ dialog.peekbox.is-pulled-up .peekbox-item.is-current .peekbox-item__area {
 
 /* Content ------------------------------------------------------------ */
 
-.peekbox-media {
+:where(dialog.peekbox) .peekbox-media {
 	position: relative;
 	max-width: 100%;
 	max-height: 100%;
 }
 
-.peekbox-media--image {
+:where(dialog.peekbox) .peekbox-media--image {
 	position: absolute;
 	inset: 0;
 	max-width: none;
 	max-height: none;
 }
 
-.peekbox-image {
+:where(dialog.peekbox) .peekbox-image {
 	position: absolute;
 	display: block;
 	max-width: none;
@@ -341,19 +341,19 @@ dialog.peekbox.is-pulled-up .peekbox-item.is-current .peekbox-item__area {
 	-webkit-touch-callout: none;
 }
 
-.peekbox-item:not(.is-loaded) .peekbox-image {
+:where(dialog.peekbox) .peekbox-item:not(.is-loaded) .peekbox-image {
 	opacity: 0;
 }
 
-.peekbox-image.is-animated {
+:where(dialog.peekbox) .peekbox-image.is-animated {
 	transition: transform 280ms var(--peekbox-ease);
 }
 
-.peekbox-media--image.can-zoom .peekbox-image {
+:where(dialog.peekbox) .peekbox-media--image.can-zoom .peekbox-image {
 	cursor: zoom-in;
 }
 
-.peekbox-media--image.is-zoomed .peekbox-image {
+:where(dialog.peekbox) .peekbox-media--image.is-zoomed .peekbox-image {
 	cursor: grab;
 }
 
@@ -361,7 +361,7 @@ dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 	cursor: grabbing;
 }
 
-.peekbox-video {
+:where(dialog.peekbox) .peekbox-video {
 	display: block;
 	width: var(--peekbox-content-width, auto);
 	max-width: 100cqw;
@@ -369,28 +369,28 @@ dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 	background: #000;
 }
 
-.peekbox-media--embed {
+:where(dialog.peekbox) .peekbox-media--embed {
 	width: min(var(--peekbox-content-width, 1200px), 100cqw, 177.78cqh);
 	aspect-ratio: 16 / 9;
 	background: #000;
 }
 
-.peekbox-media--iframe,
-.peekbox-media--pdf {
+:where(dialog.peekbox) .peekbox-media--iframe,
+:where(dialog.peekbox) .peekbox-media--pdf {
 	width: min(var(--peekbox-content-width, 1100px), 100cqw);
 	height: 100cqh;
 	background: #fff;
 }
 
-.peekbox-frame {
+:where(dialog.peekbox) .peekbox-frame {
 	display: block;
 	width: 100%;
 	height: 100%;
 	border: 0;
 }
 
-.peekbox-media--html,
-.peekbox-media--element {
+:where(dialog.peekbox) .peekbox-media--html,
+:where(dialog.peekbox) .peekbox-media--element {
 	width: var(--peekbox-content-width, auto);
 	max-width: min(100cqw, var(--peekbox-content-max, 860px));
 	max-height: 100cqh;
@@ -405,24 +405,24 @@ dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 	user-select: text;
 }
 
-.peekbox-media--error {
+:where(dialog.peekbox) .peekbox-media--error {
 	max-width: 32rem;
 	padding: 24px;
 	text-align: center;
 	color: var(--peekbox-muted);
 }
 
-.peekbox-error {
+:where(dialog.peekbox) .peekbox-error {
 	margin: 0;
 }
 
-.peekbox-error__link {
+:where(dialog.peekbox) .peekbox-error__link {
 	display: inline-block;
 	margin-top: 10px;
 	color: var(--peekbox-text);
 }
 
-.peekbox-spinner {
+:where(dialog.peekbox) .peekbox-spinner {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -443,7 +443,7 @@ dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 
 /* Captions ----------------------------------------------------------- */
 
-.peekbox-caption {
+:where(dialog.peekbox) .peekbox-caption {
 	flex: none;
 	width: 100%;
 	max-width: 72ch;
@@ -456,7 +456,7 @@ dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 	overflow-wrap: anywhere;
 }
 
-.peekbox-caption a {
+:where(dialog.peekbox) .peekbox-caption a {
 	color: var(--peekbox-text);
 }
 
@@ -466,7 +466,7 @@ dialog.peekbox.is-zoomed .peekbox-caption {
 
 /* Arrows ------------------------------------------------------------- */
 
-.peekbox-arrow {
+:where(dialog.peekbox) .peekbox-arrow {
 	position: absolute;
 	top: 50%;
 	z-index: 2;
@@ -477,16 +477,15 @@ dialog.peekbox.is-zoomed .peekbox-caption {
 	background: var(--peekbox-arrow-bg);
 }
 
-.peekbox-arrow--prev {
+:where(dialog.peekbox) .peekbox-arrow--prev {
 	inset-inline-start: 12px;
 }
 
-.peekbox-arrow--next {
+:where(dialog.peekbox) .peekbox-arrow--next {
 	inset-inline-end: 12px;
 }
 
-dialog.peekbox[dir='rtl'] .peekbox-arrow svg,
-.peekbox-slider.is-rtl .peekbox-slider__arrow svg {
+dialog.peekbox[dir='rtl'] .peekbox-arrow svg {
 	transform: scaleX(-1);
 }
 
@@ -496,14 +495,14 @@ dialog.peekbox.is-zoomed .peekbox-arrow {
 }
 
 @media (hover: none) and (max-width: 640px) {
-	.peekbox-arrow {
+	:where(dialog.peekbox) .peekbox-arrow {
 		display: none;
 	}
 }
 
 /* Thumbnails --------------------------------------------------------- */
 
-.peekbox-thumbs {
+:where(dialog.peekbox) .peekbox-thumbs {
 	grid-row: 3;
 	display: none;
 	position: relative;
@@ -514,7 +513,7 @@ dialog.peekbox.has-thumbs .peekbox-thumbs {
 	display: block;
 }
 
-.peekbox-thumbs__track {
+:where(dialog.peekbox) .peekbox-thumbs__track {
 	display: flex;
 	gap: var(--peekbox-thumb-gap);
 	padding: 8px 12px 14px;
@@ -522,20 +521,20 @@ dialog.peekbox.has-thumbs .peekbox-thumbs {
 	scrollbar-width: none;
 }
 
-.peekbox-thumbs__track::-webkit-scrollbar {
+:where(dialog.peekbox) .peekbox-thumbs__track::-webkit-scrollbar {
 	display: none;
 }
 
 /* Centre the row when it fits, scroll when it doesn't. */
-.peekbox-thumb:first-child {
+:where(dialog.peekbox) .peekbox-thumb:first-child {
 	margin-inline-start: auto;
 }
 
-.peekbox-thumb:last-child {
+:where(dialog.peekbox) .peekbox-thumb:last-child {
 	margin-inline-end: auto;
 }
 
-.peekbox-thumb {
+:where(dialog.peekbox) .peekbox-thumb {
 	flex: none;
 	display: grid;
 	place-items: center;
@@ -553,16 +552,16 @@ dialog.peekbox.has-thumbs .peekbox-thumbs {
 	transition: opacity 150ms ease, box-shadow 150ms ease;
 }
 
-.peekbox-thumb:hover {
+:where(dialog.peekbox) .peekbox-thumb:hover {
 	opacity: 0.85;
 }
 
-.peekbox-thumb.is-current {
+:where(dialog.peekbox) .peekbox-thumb.is-current {
 	opacity: 1;
 	box-shadow: inset 0 0 0 2px var(--peekbox-accent);
 }
 
-.peekbox-thumb img {
+:where(dialog.peekbox) .peekbox-thumb img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -570,28 +569,28 @@ dialog.peekbox.has-thumbs .peekbox-thumbs {
 	pointer-events: none;
 }
 
-.peekbox-thumb.is-current img {
+:where(dialog.peekbox) .peekbox-thumb.is-current img {
 	padding: 2px;
 	border-radius: calc(var(--peekbox-radius) - 1px);
 }
 
-.peekbox-thumbs--compact {
+:where(dialog.peekbox) .peekbox-thumbs--compact {
 	--peekbox-thumb-width: 46px;
 	--peekbox-thumb-height: 46px;
 	--peekbox-thumb-gap: 4px;
 }
 
-.peekbox-thumbs--compact .peekbox-thumb {
+:where(dialog.peekbox) .peekbox-thumbs--compact .peekbox-thumb {
 	border-radius: 50%;
 }
 
-.peekbox-thumbs--compact .peekbox-thumb.is-current img {
+:where(dialog.peekbox) .peekbox-thumbs--compact .peekbox-thumb.is-current img {
 	border-radius: 50%;
 }
 
 /* Slideshow progress ------------------------------------------------- */
 
-.peekbox-progress {
+:where(dialog.peekbox) .peekbox-progress {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -628,11 +627,11 @@ dialog.peekbox.is-playing .peekbox-progress.is-running {
 		--peekbox-thumb-height: 46px;
 	}
 
-	.peekbox-bar {
+	:where(dialog.peekbox) .peekbox-bar {
 		padding: 4px;
 	}
 
-	.peekbox-caption {
+	:where(dialog.peekbox) .peekbox-caption {
 		padding: 0 12px;
 	}
 }
@@ -640,14 +639,14 @@ dialog.peekbox.is-playing .peekbox-progress.is-running {
 @media (prefers-reduced-motion: reduce) {
 	dialog.peekbox,
 	dialog.peekbox::before,
-	.peekbox-stage,
-	.peekbox-item,
-	.peekbox-item__area,
-	.peekbox-image.is-animated {
+	:where(dialog.peekbox) .peekbox-stage,
+	:where(dialog.peekbox) .peekbox-item,
+	:where(dialog.peekbox) .peekbox-item__area,
+	:where(dialog.peekbox) .peekbox-image.is-animated {
 		transition-duration: 0s !important;
 	}
 
-	.peekbox-spinner {
+	:where(dialog.peekbox) .peekbox-spinner {
 		animation-duration: 2.4s;
 	}
 }
@@ -659,201 +658,4 @@ html.peekbox-locked {
 /* ==================================================================== */
 /* Slider                                                               */
 /* ==================================================================== */
-
-.peekbox-slider {
-	--peekbox-slider-per-view: 1;
-	--peekbox-slider-gap: 16px;
-	--peekbox-slider-arrow-size: 42px;
-	--peekbox-slider-arrow-bg: rgb(255 255 255 / 0.92);
-	--peekbox-slider-arrow-color: #15171b;
-	--peekbox-slider-accent: #2f5fd0;
-	--peekbox-slider-thumb-width: 96px;
-	--peekbox-slider-thumb-height: 64px;
-	--peekbox-slider-thumb-gap: 8px;
-
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-}
-
-.peekbox-slider__rail {
-	grid-row: 1;
-	grid-column: 1;
-	display: flex;
-	gap: var(--peekbox-slider-gap);
-	overflow-x: auto;
-	overflow-y: hidden;
-	overscroll-behavior-x: contain;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
-}
-
-.peekbox-slider__rail::-webkit-scrollbar {
-	display: none;
-}
-
-.peekbox-slider__rail:focus-visible {
-	outline: 2px solid var(--peekbox-slider-accent);
-	outline-offset: 2px;
-}
-
-.peekbox-slider__slide {
-	flex: 0 0 calc((100% - (var(--peekbox-slider-per-view) - 1) * var(--peekbox-slider-gap)) / var(--peekbox-slider-per-view));
-	min-width: 0;
-	scroll-snap-align: start;
-}
-
-.peekbox-slider.is-dragging .peekbox-slider__rail {
-	scroll-snap-type: none;
-	cursor: grabbing;
-	user-select: none;
-}
-
-.peekbox-slider__arrow {
-	grid-row: 1;
-	grid-column: 1;
-	align-self: center;
-	z-index: 1;
-	display: grid;
-	place-items: center;
-	width: var(--peekbox-slider-arrow-size);
-	height: var(--peekbox-slider-arrow-size);
-	margin: 0 10px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: var(--peekbox-slider-arrow-bg);
-	color: var(--peekbox-slider-arrow-color);
-	box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
-	cursor: pointer;
-	transition: opacity 150ms ease;
-}
-
-.peekbox-slider__arrow--prev {
-	justify-self: start;
-}
-
-.peekbox-slider__arrow--next {
-	justify-self: end;
-}
-
-.peekbox-slider__arrow[aria-disabled='true'] {
-	opacity: 0.35;
-	cursor: default;
-}
-
-.peekbox-slider__arrow:focus-visible,
-.peekbox-slider__dot:focus-visible,
-.peekbox-slider__thumb:focus-visible {
-	outline: 2px solid var(--peekbox-slider-accent);
-	outline-offset: 2px;
-}
-
-.peekbox-slider__arrow svg {
-	width: 20px;
-	height: 20px;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-.peekbox-slider.is-static .peekbox-slider__arrow {
-	display: none;
-}
-
-.peekbox-slider__dots {
-	grid-row: 2;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 4px;
-	margin-top: 10px;
-}
-
-.peekbox-slider__dot {
-	width: 24px;
-	height: 24px;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	cursor: pointer;
-}
-
-.peekbox-slider__dot::before {
-	content: '';
-	display: block;
-	width: 8px;
-	height: 8px;
-	margin: auto;
-	border-radius: 50%;
-	background: currentColor;
-	opacity: 0.3;
-}
-
-.peekbox-slider__dot.is-current::before {
-	opacity: 0.9;
-}
-
-.peekbox-slider__thumbs {
-	grid-row: 3;
-	display: flex;
-	gap: var(--peekbox-slider-thumb-gap);
-	margin-top: 12px;
-	padding: 3px;
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-
-.peekbox-slider__thumbs::-webkit-scrollbar {
-	display: none;
-}
-
-.peekbox-slider__thumb {
-	flex: none;
-	width: var(--peekbox-slider-thumb-width);
-	height: var(--peekbox-slider-thumb-height);
-	margin: 0;
-	padding: 0;
-	overflow: hidden;
-	border: 0;
-	border-radius: 6px;
-	background: rgb(0 0 0 / 0.08);
-	opacity: 0.55;
-	cursor: pointer;
-	transition: opacity 150ms ease, box-shadow 150ms ease;
-}
-
-.peekbox-slider__thumb:first-child {
-	margin-inline-start: auto;
-}
-
-.peekbox-slider__thumb:last-child {
-	margin-inline-end: auto;
-}
-
-.peekbox-slider__thumb:hover {
-	opacity: 0.85;
-}
-
-.peekbox-slider__thumb.is-current {
-	opacity: 1;
-	box-shadow: 0 0 0 2px var(--peekbox-slider-accent);
-}
-
-.peekbox-slider__thumb img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	pointer-events: none;
-}
-
-.peekbox-slider__thumbs--compact {
-	--peekbox-slider-thumb-width: 56px;
-	--peekbox-slider-thumb-height: 40px;
-	--peekbox-slider-thumb-gap: 6px;
-}
 /*$vite$:1*/

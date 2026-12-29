@@ -16,7 +16,7 @@ class MSFBP_Instagram_Tokens {
 
 	private function check_capability() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Unauthorized', 'my-social-feeds' ), 403 );
 		}
 	}
 
@@ -73,10 +73,10 @@ class MSFBP_Instagram_Tokens {
 		$value = isset( $_POST['value'] ) && is_string( $_POST['value'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['value'] ) ) ) : '';
 
 		if ( '' === $value ) {
-			wp_send_json_error( 'Token missing', 400 );
+			wp_send_json_error( __( 'Token missing', 'my-social-feeds' ), 400 );
 		}
 		if ( ! preg_match( self::PATTERN, $value ) ) {
-			wp_send_json_error( 'This does not look like an Instagram access token.', 400 );
+			wp_send_json_error( __( 'This does not look like an Instagram access token.', 'my-social-feeds' ), 400 );
 		}
 
 		$tokens = self::tokens();
@@ -104,7 +104,7 @@ class MSFBP_Instagram_Tokens {
 		$tokens = self::tokens();
 		// Only an existing entry: a missing index used to remove the last one.
 		if ( $index < 0 || $index >= count( $tokens ) ) {
-			wp_send_json_error( 'Unknown entry', 400 );
+			wp_send_json_error( __( 'Unknown entry', 'my-social-feeds' ), 400 );
 		}
 
 		array_splice( $tokens, $index, 1 );

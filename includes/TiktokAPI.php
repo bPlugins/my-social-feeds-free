@@ -162,12 +162,13 @@ class MSFBP_TikTok_API {
             $user_body = json_decode(wp_remote_retrieve_body($user_response), true);
             // IMPORTANT: data.user
             $user = $user_body['data']['user'] ?? [];
+            $user = is_array($user) ? $user : [];
         }
 
         $accounts[$open_id] = [
             'account_id'     => $open_id,
             'display_name'   => sanitize_text_field($user['display_name'] ?? ''),
-            'avatar_url'     => esc_url_raw($user['avatar_url'] ?? ''),
+            'avatar_url'     => is_string($user['avatar_url'] ?? null) ? esc_url_raw($user['avatar_url'], ['https']) : '',
             'follower_count' => intval($user['follower_count'] ?? 0),
             'access_token'   => $access,
             'refresh_token'  => $refresh,
@@ -237,11 +238,11 @@ class MSFBP_TikTok_API {
  
         $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
         if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_video') ) {
-            wp_send_json_error('Invalid security token.', 403);
+            wp_send_json_error(__( 'Invalid security token.', 'my-social-feeds' ), 403);
         }
 
         if ( ! current_user_can('manage_options') ) {
-            wp_send_json_error('Unauthorized access.', 403);
+            wp_send_json_error(__( 'Unauthorized access.', 'my-social-feeds' ), 403);
         }
 
         $accounts = self::accounts();
@@ -269,7 +270,7 @@ class MSFBP_TikTok_API {
         // ✅ frontend/backend both must use same nonce key
         $nonce = sanitize_text_field(wp_unslash($_GET['nonce'] ?? ''));
         if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_video') ) {
-            wp_send_json_error(['message' => 'Invalid nonce']);
+            wp_send_json_error(['message' => __( 'Invalid nonce', 'my-social-feeds' )]);
         }
 
         $account_id = sanitize_text_field(wp_unslash($_GET['account_id'] ?? ''));
@@ -281,7 +282,7 @@ class MSFBP_TikTok_API {
 
         $token = $accounts[$account_id]['access_token'] ?? '';
         if ( empty($token) ) {
-            wp_send_json_error(['message' => 'Missing access token']);
+            wp_send_json_error(['message' => __( 'Missing access token', 'my-social-feeds' )]);
         }
 
         // Fixed cache times, as in Feeds for TikTok: the request's profileCacheTime/videoCacheTime come from visitors and are not used.
@@ -331,7 +332,7 @@ class MSFBP_TikTok_API {
         if ( $cursor ) {
             $allowed = get_transient($cursors_key);
             if ( ! is_array($allowed) || ! in_array("{$max_count}:{$cursor}", $allowed, true) ) {
-                wp_send_json_error(['message' => 'Invalid cursor'], 400);
+                wp_send_json_error(['message' => __( 'Invalid cursor', 'my-social-feeds' )], 400);
             }
             $videos_key .= "_c{$cursor}";
         }
@@ -391,7 +392,7 @@ class MSFBP_TikTok_API {
 
         $nonce = sanitize_text_field(wp_unslash($_GET['nonce'] ?? ''));
         if (!wp_verify_nonce($nonce, 'msfbp_tiktok_data') || !current_user_can('manage_options')) {
-                wp_send_json_error('invalid access');
+                wp_send_json_error(__( 'invalid access', 'my-social-feeds' ));
         }
 
         $action     = sanitize_key(wp_unslash($_GET['action_type'] ?? 'clear_cache'));
@@ -399,7 +400,7 @@ class MSFBP_TikTok_API {
 
         if ( $action === 'clear_cache' ) {
             if ( empty($account_id) ) {
-                wp_send_json_error(['message' => 'Missing account id']);
+                wp_send_json_error(['message' => __( 'Missing account id', 'my-social-feeds' )]);
             }
 
             $this->delete_account_cache($account_id);
@@ -415,12 +416,12 @@ class MSFBP_TikTok_API {
          // 1. Check Nonce (Note: usually POST for destructive actions)
         $nonce = sanitize_text_field(wp_unslash($_POST['nonce'] ?? $_GET['nonce'] ?? ''));
         if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_data') ) {
-            wp_send_json_error('Invalid security token.', 403);
+            wp_send_json_error(__( 'Invalid security token.', 'my-social-feeds' ), 403);
         }
 
         // 2. Check Permissions
         if ( ! current_user_can('manage_options') ) {
-            wp_send_json_error('Unauthorized access.', 403);
+            wp_send_json_error(__( 'Unauthorized access.', 'my-social-feeds' ), 403);
         }
 
         $account_id = sanitize_text_field(wp_unslash($_POST['account_id'] ?? ''));

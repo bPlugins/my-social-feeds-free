@@ -1,6 +1,7 @@
 // Webpack plugin: writes build/peekbox.css from public/vendor/peekbox/peekbox.css (the readable library source, left as it is).
-// Its rules for the .peekbox root apply only to Peekbox's own <dialog>, so an element in post content with the class
-// "peekbox" is not turned into a full-page layer, and its keyframes get this plugin's prefix.
+// Every rule applies only inside Peekbox's own <dialog>, so an element in post content with a class such as "peekbox" or
+// "peekbox-item" is not turned into a full-page layer. :where() keeps each rule's specificity as it was. The rules of the
+// library's inline slider, which this plugin does not use, are left out, and the keyframes get this plugin's prefix.
 const fs = require('fs');
 const path = require('path');
 const postcss = require('postcss');
@@ -12,7 +13,24 @@ const scope = css => {
 	const root = postcss.parse(css);
 	root.walkRules(rule => {
 		if ('atrule' === rule.parent?.type && /keyframes/i.test(rule.parent.name)) return;
-		rule.selectors = rule.selectors.map(sel => sel.replace(/(^|[\s>+~(])\.peekbox(?![\w-])/g, '$1dialog.peekbox'));
+		const selectors = rule.selectors
+			.filter(sel => !/\.peekbox-slider/.test(sel))
+			.map(sel => sel.replace(/(^|[\s>+~(])\.peekbox(?![\w-])/g, '$1dialog.peekbox'))
+			.map(sel => {
+				// A :where() list (the library's reset): each entry is scoped on its own.
+				const list = sel.match(/^:where\((.*)\)$/);
+				if (list) return `:where(${list[1].split(/\s*,\s*/).map(item => /dialog\.peekbox/.test(item) ? item : `dialog.peekbox ${item}`).join(', ')})`;
+				// Already inside the dialog, or the class Peekbox puts on <html> while it is open.
+				if (/dialog\.peekbox|^html\./.test(sel)) return sel;
+				// Theme and transition classes sit on the dialog itself.
+				if (/^\.peekbox--/.test(sel)) return `:where(dialog)${sel}`;
+				return `:where(dialog.peekbox) ${sel}`;
+			});
+		if (selectors.length) {
+			rule.selectors = selectors;
+		} else {
+			rule.remove();
+		}
 	});
 	root.walkAtRules(/keyframes$/i, atRule => {
 		if (KEYFRAMES.includes(atRule.params)) atRule.params = `msfbp-${atRule.params}`;

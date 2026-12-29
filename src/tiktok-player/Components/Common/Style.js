@@ -1,7 +1,7 @@
 
 import { ratioCheck } from '../../utils/functions';
 import { getColorsCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
-import { box, css, cssId, prop } from '../../../utils/css';
+import { box, css, cssId, cssObj, prop } from '../../../utils/css';
 
 const Style = ({ attributes, elId }) => {
 	const { profilebgColor, profileAlignment, profilePadding, columnGap, rowGap, displayNameColor, nameTypo, btnPadding, shareBtnTypo, layoutColors, sharebtnColors, sharebtnHoverColors, countNumColor, TextColor, InfoTypo, bioColor, bioTypo, overlyColor, overlyIconColor, btnTypo, loadMoreBtnColors, videoCoverImage, viewLoadBtnPadding, loadMoreBtnHoverColors } = attributes;
@@ -14,18 +14,18 @@ const Style = ({ attributes, elId }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-display-name-share a:nth-child(1)`, nameTypo)?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-display-name-share a:nth-child(1)`, cssObj(nameTypo))?.styles}
 
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-profile-info .msfbp-display-name-share .msfbp-tiktok-share-btn`, shareBtnTypo)?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-profile-info .msfbp-display-name-share .msfbp-tiktok-share-btn`, cssObj(shareBtnTypo))?.styles}
 
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-user-bio p`, bioTypo)?.styles}
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-profile-card ul li`, InfoTypo)?.styles}
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-has-more button, ${mainEl} .msfbp-tiktok .msfbp-has-more a`, btnTypo)?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-user-bio p`, cssObj(bioTypo))?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-profile-card ul li`, cssObj(InfoTypo))?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-has-more button, ${mainEl} .msfbp-tiktok .msfbp-has-more a`, cssObj(btnTypo))?.styles}
 
 
 		${mainEl} .msfbp-tiktok .msfbp-tiktok-items{
 			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
-			${getColorsCSS(layoutColors)};
+			${getColorsCSS(cssObj(layoutColors))};
 		}
 
 
@@ -48,12 +48,12 @@ const Style = ({ attributes, elId }) => {
 		}
 
 		${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-profile-info .msfbp-display-name-share .msfbp-tiktok-share-btn{
-			${getColorsCSS(sharebtnColors)};
+			${getColorsCSS(cssObj(sharebtnColors))};
 			${prop('padding', box(btnPadding))}
 		}
 
 		${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-profile-info .msfbp-display-name-share .msfbp-tiktok-share-btn:hover{
-			${getColorsCSS(sharebtnHoverColors)};
+			${getColorsCSS(cssObj(sharebtnHoverColors))};
 		}
 		
 		${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-social-count ul li span{
@@ -78,17 +78,17 @@ const Style = ({ attributes, elId }) => {
 		}
 
 		${mainEl} .msfbp-tiktok .msfbp-has-more button,${mainEl} .msfbp-tiktok .msfbp-has-more a {
-			${getColorsCSS(loadMoreBtnColors)};
+			${getColorsCSS(cssObj(loadMoreBtnColors))};
 			${prop('padding', box(viewLoadBtnPadding))}
 		}
 
 		${mainEl} .msfbp-tiktok .msfbp-has-more button:hover,
 		${mainEl} .msfbp-tiktok .msfbp-has-more a:hover {
-			${getColorsCSS(loadMoreBtnHoverColors)};
+			${getColorsCSS(cssObj(loadMoreBtnHoverColors))};
 		}
 
 		${modalMainEl} {
-			${getColorsCSS(layoutColors)};
+			${getColorsCSS(cssObj(layoutColors))};
 		}
 
 

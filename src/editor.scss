@@ -165,7 +165,7 @@
             text-align: left;
 
             /* ✅ fixed label width ensures equal inputs */
-            .mb {
+            .msfbp-token-label {
                 width: 180px;
                 margin: 0;
 
@@ -288,7 +288,7 @@
                 flex-direction: column;
                 align-items: stretch;
 
-                .mb {
+                .msfbp-token-label {
                     width: 100%;
                     white-space: normal;
                     margin-bottom: 6px;

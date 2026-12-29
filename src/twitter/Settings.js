@@ -31,9 +31,9 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 			clickToCopyRef.current.select();
 
 			document.execCommand('copy');
-			clickToCopyToolTipRef.current.innerHTML = __('Copied Successfully!', 'my-social-feeds');
+			clickToCopyToolTipRef.current.textContent = __('Copied Successfully!', 'my-social-feeds');
 			setTimeout(() => {
-				clickToCopyToolTipRef.current.innerHTML = __('Copy To Clipboard', 'my-social-feeds');
+				clickToCopyToolTipRef.current.textContent = __('Copy To Clipboard', 'my-social-feeds');
 			}, 1500);
 		}
 	}
