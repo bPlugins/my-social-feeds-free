@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -150,7 +150,13 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Changelog ==
 
-= 1.0.12 - 29 December, 2026 =
+= 1.0.13 - 1 January, 2027 =
+* Security: Updated bpl-tools to its final 3.2.1 code. Its sanitizers also check SVG icons, HTML and CSS values more strictly, and the colour controls clean the colours they show.
+* Changed: The build names the bpl-tools commit it was made from, instead of the tag, because the v3.2.1 tag was moved to newer code after 1.0.12 was built.
+* Changed: The Feature Comparison page no longer lists future updates as a Pro benefit: the free plugin gets every update from WordPress.org.
+* Fixed: Font sizes in other units (pt, ch, clamp(), var()) and font names with an apostrophe or brackets keep working in the block styles.
+
+= 1.0.12 - 29 December, 2026 (not released on WordPress.org) =
 * Security: Text in a block setting that looks like a shortcode, such as [gallery], no longer breaks the feed on the page.
 * Security: Style values with an unclosed bracket or quote are left out, so they cannot cut off the rest of the block's styles.
 * Security: Instagram captions are cached as plain text, and a TikTok profile picture is used only when TikTok sends a web address.
@@ -251,7 +257,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Upgrade Notice ==
 
-= 1.0.12 =
+= 1.0.13 =
 Security fixes. After updating, clear your page cache. In Instagram blocks, choose the account again so the post no longer holds its token.
 
 == Source Code ==
@@ -267,9 +273,9 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
       bpl-tools/
       my-social-feeds/
 
-1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.12):
-   `git clone --branch 1.0.12 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
-   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout v3.2.1` (commit 93af000cb54068cdc6f34dc1281ecd9a879fc639)
+1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.13):
+   `git clone --branch 1.0.13 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
+   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout 0d99103c0598e52a2886f89d9ed311cb5321bff5` (bpl-tools 3.2.1 as tagged on 31 December 2026; check out the commit, not the tag)
 2. Install this plugin's dependencies: `cd my-social-feeds && npm ci`
 3. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
 
@@ -279,7 +285,7 @@ Tested with Node.js 22 and npm 10.
 
 = Earlier releases =
 
-Release 1.0.6 is tag 1.0.6: its files are identical to the release as first published on WordPress.org (its readme there was edited later). Releases 1.0.0–1.0.5, 1.0.7 and 1.0.8 were built before this repository was used for releases; their builds do not match a public commit (tag 1.0.8 holds the source of 1.0.8, not its exact build). 1.0.9, 1.0.10 and 1.0.11 were not released on WordPress.org (tag 1.0.11 was moved once before that and stays where it is). From 1.0.12 on, each release is made from the tag named above with bin/svn-release.sh, so it equals that tag, and a released version is changed only by releasing a new one.
+Release 1.0.6 is tag 1.0.6: its files are identical to the release as first published on WordPress.org (its readme there was edited later). Releases 1.0.0–1.0.5, 1.0.7 and 1.0.8 were built before this repository was used for releases; their builds do not match a public commit (tag 1.0.8 holds the source of 1.0.8, not its exact build). 1.0.9, 1.0.10, 1.0.11 and 1.0.12 were not released on WordPress.org (tag 1.0.11 was moved once before that and stays where it is; tag 1.0.12 was built with bpl-tools commit 93af000cb54068cdc6f34dc1281ecd9a879fc639, the first v3.2.1 tag). From 1.0.13 on, each release is made from the tag named above with bin/svn-release.sh, so it equals that tag, and a released version is changed only by releasing a new one.
 
 == External services ==
 
@@ -337,7 +343,7 @@ The images in public/images/ (plugin icon and dashboard illustration) are bPlugi
 
 
 = bpl-tools =
-* Version: 3.2.1 (commit 93af000cb54068cdc6f34dc1281ecd9a879fc639), compiled into `build/`. See "Building from source".
+* Version: 3.2.1 (commit 0d99103c0598e52a2886f89d9ed311cb5321bff5), compiled into `build/`. See "Building from source".
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.

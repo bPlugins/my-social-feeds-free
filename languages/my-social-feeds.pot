@@ -1,15 +1,15 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.12\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T02:54:21+00:00\n"
+"POT-Creation-Date: 2027-01-01T07:38:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
@@ -182,33 +182,33 @@ msgstr ""
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/TiktokAPI.php:240
-#: includes/TiktokAPI.php:418
+#: includes/TiktokAPI.php:241
+#: includes/TiktokAPI.php:419
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/TiktokAPI.php:244
-#: includes/TiktokAPI.php:423
+#: includes/TiktokAPI.php:245
+#: includes/TiktokAPI.php:424
 msgid "Unauthorized access."
 msgstr ""
 
-#: includes/TiktokAPI.php:272
+#: includes/TiktokAPI.php:273
 msgid "Invalid nonce"
 msgstr ""
 
-#: includes/TiktokAPI.php:284
+#: includes/TiktokAPI.php:285
 msgid "Missing access token"
 msgstr ""
 
-#: includes/TiktokAPI.php:334
+#: includes/TiktokAPI.php:335
 msgid "Invalid cursor"
 msgstr ""
 
-#: includes/TiktokAPI.php:394
+#: includes/TiktokAPI.php:395
 msgid "invalid access"
 msgstr ""
 
-#: includes/TiktokAPI.php:402
+#: includes/TiktokAPI.php:403
 msgid "Missing account id"
 msgstr ""
 
@@ -474,6 +474,10 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/admin-dashboard.js:11
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin-dashboard.js:11
 msgid "No plans available right now."
 msgstr ""
 
@@ -506,7 +510,7 @@ msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin-dashboard.js:11
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgid "Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee."
 msgstr ""
 
 #: build/admin-dashboard.js:11
@@ -588,6 +592,10 @@ msgid "Not included"
 msgstr ""
 
 #: build/admin-dashboard.js:13
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:13
 msgid "Plugin active"
 msgstr ""
 
@@ -605,10 +613,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:15
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:15
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/admin-dashboard.js:15
@@ -1399,7 +1403,7 @@ msgid "Buy Now ➜"
 msgstr ""
 
 #: build/admin-dashboard.js:20
-msgid "Get Pro for every feature, future updates and priority support, with a 14-day money-back guarantee."
+msgid "Get Pro for every feature and priority support, with a 14-day money-back guarantee."
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -1456,6 +1460,118 @@ msgstr ""
 #: build/tiktok-player/index.js:1
 #: build/twitter/index.js:1
 msgid "Options"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Primary"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Secondary"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "On Primary"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Heading"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Titles and headings"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Muted"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Surface"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -2042,6 +2158,27 @@ msgstr ""
 #: build/instagram/index.js:1
 #: build/tiktok-player/index.js:1
 #: build/twitter/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/b-pinterest-feed/index.js:1
+#: build/instagram/index.js:1
+#: build/tiktok-player/index.js:1
+#: build/twitter/index.js:1
 msgid "Italic"
 msgstr ""
 
@@ -2268,10 +2405,6 @@ msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
 msgid "Overly Color"
-msgstr ""
-
-#: build/b-pinterest-feed/index.js:1
-msgid "Border"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -3107,10 +3240,6 @@ msgstr ""
 
 #: build/tiktok-player/index.js:1
 msgid "Share Button"
-msgstr ""
-
-#: build/tiktok-player/index.js:1
-msgid "Text"
 msgstr ""
 
 #: build/tiktok-player/index.js:1

@@ -57,7 +57,7 @@ const App = (props) => {
                 <Route path='demos' element={<Demos {...props} demoInfo={demoInfo()} />} />
                 {/* Plan data is bundled (productInfo): these pages make no request */}
                 <Route path='pricing' element={<Pricing pricingInfo={pricingInfo()} options={{}} product={productInfo()} {...props} />} />
-                <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} product={productInfo()} ctaBanner={{ description: __('Get Pro for every feature, future updates and priority support, with a 14-day money-back guarantee.', 'my-social-feeds') }} {...props} />} />
+                <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} product={productInfo()} ctaBanner={{ description: __('Get Pro for every feature and priority support, with a 14-day money-back guarantee.', 'my-social-feeds') }} {...props} />} />
 
                 {/* Old links to #/settings open the Instagram and TikTok settings. */}
                 <Route path='settings' element={<Navigate to='/authorization-settings' replace />} />

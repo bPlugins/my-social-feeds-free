@@ -474,7 +474,17 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
         {
-            version: '1.0.12 - 29 December, 2026',
+            version: '1.0.13 - 1 January, 2027',
+            type: 'security',
+            list: [
+                'Security: Updated bpl-tools to its final 3.2.1 code. Its sanitizers also check SVG icons, HTML and CSS values more strictly, and the colour controls clean the colours they show.',
+                'Changed: The build names the bpl-tools commit it was made from, instead of the tag, because the v3.2.1 tag was moved to newer code after 1.0.12 was built.',
+                'Changed: The Feature Comparison page no longer lists future updates as a Pro benefit: the free plugin gets every update from WordPress.org.',
+                'Fixed: Font sizes in other units (pt, ch, clamp(), var()) and font names with an apostrophe or brackets keep working in the block styles.'
+            ]
+        },
+        {
+            version: '1.0.12 - 29 December, 2026 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: Text in a block setting that looks like a shortcode, such as [gallery], no longer breaks the feed on the page.',
