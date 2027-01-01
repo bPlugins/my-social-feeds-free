@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { PanelBody, TabPanel, TextControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
@@ -13,46 +12,18 @@ import { tabController } from '../../../bpl-tools/utils/functions';
 import { emUnit, perUnit, pxUnit, vhUnit } from '../../../bpl-tools/utils/options';
 
 import { generalStyleTabs, yesNoOptions, themes, types } from './utils/options';
-import { withSelect } from '@wordpress/data';
 import InsertFeeds from '../utils/InsertFeeds';
 import MoreInPro from '../utils/MoreInPro';
 
-const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType, clientId }) => {
+const Settings = ({ attributes, setAttributes, updateObj, clientId }) => {
 	const { userName, type, config, alignment, border, shadow, button } = attributes;
 	const { theme, width, height, scrolling } = config;
 	const { tweetText, icon, typo, colors, padding } = button;
 	const isFreeType = types.some(t => t.value === type); // A block saved by Pro may hold a type the free plugin does not offer
 
-	const clickToCopyToolTipRef = useRef(null);
-	const clickToCopyRef = useRef(null);
-
-	const clickToCopy = () => {
-		if (clickToCopyRef.current) {
-			clickToCopyRef.current.select();
-
-			document.execCommand('copy');
-			clickToCopyToolTipRef.current.textContent = __('Copied Successfully!', 'my-social-feeds');
-			setTimeout(() => {
-				clickToCopyToolTipRef.current.textContent = __('Copy To Clipboard', 'my-social-feeds');
-			}, 1500);
-		}
-	}
-
-
 	return <>
 
 		<InspectorControls>
-			{
-				type && <>
-
-					{currentPostType == "easy-twitter-feeds" && <div className='msfbp-twitter-shortcode' >
-						<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'my-social-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
-						<span className='msfbp-tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'my-social-feeds')}</span>
-					</div>}
-				</>
-
-			}
-
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
 
@@ -134,10 +105,4 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		</BlockControls>
 	</>;
 };
-export default withSelect((select) => {
-	const { getCurrentPostId, getCurrentPostType } = select('core/editor');
-	return {
-		currentPostId: getCurrentPostId(),
-		currentPostType: getCurrentPostType()
-	}
-})(Settings);
+export default Settings;

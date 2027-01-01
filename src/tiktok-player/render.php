@@ -25,6 +25,14 @@ if ( ! defined( 'ABSPATH' ) ) {
         $msfbp_attributes['selectedAccountId'] = MSFBP_TikTok_API::first_account_id();
     }
     $msfbp_attributes['align'] = $msfbp_align;
+
+    // The English default texts are shown in the site's language; any other text stays as typed.
+    if ( 'Load More' === ( $msfbp_attributes['loadMoreBtn'] ?? '' ) ) {
+        $msfbp_attributes['loadMoreBtn'] = __( 'Load More', 'my-social-feeds' );
+    }
+    if ( 'share' === ( $msfbp_attributes['shareBtn'] ?? '' ) ) {
+        $msfbp_attributes['shareBtn'] = __( 'share', 'my-social-feeds' );
+    }
 ?>
 
-<div class='<?php echo esc_attr($msfbp_block_class); ?>' id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr( msfbp_json_attribute( $msfbp_attributes ) ); ?>'></div>
+<div class='<?php echo esc_attr($msfbp_block_class); ?>' id='<?php echo esc_attr( $msfbp_id ) ?>' data-attributes='<?php echo esc_attr( msfbp_free_json_attribute( $msfbp_attributes ) ); ?>'></div>

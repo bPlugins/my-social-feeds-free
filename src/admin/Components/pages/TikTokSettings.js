@@ -50,7 +50,7 @@ const TikTokSettings = ({ onBack, fetchAccounts, loading, setLoading, accounts }
 
                     {/* <button className="ig-btn-tiktok" onClick={connect}> <span className="ig-btn-icon">{tiktok('#fff')}</span>Add TikTok Account</button> */}
                 </div>
-                <Table tokens={accounts} handleDeleteToken={removeAccount} blockType="tiktok" ValueName={"connected at"} />
+                <Table tokens={accounts} handleDeleteToken={removeAccount} blockType="tiktok" ValueName={__("connected at", "my-social-feeds")} />
             </div>
         </div>
     );

@@ -129,10 +129,7 @@ class MSFBP_Instagram{
 
 	// Only the fields the feed shows, each cleaned, are kept and cached: a remote answer is never stored as it came.
 	private static function cleanText( $text, $max = 2200 ) {
-		$text = is_scalar( $text ) ? (string) $text : '';
-		// Plain text: tags and control characters go, line breaks stay. A lone "<" (as in "<3") is kept as it was, not as "&lt;",
-		// because the feed shows the text as text.
-		return mb_substr( str_replace( '&lt;', '<', sanitize_textarea_field( $text ) ), 0, $max );
+		return msfbp_clean_remote_text( $text, $max );
 	}
 
 	private static function cleanUser( $user ) {
@@ -190,7 +187,7 @@ class MSFBP_Instagram{
 		$user = is_wp_error( $userRes ) ? null : json_decode( wp_remote_retrieve_body( $userRes ), true );
 
 		if ( ! is_array( $user ) || empty( $user['username'] ) ) {
-			$message = is_array( $user ) && isset( $user['error']['message'] ) ? $user['error']['message'] : 'Could not load the Instagram account.';
+			$message = is_array( $user ) && isset( $user['error']['message'] ) ? $user['error']['message'] : __( 'Could not load the Instagram account.', 'my-social-feeds' );
 			return [ [ 'user' => [ 'error' => [ 'message' => sanitize_text_field( $message ) ] ], 'userData' => (object) [] ], false ];
 		}
 
@@ -322,7 +319,7 @@ class MSFBP_Instagram{
 					];
 				}else{
 					// Also when the request itself failed (no answer), so the error is cached.
-					$error = sanitize_text_field( (string) ( $user['error']['message'] ?? 'Could not load the Instagram account.' ) );
+					$error = sanitize_text_field( (string) ( $user['error']['message'] ?? __( 'Could not load the Instagram account.', 'my-social-feeds' ) ) );
 				}
 			}
 

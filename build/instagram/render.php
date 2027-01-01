@@ -25,6 +25,14 @@ $msfbp_public_attributes = array_intersect_key( $attributes, array_flip( [
 ] ) );
 $msfbp_public_attributes['cId'] = $msfbp_c_id;
 
+// The English default texts are shown in the site's language; any other text stays as typed.
+if ( 'Follow On Instagram' === ( $msfbp_public_attributes['profileInfo']['followBtnText'] ?? '' ) ) {
+	$msfbp_public_attributes['profileInfo']['followBtnText'] = __( 'Follow On Instagram', 'my-social-feeds' );
+}
+if ( 'Load More' === ( $msfbp_public_attributes['loadMore']['text'] ?? '' ) ) {
+	$msfbp_public_attributes['loadMore']['text'] = __( 'Load More', 'my-social-feeds' );
+}
+
 // Accounts of the older Instagram Feed Block plugin: the feed needs only their user_id, never a token.
 $msfbp_public_attributes['accounts'] = array_values( array_map( function ( $account ) {
 	return [ 'user_id' => is_array( $account ) && is_scalar( $account['user_id'] ?? null ) ? preg_replace( '/\D/', '', (string) $account['user_id'] ) : '' ];
@@ -38,4 +46,4 @@ $msfbp_public_attributes['tokenRef']    = class_exists( 'MSFBP_Instagram' ) && M
 
 ?>
 <div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
-id='msfbp-instagram-<?php echo esc_attr( $msfbp_c_id ); ?>' data-attributes='<?php echo esc_attr( msfbp_json_attribute( $msfbp_public_attributes ) ); ?>'></div>
+id='msfbp-instagram-<?php echo esc_attr( $msfbp_c_id ); ?>' data-attributes='<?php echo esc_attr( msfbp_free_json_attribute( $msfbp_public_attributes ) ); ?>'></div>

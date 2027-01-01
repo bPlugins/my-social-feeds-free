@@ -28,7 +28,7 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
                 <div className="msfbp-ig-empty-state">
                     <p>
                         {__("No account has been added yet. Please add one by clicking the ", "my-social-feeds")}
-                        {blockType === "tiktok" ? <b>button.</b> : <b>+ icon.</b>}
+                        {blockType === "tiktok" ? <b>{__("button.", "my-social-feeds")}</b> : <b>{__("+ icon.", "my-social-feeds")}</b>}
 
                     </p>
                 </div>
@@ -37,9 +37,8 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
                 <table className="msfbp-ig-token-table">
                     <thead>
                         <tr>
-                            <th>{blockType === "tiktok" ? "Name" : "#"}</th>
-                            <th>{blockType === "tiktok" ? "Account Id" : "Label"}</th>
-                            {blockType === "twitter" && <th>{__('Type', 'my-social-feeds')}</th>}
+                            <th>{blockType === "tiktok" ? __("Name", "my-social-feeds") : "#"}</th>
+                            <th>{blockType === "tiktok" ? __("Account Id", "my-social-feeds") : __("Label", "my-social-feeds")}</th>
                             <th>{ValueName}</th>
                             <th className="msfbp-ig-actions-col">{__('Actions', 'my-social-feeds')}</th>
                         </tr>
@@ -57,12 +56,6 @@ const Table = ({ tokens, handleDeleteToken, blockType, ValueName }) => {
 
                                     <td className="msfbp-ig-token-cell"> <span title={shortLabel}>{shortLabel}</span> </td>
 
-                                    {blockType === "twitter" && (
-                                        <td className="msfbp-ig-token-cell">
-                                            {token?.isPostId ? <div className="msfbp-username-status"> {__('Single Post/Video', 'my-social-feeds')}
-                                            </div> : <div className="msfbp-post-id-status"> {__('Timeline/Feed', 'my-social-feeds')} </div>}
-                                        </td>
-                                    )}
                                     <td className="msfbp-ig-token-cell"> <span title={tokenshort}> {tokenshort} </span> </td>
                                     <td className="msfbp-ig-actions-col">
                                         <button onClick={() => openModal(blockType === 'tiktok' ? token?.account_id : index)}

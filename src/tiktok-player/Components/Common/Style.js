@@ -9,7 +9,6 @@ const Style = ({ attributes, elId }) => {
 	const ratio = css(ratioCheck(String(videoCoverImage?.ratio || '9:16')));
 
 	const mainEl = `#${cssId(elId)}`;
-	const modalMainEl = `.dialog-content-${cssId(elId)}`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -87,9 +86,6 @@ const Style = ({ attributes, elId }) => {
 			${getColorsCSS(cssObj(loadMoreBtnHoverColors))};
 		}
 
-		${modalMainEl} {
-			${getColorsCSS(cssObj(layoutColors))};
-		}
 
 
 		`.replace(/\s+/g, ' ')

@@ -57,7 +57,6 @@ const Layout = ({ attributes, pins, elId, status, loading, allNames, setAttribut
     "title": __("User Name And Board Name Required", "my-social-feeds"),
     "description": __("Please connect a Pinterest account to display the pins.", "my-social-feeds"),
     "button": __("Connect New Account", "my-social-feeds"),
-    "bottomDes": __("🔒 Secure connection via Pinterest", "my-social-feeds"),
     "selectControlLabel": __("Choose Connected Account", "my-social-feeds")
   };
 

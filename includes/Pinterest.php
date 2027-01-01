@@ -11,15 +11,15 @@ class MSFBP_Pinterest {
     }         
 
     public function bpinterest_ajaxRequest() {
+        // Visitors need no nonce, a cached page would keep an old one: the board's signature is checked below. The editor sends one.
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
         $nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
-        if (!wp_verify_nonce($nonce, 'msfbp_pinterest_feed')) {
-            wp_send_json_error(__( 'Invalid request', 'my-social-feeds' ));
-        }
 
         $userName  = isset( $_GET['userName'] ) ? sanitize_text_field( wp_unslash( $_GET['userName'] ) ) : '';
         $boardName = isset( $_GET['boardName'] ) ? sanitize_text_field( wp_unslash( $_GET['boardName'] ) ) : '';
 
-        if ( '' === $userName || '' === $boardName ) {
+        // "." and ".." would lead to another address of Pinterest.
+        if ( '' === trim( $userName, '.' ) || '' === trim( $boardName, '.' ) ) {
             wp_send_json_error( __( 'Missing user name or board name', 'my-social-feeds' ) );
         }
 
@@ -37,7 +37,7 @@ class MSFBP_Pinterest {
         $key    = 'msfbp_pinterest2_' . $hash;
         $last   = 'msfbp_pinterest_last2_' . $hash; // The last good answer, kept for a week.
         $cached = get_transient( $key );
-        $editor = current_user_can( 'edit_posts' );
+        $editor = current_user_can( 'edit_posts' ) && wp_verify_nonce( $nonce, 'msfbp_pinterest_feed' );
 
         // In the editor a failed board is asked again, so a fixed name shows at once.
         if ( is_array( $cached ) && ( ! empty( $cached['success'] ) || ! $editor ) ) {
@@ -46,6 +46,7 @@ class MSFBP_Pinterest {
 
         // Visitors may only have Pinterest asked about a board that a page of this site shows: render.php signs it.
         $sig    = isset( $_GET['sig'] ) ? sanitize_text_field( wp_unslash( $_GET['sig'] ) ) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
         $signed = hash_equals( self::boardSig( $userName, $boardName ), $sig );
         if ( ! $editor && ! $signed ) {
             $good = get_transient( $last );
@@ -82,7 +83,7 @@ class MSFBP_Pinterest {
         $response = wp_remote_get( $url, [ 'timeout' => 10 ] );
 
         if ( is_wp_error( $response ) ) {
-            return [ 'success' => false, 'data' => $response->get_error_message() ];
+            return [ 'success' => false, 'data' => __( 'Pinterest could not be reached.', 'my-social-feeds' ) ];
         }
 
         $response_code = wp_remote_retrieve_response_code( $response );
@@ -92,7 +93,7 @@ class MSFBP_Pinterest {
 
         $data = json_decode( wp_remote_retrieve_body( $response ), true );
         if ( JSON_ERROR_NONE !== json_last_error() ) {
-            return [ 'success' => false, 'data' => 'Error decoding JSON response.' ];
+            return [ 'success' => false, 'data' => __( 'Error decoding JSON response.', 'my-social-feeds' ) ];
         }
 
         return [ 'success' => true, 'data' => self::clean_board( $data ) ];
@@ -119,8 +120,8 @@ class MSFBP_Pinterest {
             'data'   => [
                 'pins' => $pins,
                 'user' => [
-                    'full_name'       => sanitize_text_field( (string) ( $user['full_name'] ?? '' ) ),
-                    'about'           => sanitize_textarea_field( (string) ( $user['about'] ?? '' ) ),
+                    'full_name'       => msfbp_clean_remote_text( $user['full_name'] ?? '', 200 ),
+                    'about'           => msfbp_clean_remote_text( $user['about'] ?? '', 2200 ),
                     'profile_url'     => preg_match( '#^https://([a-z]+\.)?pinterest\.[a-z.]+/#i', $profile ) ? $profile : '',
                     'image_small_url' => 'i.pinimg.com' === wp_parse_url( $image, PHP_URL_HOST ) ? $image : '',
                     'follower_count'  => absint( $user['follower_count'] ?? 0 ),

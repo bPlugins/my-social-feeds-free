@@ -2,8 +2,9 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "bpifb/my-social-feeds",
+	"version": "1.0.14",
 	"title": "Instagram Feed",
-	"description": "Display Instagram feed in you page.",
+	"description": "Display your Instagram feed on your page.",
 	"category": "widgets",
 	"parent": [
 		"msfbp/my-social-feeds"

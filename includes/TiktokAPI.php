@@ -21,10 +21,9 @@ class MSFBP_TikTok_API {
     const VIDEOS_CACHE = 'msfbp_tiktok_videos2_';
 
     // Connected accounts. Versions before 1.0.10 kept them in ttp_tiktok_accounts, the option name of Feeds for TikTok:
-    // they are copied once (msfbp_run_migrations) and read from there until then. The old option is left as it is.
+    // msfbp_run_migrations copies them, for a site that used them here, or after an administrator's click. The old option is left as it is.
     const ACCOUNTS        = 'msfbp_tiktok_accounts';
     const MIGRATED        = 'msfbp_tiktok_accounts_migrated';
-    const LEGACY_ACCOUNTS = 'ttp_tiktok_accounts';
     const LEGACY_MIGRATED = 'ttp_tiktok_accounts_migrated';
 
     public function __construct() {
@@ -46,10 +45,8 @@ class MSFBP_TikTok_API {
     }
 
     private static function accounts() {
-        $accounts = get_option(self::ACCOUNTS);
-        if ( false === $accounts ) {
-            $accounts = get_option(self::LEGACY_ACCOUNTS, []);
-        }
+        // Never the accounts of Feeds for TikTok: LegacyData.php copies them, for a site that used them here or after an administrator's click.
+        $accounts = get_option(self::ACCOUNTS, []);
         return is_array($accounts) ? $accounts : [];
     }
 
@@ -66,6 +63,11 @@ class MSFBP_TikTok_API {
     
     // Versions with a single account kept it in two transients. They are read once; Feeds for TikTok may still use them, so they stay.
     public function migrate_old_single_account() {
+
+        // Feeds for TikTok's account waits for an administrator's click (LegacyData.php).
+        if ( 'ask' === get_option('msfbp_tiktok_import') ) {
+            return;
+        }
 
         if ( get_option(self::MIGRATED) || get_option(self::LEGACY_MIGRATED) ) {
             return;
@@ -267,12 +269,9 @@ class MSFBP_TikTok_API {
      * ===================================================== */
     public function get_videos() {
 
-        // ✅ frontend/backend both must use same nonce key
-        $nonce = sanitize_text_field(wp_unslash($_GET['nonce'] ?? ''));
-        if ( ! wp_verify_nonce($nonce, 'msfbp_tiktok_video') ) {
-            wp_send_json_error(['message' => __( 'Invalid nonce', 'my-social-feeds' )]);
-        }
-
+        // No nonce: a cached page would keep an old one. The request only reads, and only a connected account, a count of 1 to 20
+        // and a stored cursor are accepted.
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
         $account_id = sanitize_text_field(wp_unslash($_GET['account_id'] ?? ''));
         $accounts   = self::accounts();
 
@@ -309,7 +308,7 @@ class MSFBP_TikTok_API {
             if ( is_wp_error($response) ) {
                 // Cached briefly, so an unreachable TikTok is not called on every page view.
                 set_transient($user_key, [], self::ERROR_CACHE);
-                wp_send_json_error(['message' => $response->get_error_message()]);
+                wp_send_json_error(['message' => __( 'TikTok could not be reached.', 'my-social-feeds' )]);
             }
 
             $body = json_decode(wp_remote_retrieve_body($response), true);
@@ -324,6 +323,7 @@ class MSFBP_TikTok_API {
         /* ---------- VIDEOS ---------- */
         // TikTok's cursor is a number.
         $cursor = ! empty($_GET['cursor']) ? preg_replace('/\D/', '', sanitize_text_field(wp_unslash($_GET['cursor']))) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
         // One cache per video count, so desktop and mobile each get their own number of videos.
         $videos_key  = self::VIDEOS_CACHE . "{$account_id}_{$max_count}";
         $cursors_key = "msfbp_tiktok_cursors_{$account_id}";
@@ -360,7 +360,7 @@ class MSFBP_TikTok_API {
 
             if ( is_wp_error($response) ) {
                 set_transient($videos_key, [], self::ERROR_CACHE);
-                wp_send_json_error(['message' => $response->get_error_message()]);
+                wp_send_json_error(['message' => __( 'TikTok could not be reached.', 'my-social-feeds' )]);
             }
 
             $body   = json_decode(wp_remote_retrieve_body($response), true);
@@ -401,6 +401,10 @@ class MSFBP_TikTok_API {
         if ( $action === 'clear_cache' ) {
             if ( empty($account_id) ) {
                 wp_send_json_error(['message' => __( 'Missing account id', 'my-social-feeds' )]);
+            }
+            // Only the caches of a connected account.
+            if ( ! isset(self::accounts()[$account_id]) ) {
+                wp_send_json_error(['message' => __( 'Unknown account', 'my-social-feeds' )], 400);
             }
 
             $this->delete_account_cache($account_id);
@@ -443,6 +447,11 @@ class MSFBP_TikTok_API {
 
     private function delete_account_cache( $account_id ) {
         delete_transient(self::USER_CACHE . $account_id);
+        // The pages behind "Load More", stored as "count:cursor".
+        $cursors = get_transient("msfbp_tiktok_cursors_{$account_id}");
+        foreach ( is_array($cursors) ? $cursors : [] as $entry ) {
+            delete_transient(self::VIDEOS_CACHE . "{$account_id}_" . str_replace(':', '_c', (string) $entry));
+        }
         delete_transient("msfbp_tiktok_cursors_{$account_id}");
         for ( $count = 1; $count <= self::MAX_COUNT; $count++ ) {
             delete_transient(self::VIDEOS_CACHE . "{$account_id}_{$count}");
@@ -453,7 +462,7 @@ class MSFBP_TikTok_API {
     private static function clean_user( $user ) {
         $user = is_array($user) ? $user : [];
         $text = function ( $key, $max = 500 ) use ( $user ) {
-            return isset($user[$key]) && is_scalar($user[$key]) ? mb_substr(sanitize_textarea_field((string) $user[$key]), 0, $max) : '';
+            return msfbp_clean_remote_text($user[$key] ?? '', $max);
         };
         return [
             'display_name'      => $text('display_name', 200),
@@ -478,7 +487,7 @@ class MSFBP_TikTok_API {
                 'id'                => preg_replace('/\D/', '', (string) ($video['id'] ?? '')),
                 'cover_image_url'   => esc_url_raw((string) ($video['cover_image_url'] ?? ''), ['https']),
                 'share_url'         => esc_url_raw((string) ($video['share_url'] ?? ''), ['https']),
-                'video_description' => isset($video['video_description']) && is_scalar($video['video_description']) ? mb_substr(sanitize_textarea_field((string) $video['video_description']), 0, 2200) : '',
+                'video_description' => msfbp_clean_remote_text($video['video_description'] ?? '', 2200),
                 'create_time'       => absint($video['create_time'] ?? 0),
                 'like_count'        => absint($video['like_count'] ?? 0),
                 'comment_count'     => absint($video['comment_count'] ?? 0),

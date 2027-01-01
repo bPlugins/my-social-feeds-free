@@ -5,14 +5,13 @@ import { HelpPanel, Label } from '../../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../../bpl-tools/Components/Deprecated';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { LEGACY_TOKEN, timePeriods } from '../../../../utils/options';
-import { remLocal } from '../../../../not_used/services';
 import InsertFeeds from '../../../../../utils/InsertFeeds';
 import { adminUrl } from '../../../../../utils/data';
 
 const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens }) => {
 
     const { accessToken, tokenId, itemVisible, columns, columnGap, rowGap, cacheTime,
-        cacheTimePeriod, cId, blockType } = attributes;
+        cacheTimePeriod, blockType } = attributes;
 
     // Blocks saved before 1.0.11 hold the token; it keeps working until an account is chosen.
     const legacy = !tokenId && !!accessToken?.[0];
@@ -44,8 +43,8 @@ const General = ({ attributes, setAttributes, setPageNumber, clientId, tokens })
 
             <PanelRow className='msfbp-cache-time-row bPlMT20'>
                 <Label className=''>{__('Cache Time:', 'my-social-feeds')}</Label>
-                <NumberControl value={cacheTime} onChange={val => { setAttributes({ cacheTime: parseInt(val) }); remLocal(`ifbData-${cId}`); }} />
-                <SelectControl value={cacheTimePeriod} onChange={val => { setAttributes({ cacheTimePeriod: val }); remLocal(`ifbData-${cId}`); }} options={timePeriods} />
+                <NumberControl value={cacheTime} onChange={val => { setAttributes({ cacheTime: parseInt(val) }); }} />
+                <SelectControl value={cacheTimePeriod} onChange={val => { setAttributes({ cacheTimePeriod: val }); }} options={timePeriods} />
             </PanelRow>
         </PanelBody>
 

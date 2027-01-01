@@ -27,6 +27,12 @@ FILES=$(mktemp -d)
 trap 'rm -rf "$FILES"' EXIT
 unzip -q "$ZIP" -d "$FILES"
 
+# Each block.json names the plugin's version, so browsers load the new styles and scripts after an update.
+for BLOCK_JSON in "$FILES"/build/block.json "$FILES"/build/*/block.json; do
+	BLOCK_VERSION=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$BLOCK_JSON" | head -1)
+	[ "$BLOCK_VERSION" = "$VERSION" ] || { echo "${BLOCK_JSON#"$FILES"/} has version '$BLOCK_VERSION', not $VERSION."; exit 1; }
+done
+
 rsync -a --delete --exclude .svn "$FILES/" "$SVN_DIR/trunk/"
 
 cd "$SVN_DIR"

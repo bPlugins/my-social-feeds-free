@@ -90,7 +90,7 @@ class MSFBP_Instagram_Tokens {
 		}
 
 		wp_send_json_success( [
-			'message' => 'Token saved successfully',
+			'message' => __( 'Token saved successfully', 'my-social-feeds' ),
 			'tokens'  => self::public_tokens( $tokens ),
 			'success' => true,
 		] );
@@ -100,7 +100,8 @@ class MSFBP_Instagram_Tokens {
 		check_ajax_referer( 'msfbp_authorization', 'nonce' );
 		$this->check_capability();
 
-		$index  = isset( $_POST['index'] ) ? absint( wp_unslash( $_POST['index'] ) ) : -1;
+		$index  = isset( $_POST['index'] ) && is_string( $_POST['index'] ) ? sanitize_text_field( wp_unslash( $_POST['index'] ) ) : '';
+		$index  = ctype_digit( $index ) ? (int) $index : -1;
 		$tokens = self::tokens();
 		// Only an existing entry: a missing index used to remove the last one.
 		if ( $index < 0 || $index >= count( $tokens ) ) {
@@ -111,7 +112,7 @@ class MSFBP_Instagram_Tokens {
 		update_option( self::OPTION, $tokens );
 
 		wp_send_json_success( [
-			'message' => 'Deleted successfully',
+			'message' => __( 'Deleted successfully', 'my-social-feeds' ),
 			'tokens'  => self::public_tokens( $tokens ),
 			'success' => true,
 		] );

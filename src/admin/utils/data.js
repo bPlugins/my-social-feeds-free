@@ -474,7 +474,27 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
         {
-            version: '1.0.13 - 1 January, 2027',
+            version: '1.0.14 - 1 January, 2027',
+            type: 'security',
+            list: [
+                'Security: TikTok accounts connected in Feeds for TikTok are used only after an admin clicks Import accounts in My Social Feeds; until then nothing is sent to bPlugins for them. Sites that used My Social Feeds before keep their accounts without a click.',
+                'Security: Feed posts can be read through the REST API only by users who may edit them.',
+                'Security: Clear Cache works only for a connected TikTok account, and now also clears the pages behind Load More.',
+                'Security: Errors shown to visitors no longer hold server details, and a very long text in a setting no longer empties the feed.',
+                'Fixed: The Instagram and TikTok blocks no longer crash in the editor for Editors, Authors and Contributors, and the saved TikTok account is kept.',
+                'Fixed: The feed blocks can be used on the Widgets screen.',
+                'Fixed: TikTok and Pinterest feeds load on pages served from a page cache older than a day, and all feeds load when a speed plugin delays scripts.',
+                'Fixed: Pinterest errors no longer show an empty profile or a loading sign that never ends.',
+                'Fixed: Captions, names and bios with "<3", "&" or "%20" show as written.',
+                'Fixed: Deleting a second copy of the plugin no longer stops with an error and keeps the data the active copy uses.',
+                'Fixed: The X timeline fits narrow screens, and Instagram\'s Load More button stays hidden when it is turned off.',
+                'Changed: The default button texts (Load More, Follow On Instagram, share and the Tweet text) are shown in the site\'s language, and the remaining dashboard and server texts can be translated.',
+                'Changed: After an update browsers load the blocks\' new styles and scripts. Each TikTok video tile is named by its description for screen readers.',
+                'Removed: The TikTok "Icon" setting, which had no effect (the overlay\'s Icon size stays), and unused code.'
+            ]
+        },
+        {
+            version: '1.0.13 - 1 January, 2027 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: Updated bpl-tools to its final 3.2.1 code. Its sanitizers also check SVG icons, HTML and CSS values more strictly, and the colour controls clean the colours they show.',

@@ -8,6 +8,6 @@ const Timeline = ({ attributes, }) => {
 
 
     // eslint-disable-next-line react/no-unknown-property
-    return <iframe scrolling={scrolling} frameBorder="0" allowtransparency="true" allowFullScreen className="msfbp-twitter-iframe" style={{ position: 'static', visibility: 'visible', width: `${width}`, height: `${height}`, flexGrow: 1, overflow: "auto" }} title={__("Twitter Timeline", "my-social-feeds")} src={url}></iframe>;
+    return <iframe scrolling={scrolling} frameBorder="0" allowtransparency="true" allowFullScreen className="msfbp-twitter-iframe" style={{ position: 'static', visibility: 'visible', width: `${width}`, maxWidth: '100%', height: `${height}`, flexGrow: 1, overflow: "auto" }} title={__("Twitter Timeline", "my-social-feeds")} src={url}></iframe>;
 }
 export default Timeline;

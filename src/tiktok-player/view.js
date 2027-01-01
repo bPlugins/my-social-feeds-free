@@ -6,9 +6,10 @@ import './style.scss';
 import Style from '../tiktok-player/Components/Common/Style';
 import Feeds from '../tiktok-player/Components/Common/Feeds';
 import { parseAttributes } from '../utils/safe';
+import { onReady } from '../utils/ready';
 
 // Player for Tiktok
-document.addEventListener('DOMContentLoaded', () => {
+onReady(() => {
 	const allBlockDirectory = document.querySelectorAll('.wp-block-ttp-tiktok-player');
 
 	allBlockDirectory.forEach(feedsEl => {

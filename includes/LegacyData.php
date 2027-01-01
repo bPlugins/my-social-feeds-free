@@ -48,8 +48,8 @@ function msfbp_remove_legacy_data() {
  *
  * 1. Removes the opt-in, Freemius Lite and BFCM data of versions before 1.0.10 (msfbp_remove_legacy_data).
  * 2. Copies the TikTok accounts from ttp_tiktok_accounts, the option name shared with Feeds for TikTok, to this
- *    plugin's own msfbp_tiktok_accounts. The old option is kept: Feeds for TikTok and older versions of
- *    My Social Feeds Pro read it. Until this runs, MSFBP_TikTok_API reads the old option.
+ *    plugin's own msfbp_tiktok_accounts, if this site used My Social Feeds before. Otherwise an administrator is asked
+ *    first. The old option is kept: Feeds for TikTok and older versions of My Social Feeds Pro read it.
  * 3. Gives each saved Instagram token the id that blocks now save instead of the token, and removes the feed
  *    caches of versions before 1.0.11, which held whole Instagram and TikTok answers. The new caches (keys with a 2)
  *    hold only the fields the feeds show. Old Pinterest caches expire within a week.
@@ -60,13 +60,19 @@ function msfbp_run_migrations() {
 		return;
 	}
 
+	// Signs that this site used My Social Feeds before this update. Read before they are removed below.
+	$msfbp_used = msfbp_used_before();
+
 	if ( $version < 1 && ( false !== get_option( 'my-social-feeds-redirect' ) || false !== get_option( 'my-social-feeds-opt_in' ) ) ) {
 		msfbp_remove_legacy_data();
 	}
 
 	if ( $version < 2 ) {
 		$accounts = get_option( 'ttp_tiktok_accounts' );
-		if ( false === get_option( 'msfbp_tiktok_accounts' ) && is_array( $accounts ) ) {
+		if ( ! $msfbp_used && ( ! empty( $accounts ) || get_transient( 'ttp_tiktok_access_token' ) ) ) {
+			// The accounts belong to Feeds for TikTok: nothing is copied or renewed until an administrator imports them.
+			add_option( 'msfbp_tiktok_import', 'ask' );
+		} elseif ( false === get_option( 'msfbp_tiktok_accounts' ) && is_array( $accounts ) ) {
 			add_option( 'msfbp_tiktok_accounts', $accounts );
 		}
 		if ( false === get_option( 'msfbp_tiktok_accounts_migrated' ) && get_option( 'ttp_tiktok_accounts_migrated' ) ) {
@@ -100,3 +106,64 @@ function msfbp_run_migrations() {
 	update_option( 'msfbp_db_version', 3 );
 }
 add_action( 'init', 'msfbp_run_migrations', 1 );
+
+/**
+ * Whether this site used My Social Feeds before the update: its Freemius Lite entries or Instagram tokens, a feed post
+ * or a post holding the feed block (only this plugin has msfbp/my-social-feeds; the TikTok block name is shared).
+ */
+function msfbp_used_before() {
+	$fs_accounts = get_option( 'fs_lite_accounts' );
+	if ( false !== get_option( 'my-social-feeds-redirect' ) || false !== get_option( 'msfbp_instagram_access_tokens' )
+		|| ( is_array( $fs_accounts ) && isset( $fs_accounts['plugin_data']['my-social-feeds'] ) ) ) {
+		return true;
+	}
+
+	global $wpdb;
+	// One query when the update runs; there is no API to search post content by block name.
+	return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type = %s OR ( post_status NOT IN ( 'trash', 'auto-draft' ) AND post_content LIKE %s ) LIMIT 1",
+			'msfbp',
+			'%' . $wpdb->esc_like( '<!-- wp:msfbp/my-social-feeds' ) . '%'
+		)
+	);
+}
+
+/**
+ * Asks an administrator, on this plugin's screens, before the TikTok accounts of Feeds for TikTok are used.
+ */
+function msfbp_tiktok_import_notice() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'msfbp' !== $screen->post_type || ! current_user_can( 'manage_options' ) || 'ask' !== get_option( 'msfbp_tiktok_import' ) || get_option( 'msfbp_tiktok_accounts' ) ) {
+		return;
+	}
+
+	printf(
+		'<div class="notice notice-info"><p>%s</p><p><a class="button button-primary" href="%s">%s</a></p></div>',
+		esc_html__( 'Feeds for TikTok has connected TikTok accounts. Import them to use them in My Social Feeds. Their tokens are then renewed through api.bplugins.com when they expire.', 'my-social-feeds' ),
+		esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=msfbp_import_tiktok' ), 'msfbp_import_tiktok' ) ),
+		esc_html__( 'Import accounts', 'my-social-feeds' )
+	);
+}
+add_action( 'admin_notices', 'msfbp_tiktok_import_notice' );
+
+/**
+ * Copies the accounts after the administrator's click. The old option is kept.
+ */
+function msfbp_import_tiktok_accounts() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Unauthorized access.', 'my-social-feeds' ), '', [ 'response' => 403 ] );
+	}
+	check_admin_referer( 'msfbp_import_tiktok' );
+
+	$accounts = get_option( 'ttp_tiktok_accounts' );
+	if ( is_array( $accounts ) && $accounts && ! get_option( 'msfbp_tiktok_accounts' ) ) {
+		update_option( 'msfbp_tiktok_accounts', $accounts );
+	}
+	// An account of an older Feeds for TikTok (kept in transients) is read on the next request.
+	update_option( 'msfbp_tiktok_import', 'done' );
+
+	wp_safe_redirect( admin_url( 'edit.php?post_type=msfbp&page=my-social-feeds-settings#/authorization-settings' ) );
+	exit;
+}
+add_action( 'admin_post_msfbp_import_tiktok', 'msfbp_import_tiktok_accounts' );

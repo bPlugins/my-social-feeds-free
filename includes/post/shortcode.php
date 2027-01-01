@@ -1,6 +1,8 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
 
+require_once __DIR__ . '/FeedRestController.php';
+
 class MSFBP_Custom_Post{
 	public $post_type = 'msfbp';
 
@@ -37,6 +39,7 @@ class MSFBP_Custom_Post{
 			'show_ui'				=> true, 
 			'show_in_menu'          => true,	
 			'show_in_rest'			=> true,							
+			'rest_controller_class'	=> 'MSFBP_Feed_REST_Controller',
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
 			// WordPress recolours a menu icon only when it is a base64 SVG data URI.

@@ -9,7 +9,7 @@ import ColorsControl from '../../../../../utils/ColorsControl';
 
 const Style = ({ attributes, setAttributes }) => {
 
-    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, countNumColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, icon, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
+    const { isProfile, isVideos, profilebgColor, globalPColor, profileAlignment, profilePadding, displayNameColor, nameTypo, shareBtn, btnPadding, shareBtnTypo, sharebtnColors, sharebtnHoverColors, layoutColors, countNumColor, bioColor, bioTypo, TextColor, InfoTypo, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, isBio, overlyColor, overlyIconColor, overlyIcon, btnTypo, viewLoadBtnPadding, loadMoreBtnColors, loadMoreBtnHoverColors, loadMoreBtn } = attributes;
 
     return <>
         {isProfile && <>
@@ -93,17 +93,13 @@ const Style = ({ attributes, setAttributes }) => {
                 <TextControl label={__('Text', 'my-social-feeds')} className='bPlMT15 msfbp-share-btn' value={loadMoreBtn} onChange={(val) => setAttributes({ loadMoreBtn: val })} />
             </PanelBody>
 
-            <PanelBody className='bPlPanelBody' title={__('Overly', 'my-social-feeds')} initialOpen={false}>
+            <PanelBody className='bPlPanelBody' title={__('Overlay', 'my-social-feeds')} initialOpen={false}>
                 <ColorControl className="bPlMT10 bPlMB10" label={__('Color', 'my-social-feeds')} value={overlyColor} onChange={val => setAttributes({ overlyColor: val })} />
 
                 <ColorControl className="bPlMT10 bPlMB10" label={__('Icon Color', 'my-social-feeds')} value={overlyIconColor} onChange={val => setAttributes({ overlyIconColor: val })} defaultColor='#fff' />
 
                 <RangeControl label={__('Icon size', 'my-social-feeds')} value={overlyIcon?.size} onChange={(val) => { setAttributes({ overlyIcon: { ...overlyIcon, size: val } }) }} min={1} max={100} />
 
-            </PanelBody>
-
-            <PanelBody className='bPlPanelBody' title={__('Icon', 'my-social-feeds')} initialOpen={false}>
-                <RangeControl value={icon?.size} onChange={(val) => { setAttributes({ icon: { ...icon, size: val } }) }} min={1} max={100} />
             </PanelBody>
 
             <PanelBody className='bPlPanelBody' title={__('Button', 'my-social-feeds')} initialOpen={false}>

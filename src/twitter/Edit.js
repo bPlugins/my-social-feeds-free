@@ -66,8 +66,8 @@ const Edit = props => {
 	</>;
 };
 export default withSelect((select) => {
-	const currentPostId = select('core/editor').getCurrentPostId();
-	const CPTType = select('core/editor').getCurrentPostType?.();
+	const currentPostId = select('core/editor')?.getCurrentPostId?.(); // no such store on the Widgets screen
+	const CPTType = select('core/editor')?.getCurrentPostType?.();
 	return {
 		currentPostId,
 		CPTType

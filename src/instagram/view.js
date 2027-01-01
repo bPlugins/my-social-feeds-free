@@ -5,9 +5,10 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import Feeds from './Feeds';
 import { parseAttributes } from '../utils/safe';
+import { onReady } from '../utils/ready';
 
 // All Instagram Feed
-document.addEventListener('DOMContentLoaded', () => {
+onReady(() => {
 	const ifbEls = document.querySelectorAll('.wp-block-bpifb-my-social-feeds');
 	ifbEls.forEach(ifbEl => {
 		const attributes = parseAttributes(ifbEl);

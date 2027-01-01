@@ -35,12 +35,17 @@ const Edit = props => {
 
 	const fetchPins = async () => {
 		setLoading(true);
-		const res = await fetch(`${ajaxUrl()}?${new URLSearchParams({ action: 'msfbp_pinterest_feed', userName: userName || '', boardName: boardName || '', nonce: nonce('pinterest') })}`);
-		const response = await res.json();
+		try {
+			const res = await fetch(`${ajaxUrl()}?${new URLSearchParams({ action: 'msfbp_pinterest_feed', userName: userName || '', boardName: boardName || '', nonce: nonce('pinterest') })}`);
+			const response = await res.json();
 
-		setPins(response.data?.data);
-		setStatus(response.data);
-		setLoading(false);
+			setPins(response.data?.data);
+			setStatus(response.success ? response.data : 404); // Every error shows the name fields again.
+		} catch {
+			setStatus(404);
+		} finally {
+			setLoading(false);
+		}
 	}
 
 	useEffect(() => {
@@ -81,8 +86,8 @@ const Edit = props => {
 	</>;
 }
 export default withSelect((select) => {
-	const currentPostId = select('core/editor').getCurrentPostId();
-	const CPTType = select('core/editor').getCurrentPostType?.();
+	const currentPostId = select('core/editor')?.getCurrentPostId?.(); // no such store on the Widgets screen
+	const CPTType = select('core/editor')?.getCurrentPostType?.();
 	return {
 		currentPostId,
 		CPTType

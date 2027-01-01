@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Media Feed Embedder
  * Description: Embed Instagram, TikTok, Pinterest and Twitter feeds with Gutenberg blocks.
- * Version: 1.0.13
+ * Version: 1.0.14
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -23,7 +23,7 @@ if (function_exists('msfbp_fs')) {
 	return;
 }
 
-define('MSFBP_VERSION', '1.0.13');
+define('MSFBP_VERSION', '1.0.14');
 define('MSFBP_FILE', __FILE__);
 
 // When Pro is activated while this plugin is loaded, Pro finds msfbp_fs() and calls set_basename() on it: this plugin then deactivates itself.

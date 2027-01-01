@@ -6,9 +6,10 @@ import Timeline from './Components/Common/Timeline';
 import FollowButton from './Components/Common/FollowButton';
 import TweetButton from './Components/Common/TweetButton';
 import { parseAttributes } from '../utils/safe';
+import { onReady } from '../utils/ready';
 
 // Block Name
-document.addEventListener('DOMContentLoaded', () => {
+onReady(() => {
 	const blockEls = document.querySelectorAll('.wp-block-etf-twitter-feed');
 	blockEls.forEach(blockEl => {
 		const attributes = parseAttributes(blockEl);

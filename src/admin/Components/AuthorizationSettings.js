@@ -24,8 +24,8 @@ const AuthorizationSettings = () => {
             const res = await fetch(
                 `${ajaxUrl()}?action=msfbp-get-instagram-access-token&nonce=${nonce('authorization')}`
             );
-            const data = await res.json();
-            setTokens(data?.data || []);
+            const json = await res.json();
+            setTokens(json?.success && Array.isArray(json.data) ? json.data : []);
         } catch {
             setTokens([]);
         } finally {
@@ -38,7 +38,7 @@ const AuthorizationSettings = () => {
         try {
             const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
             const json = await res.json();
-            setAccounts(json.data || []);
+            setAccounts(json?.success && Array.isArray(json.data) ? json.data : []);
         } catch {
             setAccounts([]);
         } finally {

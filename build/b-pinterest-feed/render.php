@@ -15,4 +15,4 @@ $msfbp_account    = isset( $attributes['accountInfo'] ) && is_array( $attributes
 $msfbp_signed = class_exists( 'MSFBP_Pinterest' ) && ! wp_is_serving_rest_request() && ! wp_is_json_request() && ! is_preview() && 'publish' === get_post_status( get_the_ID() );
 $msfbp_attributes['boardSig'] = $msfbp_signed ? MSFBP_Pinterest::boardSig( $msfbp_account['userName'] ?? '', $msfbp_account['boardName'] ?? '' ) : '';
 ?>
-<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $msfbp_id ); ?>' data-attributes='<?php echo esc_attr( msfbp_json_attribute( $msfbp_attributes ) ); ?>'></div>
+<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $msfbp_id ); ?>' data-attributes='<?php echo esc_attr( msfbp_free_json_attribute( $msfbp_attributes ) ); ?>'></div>

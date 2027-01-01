@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "bpf/b-pinterest-feed",
-	"version": "1.0.0",
+	"version": "1.0.14",
 	"title": "B Pinterest Feed",
 	"category": "widgets",
-	"description": "Embed Pinterest Pins In Your Webiste",
+	"description": "Show the pins of a Pinterest board on your website.",
 	"parent": [
 		"msfbp/my-social-feeds"
 	],

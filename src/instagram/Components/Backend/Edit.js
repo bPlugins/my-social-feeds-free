@@ -28,8 +28,9 @@ const Edit = props => {
 			const res = await fetch(
 				`${ajaxUrl()}?action=msfbp-get-instagram-access-token&nonce=${nonce('authorization')}`
 			);
-			const data = await res.json();
-			setTokens(data?.data || []);
+			const json = await res.json();
+			// Only administrators get the list; everyone else gets an error with a text in data.
+			setTokens(json?.success && Array.isArray(json.data) ? json.data : []);
 		} catch {
 			setTokens([]);
 		}
@@ -47,7 +48,6 @@ const Edit = props => {
 		"title": __("Connect Your Instagram Account", "my-social-feeds"),
 		"description": __("To continue, please connect your Instagram account.We only access basic profile and media data.", "my-social-feeds"),
 		"button": __("Connect New Account", "my-social-feeds"),
-		"bottomDes": __("🔒 Secure authorization via Instagram", "my-social-feeds"),
 		"selectControlLabel": __("Choose Connected Account", "my-social-feeds")
 	};
 
@@ -81,8 +81,8 @@ const Edit = props => {
 	</>;
 };
 export default withSelect((select) => {
-	const currentPostId = select('core/editor').getCurrentPostId();
-	const CPTType = select('core/editor').getCurrentPostType?.();
+	const currentPostId = select('core/editor')?.getCurrentPostId?.(); // no such store on the Widgets screen
+	const CPTType = select('core/editor')?.getCurrentPostType?.();
 	return {
 		currentPostId,
 		CPTType

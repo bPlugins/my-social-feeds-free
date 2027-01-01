@@ -22,11 +22,12 @@ const Edit = (props) => {
 			try {
 				const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
 				const json = await res.json();
-				const list = json?.data || [];
+				// Only administrators get the list; everyone else gets an error with a text in data. The saved account then stays.
+				const list = json?.success && Array.isArray(json.data) ? json.data : [];
 
 				setAccounts(list);
 
-				if (!list.length) {
+				if (json?.success && !list.length) {
 					setAttributes({
 						authorized: false,
 						selectedAccountId: '',
@@ -65,8 +66,8 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
-	const currentPostId = select('core/editor').getCurrentPostId();
-	const CPTType = select('core/editor').getCurrentPostType?.();
+	const currentPostId = select('core/editor')?.getCurrentPostId?.(); // no such store on the Widgets screen
+	const CPTType = select('core/editor')?.getCurrentPostType?.();
 	return {
 		currentPostId,
 		CPTType

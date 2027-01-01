@@ -2,16 +2,17 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "etf/twitter-feed",
+  "version": "1.0.14",
   "title": "Twitter Feed",
-  "description": "A Easy twitter Feeds plugin",
+  "description": "Show an X (Twitter) timeline, a Follow button or a Tweet button.",
   "category": "widgets",
   "parent": [
     "msfbp/my-social-feeds"
   ],
   "keywords": [
-    "key1",
-    "key2",
-    "key3"
+    "twitter",
+    "x",
+    "timeline"
   ],
   "textdomain": "my-social-feeds",
   "attributes": {

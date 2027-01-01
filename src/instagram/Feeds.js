@@ -23,8 +23,8 @@ const Feeds = ({ attributes, pageNumber, setPageNumber }) => {
 			<GalleryHeader user={user} attributes={attributes} />
 			<Gallery attributes={attributes} user={user} feeds={media} pageNumber={pageNumber} />
 			{isLoadMore || (isFollowBtn && isFollowBtnInFooter) ? <div className='msfbp-galley-footer'>
-				<button className={`msfbp-load-more ${media?.length > itemVisible * pageNumber ? 'msfbp-visible' : 'msfbp-hidden'}`}
-					onClick={() => setPageNumber(pageNumber + 1)}>{text}</button>
+				{isLoadMore && <button className={`msfbp-load-more ${media?.length > itemVisible * pageNumber ? 'msfbp-visible' : 'msfbp-hidden'}`}
+					onClick={() => setPageNumber(pageNumber + 1)}>{text}</button>}
 				{isFollowBtnInFooter && <FollowBtn attributes={attributes} username={username} />}
 			</div> : null}
 		</> : ''}

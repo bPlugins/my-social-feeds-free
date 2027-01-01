@@ -18,43 +18,13 @@ const Feeds = (props) => {
 	const [info, setInfo] = useState({ cursor: '', hasMore: false });
 	const [loading, setLoading] = useState(false);
 
-	// ✅ Frontend fallback selected account (for old users)
-	const [fallbackAccountId, setFallbackAccountId] = useState('');
-
 	const screenSize = window?.innerWidth;
 	const device = screenSize <= 576 ? 'mobile' : screenSize <= 768 ? 'tablet' : 'desktop';
 	const count = videosLists?.[device] || 12;
 
 
-	// effective account id: attribute first, otherwise fallback
-	const effectiveAccountId = selectedAccountId || fallbackAccountId;
-
-	/* =====================================================
-	 * FRONTEND: If no selectedAccountId (old blocks), fetch accounts and pick first
-	 * ===================================================== */
-	useEffect(() => {
-		const ensureAccount = async () => {
-			if (isBackend) return;
-			if (selectedAccountId) return;
-
-			// already have accounts prop? use it
-			if (accounts?.length) {
-				setFallbackAccountId(accounts[0]?.account_id || '');
-				return;
-			}
-
-			try {
-				const res = await fetch(`${ajaxUrl()}?action=msfbp_tiktok_accounts&nonce=${nonce('video')}`);
-				const json = await res.json();
-				const list = json?.data || [];
-				if (list.length) setFallbackAccountId(list[0].account_id);
-			} catch (e) {
-				// ignore
-			}
-		};
-
-		ensureAccount();
-	}, [isBackend, selectedAccountId, accounts]);
+	// On the page render.php sets the first account for blocks saved without one.
+	const effectiveAccountId = selectedAccountId;
 
 	/* =====================================================
 	 * FETCH DATA
@@ -134,7 +104,7 @@ const Feeds = (props) => {
 
 	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
 
-	if (!selectedAccountId && !fallbackAccountId) {
+	if (!selectedAccountId) {
 		if (isBackend && Authorization) {
 			return <Authorization {...authorizationMeinProps} />
 		}
