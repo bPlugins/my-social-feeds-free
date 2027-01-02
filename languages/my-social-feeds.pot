@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.14\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T09:52:08+00:00\n"
+"POT-Creation-Date: 2027-01-02T02:56:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
@@ -129,15 +129,15 @@ msgstr ""
 msgid "You must enter your Twitter handle in the username attribute of the shortcode."
 msgstr ""
 
-#: includes/LegacyData.php:143
+#: includes/LegacyData.php:145
 msgid "Feeds for TikTok has connected TikTok accounts. Import them to use them in My Social Feeds. Their tokens are then renewed through api.bplugins.com when they expire."
 msgstr ""
 
-#: includes/LegacyData.php:145
+#: includes/LegacyData.php:147
 msgid "Import accounts"
 msgstr ""
 
-#: includes/LegacyData.php:155
+#: includes/LegacyData.php:157
 #: includes/TiktokAPI.php:247
 #: includes/TiktokAPI.php:428
 msgid "Unauthorized access."
@@ -262,7 +262,7 @@ msgid "Missing account id"
 msgstr ""
 
 #. translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player".
-#: my-social-feeds.php:183
+#: my-social-feeds.php:201
 #, php-format
 msgid "My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed."
 msgstr ""
@@ -1489,7 +1489,7 @@ msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
 #: build/tiktok-player/index.js:1
-msgid "9:16 - Potrait"
+msgid "9:16 - Portrait"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -2456,7 +2456,8 @@ msgid "Profile Wrapper"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
-msgid "Overly"
+#: build/tiktok-player/index.js:1
+msgid "Overlay"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -2464,7 +2465,7 @@ msgid "Transform"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
-msgid "Overly Color"
+msgid "Overlay Color"
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1
@@ -3249,7 +3250,7 @@ msgid "Feed Per Page"
 msgstr ""
 
 #: build/tiktok-player/index.js:1
-msgid "Video Overly"
+msgid "Video Overlay"
 msgstr ""
 
 #: build/tiktok-player/index.js:1
@@ -3294,10 +3295,6 @@ msgstr ""
 
 #: build/tiktok-player/index.js:1
 msgid "Text Color"
-msgstr ""
-
-#: build/tiktok-player/index.js:1
-msgid "Overlay"
 msgstr ""
 
 #: build/tiktok-player/index.js:1
@@ -3608,7 +3605,7 @@ msgstr ""
 
 #: build/tiktok-player/block.json
 msgctxt "block description"
-msgid "Embed Tiktok feed in your website"
+msgid "Show the videos of a TikTok account on your website."
 msgstr ""
 
 #: build/tiktok-player/block.json

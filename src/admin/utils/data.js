@@ -90,7 +90,7 @@ export const demoInfo = () => ({
                 },
                 {
                     title: __('Horizontal Profile Default Center', 'my-social-feeds'),
-                    url: 'http://wptiktokfeed.com/demo/horizontal-profile-default-center/',
+                    url: 'https://wptiktokfeed.com/demo/horizontal-profile-default-center/',
                 },
                 {
                     title: __('Landscape Profile Default Center', 'my-social-feeds'),
@@ -474,7 +474,18 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
         {
-            version: '1.0.14 - 1 January, 2027',
+            version: '1.0.15 - 2 January, 2027',
+            type: 'fix',
+            list: [
+                'Fixed: TikTok and Pinterest popups open when a speed plugin defers or delays scripts: the feed scripts now load after the lightbox and the page data.',
+                'Fixed: Editors, Authors and Contributors see all TikTok block settings again; only the account list stays for administrators.',
+                'Fixed: A Pinterest board is signed and cached exactly as it is written, so another spelling can no longer store an error for it.',
+                'Changed: The update searches the posts only on sites that have Feeds for TikTok accounts.',
+                'Changed: Wording ("Overlay", "Portrait", the TikTok block description) and a demo link that now uses https.'
+            ]
+        },
+        {
+            version: '1.0.14 - 1 January, 2027 (not released on WordPress.org)',
             type: 'security',
             list: [
                 'Security: TikTok accounts connected in Feeds for TikTok are used only after an admin clicks Import accounts in My Social Feeds; until then nothing is sent to bPlugins for them. Sites that used My Social Feeds before keep their accounts without a click.',

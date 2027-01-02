@@ -3,7 +3,7 @@
 /**
  * Plugin Name: My Social Feeds – Social Media Feed Embedder
  * Description: Embed Instagram, TikTok, Pinterest and Twitter feeds with Gutenberg blocks.
- * Version: 1.0.14
+ * Version: 1.0.15
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -23,7 +23,7 @@ if (function_exists('msfbp_fs')) {
 	return;
 }
 
-define('MSFBP_VERSION', '1.0.14');
+define('MSFBP_VERSION', '1.0.15');
 define('MSFBP_FILE', __FILE__);
 
 // When Pro is activated while this plugin is loaded, Pro finds msfbp_fs() and calls set_basename() on it: this plugin then deactivates itself.
@@ -160,7 +160,25 @@ class MSFBP_Plugin
 				$this->skipped[] = $name;
 				continue;
 			}
-			register_block_type(__DIR__ . '/build/' . $dir);
+			$block = register_block_type(__DIR__ . '/build/' . $dir);
+			if ($block) {
+				$this->orderViewScripts($block->view_script_handles);
+			}
+		}
+	}
+
+	// A feed needs the page data and the lightbox when it starts. WordPress prints a block's own view script in the head and
+	// those two in the footer, so a speed plugin that defers or delays all scripts would run them too late. As dependencies
+	// they always come first; the view script moves to the footer with them, so nothing new holds up the page.
+	private function orderViewScripts($handles)
+	{
+		$needs = array_intersect($handles, ['msfbp-view-data', 'msfbp-peekbox']);
+		foreach (array_diff($handles, $needs) as $handle) {
+			$script = wp_scripts()->query($handle, 'registered');
+			if ($needs && $script) {
+				$script->deps = array_unique(array_merge($script->deps, $needs));
+				wp_script_add_data($handle, 'group', 1);
+			}
 		}
 	}
 

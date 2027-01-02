@@ -33,7 +33,7 @@ class MSFBP_Pinterest {
 
         // Each board is fetched once an hour; a failed answer is kept for a few minutes so it is not asked again on every page view.
         // The 2 marks caches that hold only cleaned fields (1.0.11); entries of older versions expire within a week.
-        $hash   = md5( strtolower( $userName . '/' . $boardName ) );
+        $hash   = md5( $userName . '/' . $boardName );
         $key    = 'msfbp_pinterest2_' . $hash;
         $last   = 'msfbp_pinterest_last2_' . $hash; // The last good answer, kept for a week.
         $cached = get_transient( $key );
@@ -74,7 +74,7 @@ class MSFBP_Pinterest {
 
     // The signature render.php puts on the page for the block's board.
     public static function boardSig( $userName, $boardName ) {
-        $board = strtolower( sanitize_text_field( (string) $userName ) . '/' . sanitize_text_field( (string) $boardName ) );
+        $board = sanitize_text_field( (string) $userName ) . '/' . sanitize_text_field( (string) $boardName );
         return hash_hmac( 'sha256', $board, wp_salt( 'nonce' ) . '|msfbp-pinterest' );
     }
 

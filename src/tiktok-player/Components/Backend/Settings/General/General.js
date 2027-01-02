@@ -19,8 +19,9 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
 
         <InsertFeeds blockType={"ttp/tiktok-player"} clientId={clientId} />
 
-        <PanelBody className='bPlPanelBody' title={__('Select Account', 'my-social-feeds')}>
-            {accounts?.length > 0 && <div className='msfbp-authorization'>
+        {/* Only administrators get the account list. */}
+        {accounts?.length > 0 && <PanelBody className='bPlPanelBody' title={__('Select Account', 'my-social-feeds')}>
+            <div className='msfbp-authorization'>
 
                 <SelectControl value={selectedAccountId || ''}
                     options={[
@@ -34,9 +35,9 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                     <Button className='msfbp-auth-btn' disabled={loading} onClick={handleCacheClear}>
                         {__('Clear Cache', 'my-social-feeds')} {loading && <h3 className='msfbp-wpp-loading'><Spinner /></h3>} </Button>
                 </div>
-            </div>}
+            </div>
 
-        </PanelBody>
+        </PanelBody>}
         <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Profile', 'my-social-feeds')} initialOpen={false}>
             {/* Profile  */}
             <ToggleControl className={`bPlMT20`} label={__('Profile', 'my-social-feeds')} checked={isProfile} onChange={(val) => setAttributes({ isProfile: val })} />
@@ -97,7 +98,7 @@ const General = ({ attributes, setAttributes, videosLists, handleCacheClear, cli
                     <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
             </PanelBody>
 
-            <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Video Overly', 'my-social-feeds')} initialOpen={false}>
+            <PanelBody className='bPlPanelBody msfbp-panel-body' title={__('Video Overlay', 'my-social-feeds')} initialOpen={false}>
                 <ToggleControl label={__('Show Like ', 'my-social-feeds')} className='bPlMT20' checked={isLike} onChange={(val) => { setAttributes({ isLike: val }); }} />
 
                 <ToggleControl label={__('Show Comment ', 'my-social-feeds')} className='bPlMT20' checked={isComment} onChange={(val) => { setAttributes({ isComment: val }); }} />

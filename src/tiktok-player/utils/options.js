@@ -11,7 +11,7 @@ const options = {
 		{ label: __('4:3 - Horizontal', 'my-social-feeds'), value: '4:3' },
 		{ label: __('1:1 - Square', 'my-social-feeds'), value: '1:1' },
 		{ label: __('3:4 - Vertical', 'my-social-feeds'), value: '3:4' },
-		{ label: __('9:16 - Potrait', 'my-social-feeds'), value: '9:16' },
+		{ label: __('9:16 - Portrait', 'my-social-feeds'), value: '9:16' },
 	],
 
 	alignSelect: [

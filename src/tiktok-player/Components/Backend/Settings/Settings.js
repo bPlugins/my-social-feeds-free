@@ -39,13 +39,13 @@ const Settings = ({ attributes, setAttributes, clientId, accounts }) => {
 
 	return <>
 		<InspectorControls>
-			{accounts?.length > 0 && <TabPanel className='bPlTabPanel msfbp-tab-panel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
+			<TabPanel className='bPlTabPanel msfbp-tab-panel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
 
 				{'general' === tab.name && <General {...requireAtt} videosLists={videosLists} handleCacheClear={handleCacheClear} accounts={accounts} loading={loading} />}
 
 				{'style' === tab.name && <Style {...requireAtt} />}
 
-			</>}</TabPanel>}
+			</>}</TabPanel>
 
 			<MoreInPro />
 		</InspectorControls>

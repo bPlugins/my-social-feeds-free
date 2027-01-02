@@ -17,11 +17,11 @@ const Style = ({ attributes, updateObject }) => {
         </PanelBody>
 
         <PanelBody className="bPlPanelBody" title={__("Image", "my-social-feeds")} initialOpen={false}>
-            <ToggleControl label={__("Overly", "my-social-feeds")} checked={image?.isOverly} onChange={val => updateObject("image", "isOverly", val)} />
+            <ToggleControl label={__("Overlay", "my-social-feeds")} checked={image?.isOverly} onChange={val => updateObject("image", "isOverly", val)} />
 
             <ToggleControl className='bPlMT10' label={__("Transform", "my-social-feeds")} checked={image?.isTransform} onChange={val => updateObject("image", "isTransform", val)} />
 
-            <ColorControl className='' label={__('Overly Color', 'my-social-feeds')} value={image?.overlyColor} onChange={val => updateObject("image", "overlyColor", val)} />
+            <ColorControl className='' label={__('Overlay Color', 'my-social-feeds')} value={image?.overlyColor} onChange={val => updateObject("image", "overlyColor", val)} />
 
             <BorderControl className='bPlMT10' label={__('Border', 'my-social-feeds')} value={image?.border} onChange={(val) => updateObject('image', 'border', val)} />
 

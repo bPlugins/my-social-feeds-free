@@ -60,8 +60,10 @@ function msfbp_run_migrations() {
 		return;
 	}
 
-	// Signs that this site used My Social Feeds before this update. Read before they are removed below.
-	$msfbp_used = msfbp_used_before();
+	// Only a site with accounts of Feeds for TikTok needs to know whether My Social Feeds was used before this update.
+	// The signs are read before they are removed below.
+	$msfbp_ask  = $version < 2 && ( get_option( 'ttp_tiktok_accounts' ) || get_transient( 'ttp_tiktok_access_token' ) );
+	$msfbp_used = ! $msfbp_ask || msfbp_used_before();
 
 	if ( $version < 1 && ( false !== get_option( 'my-social-feeds-redirect' ) || false !== get_option( 'my-social-feeds-opt_in' ) ) ) {
 		msfbp_remove_legacy_data();

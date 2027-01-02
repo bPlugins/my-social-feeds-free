@@ -2,9 +2,9 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "ttp/tiktok-player",
-	"version": "1.0.14",
+	"version": "1.0.15",
 	"title": "B TikTok Feed",
-	"description": "Embed Tiktok feed in your website",
+	"description": "Show the videos of a TikTok account on your website.",
 	"category": "widgets",
 	"parent": [
 		"msfbp/my-social-feeds"
