@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, instagram feed, tiktok feed, pinterest feed, twitter feed
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -150,7 +150,16 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Changelog ==
 
-= 1.0.15 - 2 January, 2027 =
+= 1.0.16 - 2 January, 2027 =
+* Fixed: A second copy of the plugin in another folder no longer stops the whole site when both are active (the main class now loads from its own file).
+* Fixed: When version 1.0.8 or older is still active in another folder, a newly activated copy no longer switches itself off.
+* Security: Each feed on a page gets its own id when it starts, so a hand-typed feed box with another element's id can no longer restyle other parts of the page. Own CSS should use the block's class, not its id.
+* Fixed: Instagram captions in the Bottom style now show their saved background colour (posts that use this style will show it after the update).
+* Fixed: A TikTok block keeps its saved account when an administrator opens it while no account is connected; the editor still asks to connect one.
+* Fixed: The X Follow and Tweet buttons are real links, so the Tab key reaches them.
+* Removed: Unused editor styles and Load More link styles, the unused Google Fonts code, and the editor note about a Google Fonts setting this plugin does not have.
+
+= 1.0.15 - 2 January, 2027 (not released on WordPress.org) =
 * Fixed: TikTok and Pinterest popups open when a speed plugin defers or delays scripts: the feed scripts now load after the lightbox and the page data.
 * Fixed: Editors, Authors and Contributors see all TikTok block settings again; only the account list stays for administrators.
 * Fixed: A Pinterest board is signed and cached exactly as it is written, so another spelling can no longer store an error for it.
@@ -280,7 +289,7 @@ https://wordpress.org/support/plugin/my-social-feeds/
 
 == Upgrade Notice ==
 
-= 1.0.15 =
+= 1.0.16 =
 Security and editor fixes. After updating, clear your page cache. In Instagram blocks, choose the account again so the post no longer holds its token. TikTok accounts of Feeds for TikTok need one click on Import accounts.
 
 == Source Code ==
@@ -296,8 +305,8 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
       bpl-tools/
       my-social-feeds/
 
-1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.15):
-   `git clone --branch 1.0.15 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
+1. Clone both repositories side by side, at the commits used for this release (this release: tag 1.0.16):
+   `git clone --branch 1.0.16 https://github.com/bPlugins/my-social-feeds-free.git my-social-feeds`
    `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout 0d99103c0598e52a2886f89d9ed311cb5321bff5` (bpl-tools 3.2.1 as tagged on 31 December 2026; check out the commit, not the tag)
 2. Install this plugin's dependencies: `cd my-social-feeds && npm ci`
 3. Build: `npm run build` (or `npm run zip` to also make the plugin zip).
@@ -308,7 +317,7 @@ Tested with Node.js 22 and npm 10.
 
 = Earlier releases =
 
-Release 1.0.6 is tag 1.0.6: its files are identical to the release as first published on WordPress.org (its readme there was edited later). Releases 1.0.0–1.0.5, 1.0.7 and 1.0.8 were built before this repository was used for releases; their builds do not match a public commit (tag 1.0.8 holds the source of 1.0.8, not its exact build). 1.0.9, 1.0.10, 1.0.11, 1.0.12, 1.0.13 and 1.0.14 were not released on WordPress.org (tag 1.0.11 was moved once before that and stays where it is; tag 1.0.12 was built with bpl-tools commit 93af000cb54068cdc6f34dc1281ecd9a879fc639, the first v3.2.1 tag). From 1.0.15 on, each release is made from the tag named above with bin/svn-release.sh, so it equals that tag, and a released version is changed only by releasing a new one.
+Release 1.0.6 is tag 1.0.6: its files are identical to the release as first published on WordPress.org (its readme there was edited later). Releases 1.0.0–1.0.5, 1.0.7 and 1.0.8 were built before this repository was used for releases; their builds do not match a public commit (tag 1.0.8 holds the source of 1.0.8, not its exact build). 1.0.9, 1.0.10, 1.0.11, 1.0.12, 1.0.13, 1.0.14 and 1.0.15 were not released on WordPress.org (tag 1.0.11 was moved once before that and stays where it is; tag 1.0.12 was built with bpl-tools commit 93af000cb54068cdc6f34dc1281ecd9a879fc639, the first v3.2.1 tag). From 1.0.16 on, each release is made from the tag named above with bin/svn-release.sh, so it equals that tag, and a released version is changed only by releasing a new one.
 
 == External services ==
 

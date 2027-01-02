@@ -7,7 +7,7 @@ import './style.scss';
 import Layout from './Components/Common/Layout';
 import Style from './Components/Common/Style';
 import { ajaxUrl, nonce } from '../utils/data';
-import { parseAttributes } from '../utils/safe';
+import { ownId, parseAttributes } from '../utils/safe';
 import { onReady } from '../utils/ready';
 
 onReady(() => {
@@ -20,7 +20,7 @@ onReady(() => {
 		}
 
 		createRoot(feedsEl).render(<>
-			<RenderLayout attributes={attributes} id={feedsEl.id} />
+			<RenderLayout attributes={attributes} id={ownId(feedsEl, 'msfbp-pinterest-feed')} />
 		</>);
 
 		feedsEl?.removeAttribute('data-attributes');

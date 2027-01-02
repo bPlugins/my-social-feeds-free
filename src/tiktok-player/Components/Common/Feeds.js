@@ -9,7 +9,7 @@ import { ajaxUrl, nonce } from '../../../utils/data';
 const Feeds = (props) => {
 
 	// Authorization (the account picker) comes from the editor only, so the page's script does not load the editor's components.
-	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], setAttributes, Authorization } = props;
+	const { attributes, elId, isBackend = false, react: { useEffect, useState }, accounts = [], noAccounts = false, setAttributes, Authorization } = props;
 
 	const { isVideos, isProfile, videosLists, selectedAccountId, columns, isProfileImg, isDisplayName, isShareBtn, isFollowing, isFollowers, isTotalLike, shareBtn, isBio, isBtn, loadMoreBtn, clearCache } = attributes;
 
@@ -104,7 +104,7 @@ const Feeds = (props) => {
 
 	const authorizationMeinProps = { options, onChangeAccount, authorizationProps, attributes, setAttributes };
 
-	if (!selectedAccountId) {
+	if (!selectedAccountId || noAccounts) {
 		if (isBackend && Authorization) {
 			return <Authorization {...authorizationMeinProps} />
 		}

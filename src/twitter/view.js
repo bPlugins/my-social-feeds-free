@@ -5,7 +5,7 @@ import Style from './Style';
 import Timeline from './Components/Common/Timeline';
 import FollowButton from './Components/Common/FollowButton';
 import TweetButton from './Components/Common/TweetButton';
-import { parseAttributes } from '../utils/safe';
+import { ownId, parseAttributes } from '../utils/safe';
 import { onReady } from '../utils/ready';
 
 // Block Name
@@ -18,7 +18,7 @@ onReady(() => {
 		}
 
 		createRoot(blockEl).render(<>
-			<Style attributes={attributes} id={blockEl?.id} />
+			<Style attributes={attributes} id={ownId(blockEl, 'msfbp-twitter-feed')} />
 			<TwitterFeed attributes={attributes} />
 		</>);
 

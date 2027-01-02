@@ -4,12 +4,9 @@ import { twitterIcon } from "../../utils/icons";
 const TweetButton = ({ attributes }) => {
     const { userName, button } = attributes
 
-    const handleTwitterTweet = () => {
-        const twitterUrl = `https://twitter.com/intent/tweet?screen_name=${encodeURIComponent(userName || '')}&text=${encodeURIComponent(button?.tweetText || '')}`;
-        window.open(twitterUrl, '_blank');
-    };
+    const twitterUrl = `https://twitter.com/intent/tweet?screen_name=${encodeURIComponent(userName || '')}&text=${encodeURIComponent(button?.tweetText || '')}`;
 
-    return <a onClick={handleTwitterTweet} className="msfbp-twitter-button">
+    return <a href={twitterUrl} target='_blank' rel='noreferrer' className="msfbp-twitter-button">
         {twitterIcon()}
         <span>{sprintf(
             /* translators: %s: X (Twitter) user name. */

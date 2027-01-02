@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import Feeds from './Feeds';
-import { parseAttributes } from '../utils/safe';
+import { ownId, parseAttributes } from '../utils/safe';
 import { onReady } from '../utils/ready';
 
 // All Instagram Feed
@@ -15,7 +15,8 @@ onReady(() => {
 		if (!attributes) {
 			return;
 		}
-		const { cId } = attributes;
+		// Style selects #msfbp-instagram-<cId>.
+		const cId = ownId(ifbEl, 'msfbp-instagram-feed').replace('msfbp-instagram-', '');
 
 		createRoot(ifbEl).render(<>
 			<Style attributes={attributes} clientId={cId} />

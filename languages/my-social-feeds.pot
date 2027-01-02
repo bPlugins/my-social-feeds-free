@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.15\n"
+"Project-Id-Version: My Social Feeds – Social Media Feed Embedder 1.0.16\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-social-feeds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T02:56:21+00:00\n"
+"POT-Creation-Date: 2027-01-02T06:40:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-social-feeds\n"
@@ -145,7 +145,7 @@ msgstr ""
 
 #: includes/menu/admin-menu.php:41
 #: includes/menu/admin-menu.php:42
-#: my-social-feeds.php:145
+#: includes/Plugin.php:85
 msgid "Settings"
 msgstr ""
 
@@ -164,6 +164,12 @@ msgstr ""
 
 #: includes/Pinterest.php:96
 msgid "Error decoding JSON response."
+msgstr ""
+
+#. translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player".
+#: includes/Plugin.php:141
+#, php-format
+msgid "My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed."
 msgstr ""
 
 #: includes/post/FeedRestController.php:27
@@ -259,12 +265,6 @@ msgstr ""
 
 #: includes/TiktokAPI.php:403
 msgid "Missing account id"
-msgstr ""
-
-#. translators: %s: Block names, e.g. "etf/twitter-feed, ttp/tiktok-player".
-#: my-social-feeds.php:201
-#, php-format
-msgid "My Social Feeds: another active plugin already provides these blocks: %s. Its blocks stay in use, so My Social Feeds does not load its own. To use the blocks of My Social Feeds, deactivate the older plugin (Easy Twitter Feeds, Feeds for TikTok or Feeds for Pinterest). Your saved blocks are not changed."
 msgstr ""
 
 #: assets/js/shortcode.js:16
@@ -2311,13 +2311,6 @@ msgstr ""
 #: build/tiktok-player/index.js:1
 #: build/twitter/index.js:1
 msgid "Turn on Google Fonts"
-msgstr ""
-
-#: build/b-pinterest-feed/index.js:1
-#: build/instagram/index.js:1
-#: build/tiktok-player/index.js:1
-#: build/twitter/index.js:1
-msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
 #: build/b-pinterest-feed/index.js:1

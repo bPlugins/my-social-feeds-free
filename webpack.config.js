@@ -39,6 +39,8 @@ module.exports = {
 			{ test: /bpl-tools[\\/]Admin[\\/]utils[\\/]icons\.js$/, enforce: 'pre', use: [require.resolve('./bin/icon-loader')] },
 			// Lets the minifier drop bpl-tools' unused SVG sanitizer (see bin/pure-loader.js).
 			{ test: /bpl-tools[\\/]utils[\\/]common\.js$/, enforce: 'pre', use: [require.resolve('./bin/pure-loader')] },
+			// The Google Fonts switch and its note (see bin/pure-loader.js).
+			{ test: /bpl-tools[\\/](utils[\\/](googleFonts|getCSS)|Components[\\/]Typography[\\/]GoogleFonts)\.js$/, enforce: 'pre', use: [require.resolve('./bin/pure-loader')] },
 		],
 	},
 	entry: {

@@ -50,7 +50,7 @@ const Style = ({ attributes, clientId }) => {
 		${feedSl} .msfbp-instagram-gallery{
 			${prop('grid-gap', `${css(rowGap, '0')} ${css(columnGap, '0')}`)}
 		}
-		${galleryItemSl} figure .msfbp-caption{
+		${galleryItemSl} figure .msfbp-caption, ${galleryItemSl} .msfbp-caption-bottom{
 			${getBackgroundCSS(cssObj(safeBackground(captionBG)))}
 		}
 		${galleryItemSl} .msfbp-caption p{

@@ -474,7 +474,20 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'my-social-feeds'),
     changelogs: [
         {
-            version: '1.0.15 - 2 January, 2027',
+            version: '1.0.16 - 2 January, 2027',
+            type: 'security',
+            list: [
+                'Fixed: A second copy of the plugin in another folder no longer stops the whole site when both are active (the main class now loads from its own file).',
+                'Fixed: When version 1.0.8 or older is still active in another folder, a newly activated copy no longer switches itself off.',
+                'Security: Each feed on a page gets its own id when it starts, so a hand-typed feed box with another element\'s id can no longer restyle other parts of the page. Own CSS should use the block\'s class, not its id.',
+                'Fixed: Instagram captions in the Bottom style now show their saved background colour (posts that use this style will show it after the update).',
+                'Fixed: A TikTok block keeps its saved account when an administrator opens it while no account is connected; the editor still asks to connect one.',
+                'Fixed: The X Follow and Tweet buttons are real links, so the Tab key reaches them.',
+                'Removed: Unused editor styles and Load More link styles, the unused Google Fonts code, and the editor note about a Google Fonts setting this plugin does not have.'
+            ]
+        },
+        {
+            version: '1.0.15 - 2 January, 2027 (not released on WordPress.org)',
             type: 'fix',
             list: [
                 'Fixed: TikTok and Pinterest popups open when a speed plugin defers or delays scripts: the feed scripts now load after the lightbox and the page data.',

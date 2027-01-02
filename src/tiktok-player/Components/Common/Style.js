@@ -19,7 +19,7 @@ const Style = ({ attributes, elId }) => {
 
 		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-user-profile-info .msfbp-user-bio p`, cssObj(bioTypo))?.styles}
 		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-profile .msfbp-profile-card ul li`, cssObj(InfoTypo))?.styles}
-		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-has-more button, ${mainEl} .msfbp-tiktok .msfbp-has-more a`, cssObj(btnTypo))?.styles}
+		${getTypoCSS(`${mainEl} .msfbp-tiktok .msfbp-has-more button`, cssObj(btnTypo))?.styles}
 
 
 		${mainEl} .msfbp-tiktok .msfbp-tiktok-items{
@@ -76,13 +76,12 @@ const Style = ({ attributes, elId }) => {
 			${prop('padding-top', ratio && `${ratio}%`)}
 		}
 
-		${mainEl} .msfbp-tiktok .msfbp-has-more button,${mainEl} .msfbp-tiktok .msfbp-has-more a {
+		${mainEl} .msfbp-tiktok .msfbp-has-more button {
 			${getColorsCSS(cssObj(loadMoreBtnColors))};
 			${prop('padding', box(viewLoadBtnPadding))}
 		}
 
-		${mainEl} .msfbp-tiktok .msfbp-has-more button:hover,
-		${mainEl} .msfbp-tiktok .msfbp-has-more a:hover {
+		${mainEl} .msfbp-tiktok .msfbp-has-more button:hover {
 			${getColorsCSS(cssObj(loadMoreBtnHoverColors))};
 		}
 

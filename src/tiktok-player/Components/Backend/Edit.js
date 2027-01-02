@@ -13,6 +13,7 @@ import { ajaxUrl, nonce } from '../../../utils/data';
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
 	const [accounts, setAccounts] = useState([]);
+	const [noAccounts, setNoAccounts] = useState(false);
 	useEffect(() => tabController(), [isSelected]);
 
 	const shortcode = `[msfbp-social-feeds id=${currentPostId}]`;
@@ -27,13 +28,8 @@ const Edit = (props) => {
 
 				setAccounts(list);
 
-				if (json?.success && !list.length) {
-					setAttributes({
-						authorized: false,
-						selectedAccountId: '',
-					});
-					return;
-				}
+				// The editor then shows the connect prompt. The saved account stays: it may be connected again, or wait for an import.
+				setNoAccounts(!!json?.success && !list.length);
 
 				// 🔥 old users: selectedAccountId missing -> set first account
 				// if (list.length && !attributes.selectedAccountId) {
@@ -59,7 +55,7 @@ const Edit = (props) => {
 				{CPTType === "msfbp" && <ClipBoard shortcode={shortcode} />}
 				<Style attributes={attributes} elId={id} />
 
-				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} react={{ useState, useEffect, useRef }} Authorization={Authorization} />
+				<Feeds attributes={attributes} setAttributes={setAttributes} elId={id} isBackend={true} accounts={accounts} noAccounts={noAccounts} react={{ useState, useEffect, useRef }} Authorization={Authorization} />
 			</div>
 		</>
 	);

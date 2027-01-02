@@ -3,8 +3,9 @@
 const postcss = require('postcss');
 
 // .bPlColorPalette is the Global Colors palette, shown only when a plugin enables bpl-tools' Global Colors; this one does not.
+// The help panel's .helpItem and .rateUs are classes no script of bpl-tools or this plugin sets.
 // No block of this plugin uses a checkbox, radio, date/time, notice or token-field control, so their style rules go too.
-const UNUSED = /\.bPl(InspectorInfo|NowEditing|MediaArea|MediaPlaceholder|VideoModal|AutoTab|ColorPopover|ColorPalette)\b|svg\.bPlBlockIcon|\.CalendarDay|\.DayPicker|\.css-[a-z0-9]+-|\.components-(checkbox-control|radio-control|datetime|notice|form-token-field)(?![a-z])/;
+const UNUSED = /\.bPl(InspectorInfo|NowEditing|MediaArea|MediaPlaceholder|VideoModal|AutoTab|ColorPopover|ColorPalette)\b|\.(helpItem|rateUs)\b|svg\.bPlBlockIcon|\.CalendarDay|\.DayPicker|\.css-[a-z0-9]+-|\.components-(checkbox-control|radio-control|datetime|notice|form-token-field)(?![a-z])/;
 const DASHBOARD_UNUSED = /\.bPlVideoModal|\.pricingLicense/;
 // Classes a rule is kept for only when the CSS file's own script uses them (as a whole word): bpl-tools utilities and
 // components this plugin may or may not use. .fcPlanPro is not listed: its name is built at run time (fcPlan + plan name).

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import './style.scss';
 import Style from '../tiktok-player/Components/Common/Style';
 import Feeds from '../tiktok-player/Components/Common/Feeds';
-import { parseAttributes } from '../utils/safe';
+import { ownId, parseAttributes } from '../utils/safe';
 import { onReady } from '../utils/ready';
 
 // Player for Tiktok
@@ -18,9 +18,11 @@ onReady(() => {
 			return;
 		}
 
+		const id = ownId(feedsEl, 'msfbp-tiktok-feed');
+
 		createRoot(feedsEl).render(<>
-			<Style attributes={attributes} elId={feedsEl.id} />
-			<Feeds attributes={attributes} elId={feedsEl.id} isBackend={false} react={{ useEffect, useState }} directory={feedsEl} />
+			<Style attributes={attributes} elId={id} />
+			<Feeds attributes={attributes} elId={id} isBackend={false} react={{ useEffect, useState }} directory={feedsEl} />
 		</>);
 
 		feedsEl?.removeAttribute('data-attributes');

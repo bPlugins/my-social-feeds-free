@@ -151,28 +151,6 @@ $primaryColor: #4527a4;
 			justify-content: center;
 			column-gap: 15px;
 
-			a {
-				display: inline-block;
-				border: 1px solid transparent;
-				padding: 9px 16px;
-				border-radius: 3px;
-				cursor: pointer;
-				line-height: 1;
-				transition: 0.3s;
-				text-transform: capitalize;
-				margin-top: 20px;
-				text-decoration: none;
-
-				display: flex;
-				align-items: center;
-				column-gap: 10px;
-
-				&:hover {
-					border-color: #000;
-					transition: 0.3s;
-				}
-			}
-
 			button {
 				display: inline-block;
 				border: 1px solid transparent;
@@ -292,10 +270,6 @@ $primaryColor: #4527a4;
 
 
 		}
-	}
-
-	.msfbp-icon {
-		font-style: inherit;
 	}
 
 	img {
